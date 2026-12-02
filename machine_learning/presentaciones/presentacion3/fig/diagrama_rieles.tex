@@ -1,0 +1,65 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{mathpazo}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+\input{tikz_common}
+\begin{document}
+% Figura 2 del paper (notes/paper/figures/rails_pipeline.tex) con las etiquetas en
+% español. Estilos y macros en tikz_common.tex, copiado del paper.
+\begin{tikzpicture}[font=\small]
+  \draw[panel] (-1.95,-4.25) rectangle (17.0,2.95);
+  \node[font=\small\bfseries\itshape] at (7.5,2.6) {TAME on Rails};
+  \coordinate (top) at (0,2.15);
+
+  % inputs
+  \datacard{S}{0,0.95}{cardS}{$\mathcal{S}_c$ ($\mathrm{IPC}\times d$)}
+  \datacard{T}{0,-1.25}{cardT}{$\mathcal{B}^{\mathcal{T}}_c$ ($B\times d$)}
+
+  % rieles 1 y 3, en el orden en que se aplican a lo que ven los embedders
+  \node[railbox, minimum width=17mm] (R1) at (2.35,0.95) {{\footnotesize\textbf{Riel 1}}\\[-1pt]$\Pi_{\mathrm{ST}}$\\[-1pt]
+        {\footnotesize categorías}\\[-3pt]{\footnotesize válidas}};
+  \node[railbox, minimum width=17mm] (R3) at (4.35,0.95) {{\footnotesize\textbf{Riel 3}}\\[-1pt]$\sigma_{\mathrm{ST}}$\\[-1pt]
+        {\footnotesize valores}\\[-3pt]{\footnotesize observados}};
+
+  % embedders: one per iteration
+  \embstack[46mm]{E}{8.1,-0.15}
+  \node[font=\footnotesize] at ([yshift=-3.5mm]E.north) {Embedders congelados $f^{k}_{\vartheta}$};
+  \nnet[0.88]{8.1,-0.45}
+  \node[note] at ([yshift=-4mm]E.south) {$\vartheta\sim P(\vartheta)$: un embedder nuevo en cada iteración $k$};
+
+  % embeddings
+  \zcube{ZS}{12.6,0.95}{cubeS}{cubeSline}{$Z^{\mathcal{S}}_c$\\[1pt]{\footnotesize ($\mathrm{IPC}\times p$)}}
+  \zcube{ZT}{12.6,-1.25}{cubeT}{cubeTline}{$Z^{\mathcal{T}}_c$\\[1pt]{\footnotesize ($B\times p$)}}
+
+  % moment loss
+  \node[lossbox] (Lm) at (15.25,-0.15) {$\mathcal{L}_{\mathrm{mom}}(\mu,\Sigma)$};
+
+  % rail 2: marginal term in data space
+  \node[railbox] (W) at (8.1,-3.35) {{\footnotesize\textbf{Riel 2}}\quad $\mathcal{L}_{\mathrm{W1}}$: $\operatorname{sort}(\mathcal{S}_{c,\cdot,j})$ contra los
+        cuantiles reales $q_{c,j,i}$ de $\mathcal{T}_c$, para $j\in\mathcal{J}$};
+
+  % total loss
+  \node[lossbox] (L) at (15.25,-3.35) {$\mathcal{L}=\mathcal{L}_{\mathrm{mom}}$\\$+\,\gamma\,\mathcal{L}_{\mathrm{W1}}$};
+
+  % arrows
+  \draw[arr] (S.east) -- (R1.west);
+  \draw[arr] (R1.east) -- (R3.west);
+  \draw[arr] (R3.east) -- (5.5,0.95) |- ([yshift=4mm]E.west);
+  \draw[arr] (T.east) -- (5.3,-1.25) |- ([yshift=-4mm]E.west);
+  \draw[arr] ([xshift=2.8mm,yshift=3mm]E.east) -- ++(0.41,0) |- ([xshift=-3.5mm,yshift=1.5mm]ZS.west);
+  \draw[arr] ([xshift=2.8mm,yshift=-3mm]E.east) -- ++(0.41,0) |- ([xshift=-3.5mm,yshift=1.5mm]ZT.west);
+  \draw[arr] (ZS.east) -- (13.78,0.95) |- ([yshift=2mm]Lm.west);
+  \draw[arr] (ZT.east) -- (13.78,-1.25) |- ([yshift=-2mm]Lm.west);
+  \draw[arr] (S.west) -- ++(-0.45,0) |- (W.west);
+  \draw[arr] (W.east) -- (L.west);
+  \draw[arr] (Lm.south) -- (L.north);
+
+  % gradient step on the continuous S
+  \draw[fb] (L.east) -- (16.7,-3.35) |- (top) -- (S.north);
+  \node[fill=black!3, inner sep=2pt] at (7.5,2.15)
+       {$\mathcal{S}\leftarrow\mathcal{S}-\eta\nabla_{\mathcal{S}}\mathcal{L}$};
+\end{tikzpicture}
+\end{document}

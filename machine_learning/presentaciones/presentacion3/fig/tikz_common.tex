@@ -1,0 +1,71 @@
+% Shared styles and macros for Figures 1 and 2, drawn after Figure 1 of the TAME paper.
+\definecolor{cardS}{RGB}{214,210,238}
+\definecolor{cardT}{RGB}{232,212,236}
+\definecolor{cubeS}{RGB}{206,202,232}
+\definecolor{cubeSline}{RGB}{88,80,150}
+\definecolor{cubeT}{RGB}{230,212,236}
+\definecolor{cubeTline}{RGB}{140,104,160}
+\definecolor{embF}{RGB}{218,230,247}
+\definecolor{embBack}{RGB}{164,180,206}
+\definecolor{embLine}{RGB}{108,142,191}
+
+\tikzset{
+  panel/.style={draw=black!45, fill=black!3, line width=0.6pt},
+  arr/.style={->, >=latex, line width=0.8pt},
+  fb/.style={->, >=latex, line width=0.8pt, dash pattern=on 4pt off 3pt},
+  nn/.style={circle, draw=black!60, fill=white, line width=0.6pt,
+             minimum size=4.2mm, inner sep=0pt},
+  nnedge/.style={->, >=stealth, draw=black!55, line width=0.5pt},
+  lossbox/.style={draw=black, rounded corners=3pt, line width=1pt, fill=white,
+                  inner sep=5pt, align=center},
+  railbox/.style={draw=green!45!black, fill=green!10, rounded corners=3pt,
+                  line width=0.9pt, align=center, inner sep=4pt},
+  note/.style={font=\footnotesize, text=black!65, align=center},
+}
+
+% \datacard{name}{x,y}{header color}{label}: a table drawn as a card with a header strip
+\newcommand{\datacard}[4]{%
+  \node[minimum width=24mm, minimum height=13mm, inner sep=0pt] (#1) at (#2) {};
+  \fill[white] (#1.south west) rectangle (#1.north east);
+  \fill[#3] (#1.north west) rectangle ([yshift=-3mm]#1.north east);
+  \draw[#3!55!black, line width=0.7pt] (#1.south west) rectangle (#1.north east);
+  \draw[#3!55!black, line width=0.7pt] ([yshift=-3mm]#1.north west) -- ([yshift=-3mm]#1.north east);
+  \node at ([yshift=-1.5mm]#1.center) {#4};
+}
+
+% \zcube{name}{x,y}{face color}{line color}{label}: an embedding drawn as a box
+\newcommand{\zcube}[5]{%
+  \node[minimum width=15mm, minimum height=13mm, inner sep=0pt] (#1) at (#2) {};
+  \fill[#3!78!black] (#1.north west) -- ++(-3.5mm,3mm) -- ([xshift=-3.5mm,yshift=3mm]#1.south west) -- (#1.south west) -- cycle;
+  \fill[#3!90!black] (#1.north west) -- ++(-3.5mm,3mm) -- ([xshift=-3.5mm,yshift=3mm]#1.north east) -- (#1.north east) -- cycle;
+  \fill[#3] (#1.south west) rectangle (#1.north east);
+  \draw[#4, line width=0.7pt, line join=round]
+    (#1.south west) rectangle (#1.north east)
+    (#1.south west) -- ++(-3.5mm,3mm) -- ++(0,13mm) -- ++(15mm,0) -- (#1.north east)
+    (#1.north west) -- ++(-3.5mm,3mm);
+  \node[align=center] at (#1.center) {#5};
+}
+
+% \embstack[width]{name}{x,y}: a stack of embedder cards, one per iteration
+\newcommand{\embstack}[3][56mm]{%
+  \foreach \k in {2,1} {
+    \draw[draw=embLine, fill=embBack, rounded corners=6pt, line width=0.7pt]
+      ($(#3)+(\k*1.4mm,\k*1.4mm)+(-#1/2,-15mm)$) rectangle ++(#1,30mm);
+  }
+  \node[draw=embLine, fill=embF, rounded corners=6pt, line width=0.8pt,
+        minimum width=#1, minimum height=30mm] (#2) at (#3) {};
+}
+
+% \nnet[layer spacing]{x,y}: a small fully connected network
+\newcommand{\nnet}[2][1.1]{%
+  \begin{scope}[shift={(#2)}]
+    \node[nn] (nin) at (-2*#1,0) {};
+    \foreach \l/\m in {1/-1,2/0,3/1}
+      \foreach \j/\y in {1/0.6,2/0,3/-0.6}
+        \node[nn] (h\l\j) at (\m*#1,\y) {};
+    \node[nn] (nout) at (2*#1,0) {};
+    \foreach \j in {1,2,3} {\draw[nnedge] (nin) -- (h1\j); \draw[nnedge] (h3\j) -- (nout);}
+    \foreach \a in {1,2,3}
+      \foreach \b in {1,2,3} {\draw[nnedge] (h1\a) -- (h2\b); \draw[nnedge] (h2\a) -- (h3\b);}
+  \end{scope}
+}

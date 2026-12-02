@@ -1,0 +1,24 @@
+\input{preambulo_en}
+\begin{document}
+\setcounter{algorithm}{2}
+\begin{algorithm}[H]
+\caption{TAME on Rails: batched TAME with the three rails}
+\begin{algorithmic}[1]
+\Require As in Algorithm 2, plus the weight $\gamma$
+\State \hl{Find the one-hot groups $\mathcal{G}$, the numerical columns $\mathcal{J}$ and the observed values $V_j$} \Comment{rails 1 and 3}
+\State \hl{Compute the real quantiles $q_{c,j,i}$ of each class $c$ and column $j\in\mathcal{J}$} \Comment{rail 2}
+\State Initialize $\mathcal{S}\in\mathbb{R}^{C\times \text{IPC}\times d}$ with real rows of each class; a single embedder $f_\vartheta$; \ $L^\star \gets \infty$
+\For{$k = 1$ to $K$}
+  \State Redraw $\vartheta \sim P(\vartheta)$ on $f_\vartheta$, in place
+  \State Draw the real batches $\mathcal{B}^{\mathcal{T}}\in\mathbb{R}^{C\times B\times d}$, with $B$ rows of each class
+  \State \hl{$\widehat{\mathcal{S}} \gets \sigma_{\mathrm{ST}}\bigl(\Pi_{\mathrm{ST}}(\mathcal{S})\bigr)$} \Comment{rails 1 and 3}
+  \State $Z^{\mathcal{T}} \gets f_\vartheta(\mathcal{B}^{\mathcal{T}})$, \quad \hl{$Z^{\mathcal{S}} \gets f_\vartheta(\widehat{\mathcal{S}})$}
+  \State $\mathcal{L}_{\mathrm{mom}} \gets \sum_c \|\mu^{\mathcal{T}}_c - \mu^{\mathcal{S}}_c\|_2^2 + \lambda\,\|\Sigma^{\mathcal{T}}_c - \Sigma^{\mathcal{S}}_c\|_F^2$ \Comment{all classes in one batch}
+  \State \si $\mathcal{L}_{\mathrm{mom}} < L^\star$: \ $L^\star \gets \mathcal{L}_{\mathrm{mom}}$, \ $\mathcal{S}^\star \gets \mathcal{S}$ \Comment{with $\mathcal{L}_{\mathrm{mom}}$ only}
+  \State \hl{$\mathcal{L} \gets \mathcal{L}_{\mathrm{mom}} + \gamma\,\mathcal{L}_{\mathrm{W1}}(\mathcal{S})$} \Comment{rail 2}
+  \State $\mathcal{S} \gets \mathcal{S} - \eta\,\nabla_{\mathcal{S}} \mathcal{L}$
+\EndFor
+\State \Return \hl{$\sigma\bigl(\Pi(\mathcal{S}^\star)\bigr)$} \Comment{rails 1 and 3}
+\end{algorithmic}
+\end{algorithm}
+\end{document}

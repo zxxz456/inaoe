@@ -1,0 +1,24 @@
+\input{preambulo}
+\begin{document}
+\setcounter{algorithm}{2}
+\begin{algorithm}[H]
+\caption{TAME on Rails: TAME paralelizado con los tres rieles}
+\begin{algorithmic}[1]
+\Require Lo mismo que el Algoritmo 2, más el peso $\gamma$
+\State \hl{Encontrar los grupos one-hot $\mathcal{G}$, las columnas numéricas $\mathcal{J}$ y los valores observados $V_j$} \Comment{rieles 1 y 3}
+\State \hl{Calcular los cuantiles reales $q_{c,j,i}$ de cada clase $c$ y columna $j\in\mathcal{J}$} \Comment{riel 2}
+\State Inicializar $\mathcal{S}\in\mathbb{R}^{C\times \text{IPC}\times d}$ con filas reales de cada clase; un único embedder $f_\vartheta$; \ $L^\star \gets \infty$
+\For{$k = 1$ hasta $K$}
+  \State Resortear $\vartheta \sim P(\vartheta)$ sobre $f_\vartheta$, en el mismo lugar
+  \State Tomar los lotes reales $\mathcal{B}^{\mathcal{T}}\in\mathbb{R}^{C\times B\times d}$, con $B$ filas de cada clase
+  \State \hl{$\widehat{\mathcal{S}} \gets \sigma_{\mathrm{ST}}\bigl(\Pi_{\mathrm{ST}}(\mathcal{S})\bigr)$} \Comment{rieles 1 y 3}
+  \State $Z^{\mathcal{T}} \gets f_\vartheta(\mathcal{B}^{\mathcal{T}})$, \quad \hl{$Z^{\mathcal{S}} \gets f_\vartheta(\widehat{\mathcal{S}})$}
+  \State $\mathcal{L}_{\mathrm{mom}} \gets \sum_c \|\mu^{\mathcal{T}}_c - \mu^{\mathcal{S}}_c\|_2^2 + \lambda\,\|\Sigma^{\mathcal{T}}_c - \Sigma^{\mathcal{S}}_c\|_F^2$ \Comment{todas las clases en un solo lote}
+  \State \si $\mathcal{L}_{\mathrm{mom}} < L^\star$: \ $L^\star \gets \mathcal{L}_{\mathrm{mom}}$, \ $\mathcal{S}^\star \gets \mathcal{S}$ \Comment{solo con $\mathcal{L}_{\mathrm{mom}}$}
+  \State \hl{$\mathcal{L} \gets \mathcal{L}_{\mathrm{mom}} + \gamma\,\mathcal{L}_{\mathrm{W1}}(\mathcal{S})$} \Comment{riel 2}
+  \State $\mathcal{S} \gets \mathcal{S} - \eta\,\nabla_{\mathcal{S}} \mathcal{L}$
+\EndFor
+\State \Return \hl{$\sigma\bigl(\Pi(\mathcal{S}^\star)\bigr)$} \Comment{rieles 1 y 3}
+\end{algorithmic}
+\end{algorithm}
+\end{document}
