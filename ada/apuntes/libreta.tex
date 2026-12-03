@@ -11,12 +11,13 @@
 %  Metadata:
 %  ----------
 %   * Author : zxxz6 (Bryan Violante Arriaga)
-%   * Version: 4.0.0
+%   * Version: 4.1.0
 %
 %
 %  History:
 %  ------------
 %  Author      Date            Description
+%  zxxz6       02/12/2026      Clase 24 Nov, algoritmos aleatorios
 %  zxxz6       08/11/2026      Parte de grafos resumida; la version larga
 %                              queda en grafos/GrafosExtendido.tex
 %  zxxz6       08/11/2026      Parte de grafos completa: clase del 22 Oct
@@ -15476,6 +15477,810 @@ adyacencia salvo que se diga otra cosa.
 \end{tabular}
 \end{center}
 \endgroup
+
+\newpage
+
+% =====================================================================
+%  Clase 24 Nov - Algoritmos aleatorios
+% =====================================================================
+
+\clase{Algoritmos aleatorios}{24 de noviembre de 2026}
+\label{sec:aleatorios}
+
+\begin{quick_sum}
+  Un algoritmo aleatorio toma decisiones al azar mientras corre, así
+  que la misma entrada puede seguir caminos distintos de una corrida a
+  otra. Hay dos familias: Monte Carlo, que puede equivocarse con una
+  probabilidad que se controla, y Las Vegas, que nunca se equivoca
+  pero tarda un tiempo aleatorio. Después de la historia del método de
+  Monte Carlo se vieron tres ejemplos donde el azar cumple papeles
+  distintos. RANSAC ajusta una recta aunque haya puntos basura, y para
+  entenderlo primero se repasa mínimos cuadrados, que es justo lo que
+  esos puntos echan a perder. Los bosques aleatorios entrenan muchos
+  árboles de decisión distintos y los ponen a votar. Quick sort con
+  pivote aleatorio tarda $\Tht{n \log n}$ en promedio sobre
+  \emph{cualquier} entrada.
+\end{quick_sum}
+
+\subsection*{El azar dentro del algoritmo}
+
+Hasta ahora todos los algoritmos del curso han sido deterministas: con
+la misma entrada hacen exactamente los mismos pasos y entregan la
+misma salida. Un \textbf{algoritmo aleatorio} (\textit{randomized
+algorithm}) tiene además una fuente de bits al azar y la usa para
+decidir qué hacer: qué elemento tomar como pivote, qué puntos
+muestrear, qué atributos probar. Con la misma entrada, dos corridas
+pueden tomar caminos distintos, tardar distinto y hasta devolver
+respuestas distintas, todas válidas.
+
+\begin{ojo}
+  No es lo mismo que el análisis de caso promedio. En el caso promedio
+  el azar está en la \emph{entrada}: se supone que los datos llegan en
+  un orden aleatorio y se promedia sobre todas las entradas posibles.
+  Si los datos reales no se comportan así, la cota no dice nada. En un
+  algoritmo aleatorio el azar lo pone el algoritmo, y la esperanza se
+  toma sobre sus propias monedas para una entrada fija, cualquiera que
+  sea. No hace falta suponer nada sobre los datos.
+\end{ojo}
+
+Según qué es lo que queda sujeto al azar hay dos familias.
+
+\begin{definicion}[Monte Carlo y Las Vegas]
+  Un algoritmo \textbf{Monte Carlo} puede devolver una respuesta
+  incorrecta, con una probabilidad de error controlada; a cambio, su
+  tiempo de ejecución está acotado. Un algoritmo \textbf{Las Vegas}
+  siempre devuelve una respuesta correcta, y lo que es aleatorio es su
+  tiempo de ejecución.
+\end{definicion}
+
+\begin{center}
+\begin{tabular}{lll}
+  \toprule
+  & \textbf{Monte Carlo} & \textbf{Las Vegas} \\
+  \midrule
+  Respuesta & puede ser incorrecta & siempre correcta \\
+  Tiempo & acotado & aleatorio \\
+  Ejemplo de la clase & RANSAC con $k$ rondas & quick sort aleatorio \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{observacion}
+  Se puede pasar de una familia a la otra. Un Las Vegas se vuelve
+  Monte Carlo si se le corta: se deja correr el doble de su tiempo
+  esperado y, si no terminó, se devuelve cualquier cosa. Por la
+  desigualdad de Markov, $\Pr[T \ge 2\,E[T]] \le 1/2$, así que se
+  equivoca a lo más la mitad de las veces. En sentido contrario, un
+  Monte Carlo se vuelve Las Vegas cuando su respuesta se puede
+  verificar rápido: se repite hasta que la verificación pase. Esa
+  idea, la de una respuesta que se revisa barato, es la que sostiene
+  la clase siguiente.
+\end{observacion}
+
+Al diseñar un algoritmo aleatorio hay que decidir dos cosas: qué se va
+a escoger al azar y qué es lo que se garantiza. Una regla determinista
+tiene casos malos predecibles, como el arreglo ya ordenado para quick
+sort con el último elemento de pivote, y cualquiera que conozca la
+regla puede fabricar esa entrada a propósito. Escoger al azar quita
+ese caso malo fijo. En otros problemas el azar simplifica una búsqueda
+o da una estimación cuando calcular el valor exacto cuesta demasiado.
+Lo que se garantiza cambia con el problema: puede ser que la respuesta
+sea correcta, que el tiempo sea bueno, o que la solución sea de buena
+calidad, y en los tres ejemplos de la clase es una distinta.
+
+% =====================================================================
+
+\subsection*{El método de Monte Carlo}
+
+El nombre viene de finales de los cuarenta. En Los Álamos hacía falta
+saber cómo viajan los neutrones a través del material fisionable, y
+seguir todas las trayectorias posibles de una partícula era
+imposible: cada choque abre un abanico de rebotes, absorciones y
+fisiones. La salida fue simular muchas trayectorias al azar, contar
+qué pasó en cada una y estimar las cantidades físicas con los
+promedios. Metropolis y Ulam lo publicaron en 1949 como ``The Monte
+Carlo Method''; el nombre es por el casino.
+
+Una estimación así nunca es exacta, pero se asienta conforme se
+agregan ensayos. Con muestras independientes y varianza finita, el
+error estándar baja como $1/\sqrt{m}$, donde $m$ es el número de
+ensayos.
+
+\begin{ejemplo}[Estimar $\pi$ con dardos]
+  Se tiran $m$ puntos uniformes en el cuadrado $[0, 1] \times [0, 1]$
+  y se cuentan los que caen dentro del cuarto de círculo
+  $x^2 + y^2 \le 1$. Cada punto cae adentro con probabilidad igual al
+  área, $\pi/4$, así que si caen $a$ adentro, $4a/m$ estima a $\pi$.
+
+  Cada punto es un ensayo de Bernoulli con $p = \pi/4$ y varianza
+  $p(1 - p) \approx 0.169$. El error estándar de la estimación es
+  \[
+    4 \sqrt{\frac{p(1 - p)}{m}} \approx \frac{1.64}{\sqrt{m}} .
+  \]
+  \begin{center}
+  \begin{tabular}{rr}
+    \toprule
+    $m$ & \textbf{error típico} \\
+    \midrule
+    $100$       & $\pm 0.16$ \\
+    $10\,000$   & $\pm 0.016$ \\
+    $1\,000\,000$ & $\pm 0.0016$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Con un millón de dardos apenas se tienen dos decimales confiables.
+\end{ejemplo}
+
+\begin{idea}
+  Cada dígito correcto de más cuesta cien veces más muestras. Lo que
+  hace que valga la pena es que esa tasa no depende de la dimensión.
+  Una integral en $20$ dimensiones con una malla de $10$ puntos por eje
+  necesita $10^{20}$ evaluaciones; por muestreo, el error sigue bajando
+  como $1/\sqrt{m}$ igual que en el cuadrado. Por eso Monte Carlo se
+  usa justo donde los métodos exactos explotan.
+\end{idea}
+
+% =====================================================================
+
+\subsection*{Mínimos cuadrados}
+
+RANSAC es la versión aleatoria de un método determinista, y para ver
+qué corrige primero hay que ver ese método. Se tienen $n$ puntos
+observados $(x_i, y_i)$ y se busca la recta $\hat{y} = m x + b$ que
+mejor los explique. Para cada punto, la recta predice
+$\hat{y}_i = m x_i + b$, y el \textbf{residuo} es cuánto se equivocó
+en vertical:
+\[
+  e_i = y_i - \hat{y}_i .
+\]
+Mínimos cuadrados escoge $m$ y $b$ que minimizan la suma de los
+residuos al cuadrado:
+\[
+  S(m, b) = \sum_{i=1}^{n} (y_i - m x_i - b)^2 .
+\]
+Se elevan al cuadrado para que los errores por arriba y por abajo no
+se cancelen entre sí, y porque así $S$ es un paraboloide que abre
+hacia arriba, con un solo mínimo que se encuentra derivando.
+
+\subsubsection*{Las ecuaciones normales}
+
+En el mínimo las dos derivadas parciales se anulan:
+\[
+  \frac{\partial S}{\partial b} = -2 \sum_i (y_i - m x_i - b) = 0 ,
+  \qquad
+  \frac{\partial S}{\partial m} = -2 \sum_i x_i (y_i - m x_i - b) = 0 .
+\]
+La primera, dividida entre $-2n$, dice que
+$\bar{y} - m \bar{x} - b = 0$, con $\bar{x}$ y $\bar{y}$ las medias.
+Entonces
+\[
+  b = \bar{y} - m \bar{x} ,
+\]
+o sea, la recta óptima pasa por el punto promedio
+$(\bar{x}, \bar{y})$. Sustituyendo $b$ en la segunda:
+\[
+  \sum_i x_i \bigl( (y_i - \bar{y}) - m (x_i - \bar{x}) \bigr) = 0 .
+\]
+Como $\sum_i (y_i - \bar{y}) = 0$ y $\sum_i (x_i - \bar{x}) = 0$, la
+$x_i$ de afuera se puede cambiar por $x_i - \bar{x}$ sin alterar la
+suma, y despejando
+\[
+  m = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}
+           {\sum_i (x_i - \bar{x})^2} .
+\]
+
+\begin{ojo}
+  El denominador se anula si todas las $x_i$ son iguales. Los puntos
+  quedan en una vertical, que no se puede escribir como
+  $y = m x + b$. Hace falta que las $x$ varíen.
+\end{ojo}
+
+\begin{ejemplo}[Cinco puntos]
+  \label{ej:minimos-cuadrados}
+  Los puntos $(1, 2)$, $(2, 3)$, $(3, 5)$, $(4, 4)$, $(5, 6)$ tienen
+  $\bar{x} = 3$ y $\bar{y} = 4$.
+  \begin{center}
+  \begin{tabular}{cccccccc}
+    \toprule
+    $x_i$ & $y_i$ & $x_i - 3$ & $y_i - 4$ & producto & $(x_i - 3)^2$
+      & $\hat{y}_i$ & $e_i$ \\
+    \midrule
+    $1$ & $2$ & $-2$ & $-2$ & $4$ & $4$ & $2.2$ & $-0.2$ \\
+    $2$ & $3$ & $-1$ & $-1$ & $1$ & $1$ & $3.1$ & $-0.1$ \\
+    $3$ & $5$ & $0$  & $1$  & $0$ & $0$ & $4.0$ & $1.0$ \\
+    $4$ & $4$ & $1$  & $0$  & $0$ & $1$ & $4.9$ & $-0.9$ \\
+    $5$ & $6$ & $2$  & $2$  & $4$ & $4$ & $5.8$ & $0.2$ \\
+    \midrule
+    & & & & $9$ & $10$ & & \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  $m = 9/10 = 0.9$ y $b = 4 - 0.9 \cdot 3 = 1.3$, así que la recta es
+  $\hat{y} = 0.9x + 1.3$. La suma de cuadrados de los residuos queda
+  en $0.04 + 0.01 + 1 + 0.81 + 0.04 = 1.90$, y ninguna otra recta la
+  baja.
+\end{ejemplo}
+
+El cálculo es lineal: en una pasada se acumulan $\sum x_i$,
+$\sum y_i$, $\sum x_i^2$ y $\sum x_i y_i$, de ahí salen las medias y
+las sumas centradas, y con eso $m$ y $b$. Tiempo $\Ord{n}$ y memoria
+extra $\Ord{1}$. Una segunda pasada da los residuos si se necesitan.
+
+\subsubsection*{Lo que lo echa a perder}
+
+Elevar al cuadrado le da mucho peso a los residuos grandes. Un punto a
+distancia $10$ de la recta aporta a $S$ lo mismo que cien puntos a
+distancia $1$, así que la recta prefiere acercarse a él aunque se
+aleje de todos los demás.
+
+Si a los cinco puntos del ejemplo se les agrega uno malo, $(6, -4)$,
+digamos una lectura de un sensor que falló, las medias pasan a
+$\bar{x} = 3.5$ y $\bar{y} \approx 2.67$, el numerador a $-11$ y el
+denominador a $17.5$:
+\[
+  \hat{y} \approx -0.63x + 4.87 .
+\]
+Un solo punto de seis le cambió el signo a la pendiente.
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=0.72\linewidth, height=6.4cm,
+      xmin=0, xmax=7, ymin=-5, ymax=8,
+      xlabel={$x$}, ylabel={$y$},
+      axis lines=left, grid=major, grid style={gray!18},
+      tick label style={font=\small}, label style={font=\small},
+      legend pos=south west,
+      legend style={font=\scriptsize, draw=gray!40},
+      legend cell align=left]
+    \addplot[only marks, mark=*, mark size=2pt, acento]
+      coordinates {(1,2) (2,3) (3,5) (4,4) (5,6)};
+    \addlegendentry{puntos buenos}
+    \addplot[only marks, mark=square*, mark size=2.4pt, red!70!black]
+      coordinates {(6,-4)};
+    \addlegendentry{punto malo}
+    \addplot[thick, green!45!black, domain=0:7] {0.9*x + 1.3};
+    \addlegendentry{$\hat{y} = 0.9x + 1.3$, sin el punto malo}
+    \addplot[thick, dashed, red!70!black, domain=0:7]
+      {-0.62857*x + 4.86667};
+    \addlegendentry{$\hat{y} \approx -0.63x + 4.87$, con él}
+  \end{axis}
+\end{tikzpicture}
+\end{center}
+
+Hay otras dos suposiciones escondidas. Mínimos cuadrados mide
+distancias verticales, no perpendiculares a la recta, así que trata a
+las $x$ como si se hubieran medido sin error. Y funciona bien cuando
+una recta es un modelo razonable y el tamaño del error es parecido en
+todos los puntos. Con pocos puntos malos y bien identificados, se
+quitan a mano. Con muchos, hace falta un método robusto.
+
+% =====================================================================
+
+\subsection*{RANSAC}
+
+RANSAC (\textit{random sample consensus}) es de Fischler y Bolles,
+de 1981. Lo propusieron para ajustar modelos en análisis de imágenes,
+donde es común que una buena parte de los datos sean errores gruesos.
+La idea va al revés que mínimos cuadrados. En lugar de usar todos los
+puntos a la vez y dejar que los malos jalen la recta, se toma el
+mínimo de puntos que determina el modelo, dos para una recta,
+escogidos al azar. Si los dos son buenos, la recta que pasa por ellos
+debería quedar cerca de la verdadera, y los demás puntos buenos lo
+confirman quedando cerca de ella. Los malos, en cambio, quedan lejos y
+no votan.
+
+A los puntos que siguen el modelo se les llama \textbf{inliers} y a
+los que no, \textbf{atípicos} (\textit{outliers}). Una ronda de
+RANSAC escoge dos puntos al azar, traza la recta que pasa por ellos y
+cuenta cuántos puntos quedan a distancia a lo más $\varepsilon$ de
+ella: ese es su \textbf{conjunto de consenso}. Se repite $k$ veces, se
+queda con la recta de consenso más grande y al final se reajusta con
+mínimos cuadrados usando solo los puntos de ese consenso.
+
+\begin{algorithm}[H]
+\caption{\textsc{Ransac-Recta}$(P, k, \varepsilon)$}
+\label{alg:ransac}
+\begin{algorithmic}[1]
+\Procedure{Ransac-Recta}{$P, k, \varepsilon$}
+  \State $C^* \gets \emptyset$ \Comment{mejor consenso hasta ahora}
+  \For{$t \gets 1$ \Hasta $k$}
+    \State escoger al azar dos puntos distintos $p, q \in P$
+    \State $\ell \gets$ la recta que pasa por $p$ y $q$
+    \State $C \gets \set{r \in P : \text{dist}(r, \ell) \le \varepsilon}$
+    \If{$\abs{C} > \abs{C^*}$}
+      \State $C^* \gets C$
+    \EndIf
+  \EndFor
+  \State \Return la recta de mínimos cuadrados de los puntos de $C^*$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+Cada ronda revisa los $n$ puntos para contar el consenso, así que el
+costo es $\Ord{kn}$ más el ajuste final, que es lineal. La distancia
+es la perpendicular a la recta.
+
+\begin{ejemplo}[Los seis puntos, con $\varepsilon = 1$]
+  Tres rondas posibles sobre los seis puntos de arriba:
+  \begin{center}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Par escogido} & \textbf{Recta} & \textbf{Consenso} \\
+    \midrule
+    $(1, 2)$ y $(5, 6)$ & $y = x + 1$ & $5$: todos menos $(6, -4)$ \\
+    $(3, 5)$ y $(4, 4)$ & $y = -x + 8$ & $2$: solo el par \\
+    $(2, 3)$ y $(6, -4)$ & $y = -1.75x + 6.5$ & $2$: solo el par \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Con la primera, $(2, 3)$ cae justo en la recta, $(3, 5)$ y $(4, 4)$
+  quedan a $1/\sqrt{2} \approx 0.71$, y el punto malo a
+  $11/\sqrt{2} \approx 7.8$. Reajustando con mínimos cuadrados sobre
+  esos cinco se recupera $\hat{y} = 0.9x + 1.3$, como si el punto malo
+  no existiera.
+\end{ejemplo}
+
+La segunda ronda del ejemplo es de dos puntos buenos y aun así falla:
+$(3, 5)$ y $(4, 4)$ son de los que tienen más ruido y están pegados,
+así que la recta que pasa por ellos sale con la pendiente equivocada.
+De los diez pares sin el punto malo, solo tres recuperan los cinco
+inliers. Eso hay que tenerlo en cuenta en lo que sigue.
+
+\subsubsection*{Cuántas rondas}
+
+Lo que puede salir mal es que en ninguna ronda se escojan puros
+puntos buenos. Sea $w$ la fracción de inliers y $s$ el número mínimo
+de puntos que determina el modelo ($s = 2$ para una recta). Las
+diapositivas le llaman $n$ a $s$; aquí no, porque $n$ ya es el número
+de puntos.
+
+Si las selecciones se tratan como independientes, una muestra sale
+limpia con probabilidad $w^{s}$, y las $k$ rondas fallan todas con
+probabilidad $(1 - w^{s})^{k}$. Para que al menos una muestra sea
+limpia con probabilidad $p$ hay que pedir $(1 - w^{s})^{k} \le 1 - p$.
+Sacando logaritmo, y volteando la desigualdad porque
+$\ln(1 - w^{s})$ es negativo,
+\[
+  k \ \ge\ \frac{\ln(1 - p)}{\ln(1 - w^{s})} .
+\]
+
+\begin{ejemplo}[Quince observaciones, diez buenas]
+  Se quiere $p = 0.99$, con $w = 10/15 = 2/3$ y $s = 2$. Con la
+  aproximación de selecciones independientes,
+  \[
+    w^2 = \frac{4}{9} , \qquad
+    k \ge \frac{\ln 0.01}{\ln (5/9)} = \frac{-4.605}{-0.588}
+      \approx 7.83 ,
+  \]
+  así que $8$ rondas. Pero los dos puntos de una muestra tienen que
+  ser distintos: después de sacar uno bueno quedan $9$ buenos de $14$,
+  no $10$ de $15$. La probabilidad exacta de una muestra limpia es
+  \[
+    q = \frac{\binom{10}{2}}{\binom{15}{2}} = \frac{45}{105}
+      = \frac{3}{7} \approx 0.429 ,
+  \]
+  un poco menos que $4/9 \approx 0.444$, y entonces
+  \[
+    k \ge \frac{\ln 0.01}{\ln (4/7)} \approx 8.23 ,
+  \]
+  o sea $9$ rondas. Con pocos datos la aproximación se queda corta por
+  una.
+\end{ejemplo}
+
+Con $p = 0.99$ y la fórmula de selecciones independientes, el número
+de rondas crece así:
+
+\begin{center}
+\begin{tabular}{ccc}
+  \toprule
+  $w$ & $s = 2$ (recta) & $s = 4$ \\
+  \midrule
+  $0.9$ & $3$  & $5$ \\
+  $0.7$ & $7$  & $17$ \\
+  $0.5$ & $17$ & $72$ \\
+  $0.3$ & $49$ & $567$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Se encarece rápido cuando los inliers escasean y cuando el modelo
+necesita más puntos, porque $w^{s}$ se desploma. Lo que no aparece en
+la fórmula es el número total de puntos: $k$ depende solo de la
+fracción $w$. En la práctica $w$ no se conoce de antemano. Se empieza
+con una estimación pesimista y, cada vez que aparece un consenso más
+grande, se recalcula $w$ y con ella $k$.
+
+\begin{ojo}
+  La fórmula cuenta como éxito cualquier muestra limpia, y eso es
+  optimista: en el ejemplo de los seis puntos, siete de los diez pares
+  limpios no recuperan el consenso completo. Con inliers ruidosos
+  conviene dejar margen en $k$, o escoger un $\varepsilon$ que tolere
+  el ruido de los buenos sin dejar entrar a los malos. Elegir
+  $\varepsilon$ es parte del problema y no lo resuelve el algoritmo.
+\end{ojo}
+
+RANSAC con $k$ fijo es un Monte Carlo: el tiempo está acotado por las
+$k$ rondas, y con probabilidad a lo más $1 - p$ devuelve una recta
+mala.
+
+% =====================================================================
+
+\subsection*{Bosques aleatorios}
+
+Un árbol de decisión clasifica haciendo una pregunta por nodo sobre
+los atributos del ejemplo, como ``¿asiste a más del $75\%$ de las
+clases?''. Según la respuesta baja por una rama o por la otra hasta
+una hoja que dice la clase. Se entrena escogiendo en cada nodo la
+pregunta que mejor separa las clases de los ejemplos que llegan ahí.
+El problema es que un árbol profundo se aprende los datos de
+entrenamiento casi de memoria, y un cambio chico en esos datos puede
+cambiar la primera pregunta y con ella todo el árbol de abajo. Tiene
+mucha \textbf{varianza}.
+
+Un \textbf{bosque aleatorio} (\textit{random forest}) entrena muchos
+árboles y los pone a votar. Para que el voto sirva, los árboles tienen
+que equivocarse en cosas distintas, y eso se consigue metiendo azar en
+dos lugares.
+
+\subsubsection*{Primera fuente de azar: muestras con reemplazo}
+
+Cada árbol se entrena con una \textbf{muestra bootstrap}: si hay $N$
+filas de entrenamiento, se sacan $N$ al azar \emph{con reemplazo}.
+Algunas filas salen repetidas y otras no salen. Con $N = 6$ filas, de
+la A a la F, tres árboles podrían recibir esto (en naranja, las
+repetidas):
+
+\begin{center}
+\begin{tabular}{lcccccc l}
+  \toprule
+  & \multicolumn{6}{c}{\textbf{Filas sorteadas}}
+    & \textbf{Fuera de la bolsa} \\
+  \midrule
+  Original & A & B & C & D & E & F & \\
+  Árbol 1 & A & C & \textcolor{orange!85!black}{C} & D & F
+    & \textcolor{orange!85!black}{F} & B, E \\
+  Árbol 2 & A & B & D & E & \textcolor{orange!85!black}{E} & F & C \\
+  Árbol 3 & B & \textcolor{orange!85!black}{B} & C & D
+    & \textcolor{orange!85!black}{D} & E & A, F \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Una fila dada no sale en ninguna de las $N$ extracciones con
+probabilidad
+\[
+  \left(1 - \frac{1}{N}\right)^{N} \ \longrightarrow\ \frac{1}{e}
+  \approx 0.368 .
+\]
+Con $N = 6$ es $(5/6)^6 \approx 0.33$: en promedio dos de las seis
+filas se quedan fuera de cada árbol, como en la tabla. Esas filas,
+\textbf{fuera de la bolsa} (\textit{out-of-bag}), sirven para probar
+al árbol con datos que no vio, sin apartar un conjunto de prueba.
+
+\subsubsection*{Segunda fuente: atributos al azar en cada nodo}
+
+Al construir cada nodo no se buscan las preguntas entre todos los $p$
+atributos, sino entre $q$ escogidos al azar, y se toma la mejor de
+esas. En el nodo siguiente se vuelven a sortear. $q$ es cuántos
+candidatos se consideran por nodo, no un límite para el árbol: a lo
+largo de sus nodos un mismo árbol puede terminar usando todos los
+atributos. Para clasificar se suele usar $q \approx \sqrt{p}$.
+
+Sin esto, todos los árboles abrirían con la misma pregunta, la del
+atributo más fuerte, y se parecerían demasiado entre sí.
+
+\subsubsection*{Por qué votar ayuda}
+
+Si tres árboles aciertan cada uno el $70\%$ de las veces y se
+equivocaran de forma independiente, la mayoría acertaría cuando
+aciertan los tres o exactamente dos:
+\[
+  0.7^3 + 3 \cdot 0.7^2 \cdot 0.3 = 0.343 + 0.441 = 0.784 .
+\]
+Con cinco árboles independientes sube a $0.837$. El problema es que
+los árboles no son independientes, porque aprenden de los mismos
+datos; si fueran idénticos, la votación daría exactamente el mismo
+$70\%$ de uno solo. Breiman lo formalizó en 2001: el error del bosque
+depende de qué tan buenos son los árboles individuales y de qué tan
+correlacionados están. Las dos fuentes de azar sirven para bajar la
+correlación. Bajar $q$ las baja más, pero también debilita a cada
+árbol, porque en cada nodo hay menos de dónde escoger.
+
+\begin{ejemplo}[Quién pasa el examen]
+  Un problema sintético con nueve atributos binarios por alumno. Cinco
+  tienen señal: estudiar más de $5$ horas a la semana (F1), asistir a
+  más del $75\%$ (F2), hacer al menos $4$ de $5$ quizzes (F3), entregar
+  al menos el $80\%$ de las tareas (F4) y haber sacado $70$ o más en el
+  tema anterior (F5). Los otros cuatro son señuelos independientes de
+  la etiqueta: dormir bien (F6), retrasos en el traslado (F7), un
+  código del lugar de estudio (F8) y la paridad de la matrícula (F9).
+  El alumno pasa si cumple al menos $3$ de F1 a F5, y luego se volteó
+  al azar el $8\%$ de las etiquetas. $3\,000$ filas de entrenamiento y
+  $2\,000$ de prueba, las mismas para todos los modelos.
+
+  \begin{center}
+  \begin{tabular}{llcc}
+    \toprule
+    \textbf{Modelo} & \textbf{Atributos} & \textbf{Árboles}
+      & \textbf{Aciertos en prueba} \\
+    \midrule
+    Un árbol & fijos: F1, F2, F6 & $1$ & $1\,323$ ($66.2\%$) \\
+    Bosque, $q = 3$ & $3$ de $9$ en cada nodo & $300$
+      & $1\,855$ ($92.8\%$) \\
+    Bosque, $q = 4$ & $4$ de $9$ en cada nodo & $300$
+      & $1\,855$ ($92.8\%$) \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  El árbol solo no puede pasar de ahí porque nunca ve F3, F4 ni F5, y
+  de sus tres atributos uno es señuelo. Si cada atributo vale $1$ con
+  probabilidad $1/2$, lo mejor que se puede hacer sabiendo solo F1 y
+  F2 es predecir ``pasa'' cuando valen $1$ los dos y ``reprueba''
+  cuando no vale ninguno; eso acierta $22$ de cada $32$ alumnos antes
+  del ruido, alrededor del $66\%$ después. Es justo lo que logró el
+  árbol. En el bosque, en cambio, cada atributo es candidato en muchos
+  nodos de muchos árboles. Con $q = 3 = \sqrt{9}$ se cumple la regla
+  de arriba.
+\end{ejemplo}
+
+\begin{ojo}
+  La comparación del ejemplo mezcla tres efectos, los atributos al
+  azar, las muestras bootstrap y el voto, y no aísla ninguno; además
+  el árbol solo juega con desventaja, porque se le negaron tres
+  atributos con señal. Hay otro detalle: si el $8\%$ de etiquetas
+  volteadas también está en las filas de prueba, ningún clasificador
+  puede pasar en promedio del $92\%$, así que el bosque está en el
+  techo y no hay más que ganar. Es un resultado sintético; en datos
+  reales un bosque no siempre mejora, y se valida con datos que no se
+  usaron para entrenar.
+\end{ojo}
+
+Para predecir, el ejemplo pasa por los $T$ árboles y gana la clase con
+más votos. Por ejemplo, un alumno con F1 a F9 iguales a
+$1, 1, 0, 1, 1, 1, 0, 1, 1$ cumple cuatro de las cinco condiciones
+con señal y su etiqueta es ``pasa''. En un bosque chico de tres
+árboles de profundidad dos, un árbol que abrió preguntando por F2 y
+luego por F3 dice ``reprueba'', y los otros dos dicen ``pasa''. Gana
+``pasa'', dos contra uno.
+
+En costo, con $T$ árboles, $N$ filas, profundidad $D$ y $q$ atributos
+candidatos por nodo, el entrenamiento es del orden de
+$\Ord{T q N D}$ si evaluar un corte es lineal en las filas que llegan
+al nodo. Depende mucho de cómo se busca el corte, de si se ordena y
+de cómo se limita la profundidad. Predecir cuesta $\Ord{T D}$: un
+camino de la raíz a una hoja en cada árbol.
+
+\begin{observacion}
+  Ho propuso en 1995 los bosques de decisión aleatorios, con
+  subespacios de atributos al azar, para reconocimiento de documentos
+  e imágenes. Breiman formalizó en 2001 los bosques aleatorios como
+  se usan hoy, con bootstrap y atributos por nodo, y analizó su error.
+\end{observacion}
+
+% =====================================================================
+
+\subsection*{Quick sort con pivote aleatorio}
+
+En la clase del 10 de septiembre quick sort salió con dos
+recurrencias según cómo caiga el pivote: $\Tht{n \log n}$ si corta
+parejo y $\Tht{n^2}$ si siempre toca un extremo. Con una regla fija,
+como tomar siempre el último elemento, el peor caso es un arreglo que
+ya viene ordenado. Eso no tiene nada de raro: pasa cada vez que se
+vuelven a ordenar datos a los que solo se les agregaron unos cuantos
+elementos. Y como la regla es fija, cualquiera puede fabricar una
+entrada mala.
+
+La versión aleatoria escoge el pivote uniformemente al azar entre los
+elementos del subarreglo activo, y nada más cambia. Ninguna entrada
+es mala de antemano, porque lo que decide el corte ya no es el orden
+de los datos sino las monedas del algoritmo.
+
+\begin{algorithm}[H]
+\caption{\textsc{Quicksort-Aleatorio}$(A, p, r)$}
+\label{alg:quicksort-aleatorio}
+\begin{algorithmic}[1]
+\Procedure{Quicksort-Aleatorio}{$A, p, r$}
+  \If{$p < r$}
+    \State $q \gets \textsc{Partición-Aleatoria}(A, p, r)$
+    \State \textsc{Quicksort-Aleatorio}$(A, p, q - 1)$
+    \State \textsc{Quicksort-Aleatorio}$(A, q + 1, r)$
+  \EndIf
+\EndProcedure
+\Statex
+\Function{Partición-Aleatoria}{$A, p, r$}
+  \State $i \gets$ entero al azar, uniforme en $\set{p, \dots, r}$
+  \State \Intercambiar $A[i] \leftrightarrow A[r]$
+    \Comment{el pivote queda al final}
+  \State $x \gets A[r]$, \quad $i \gets p - 1$
+  \For{$j \gets p$ \Hasta $r - 1$}
+    \If{$A[j] \le x$}
+      \State $i \gets i + 1$; \ \Intercambiar $A[i] \leftrightarrow A[j]$
+    \EndIf
+  \EndFor
+  \State \Intercambiar $A[i + 1] \leftrightarrow A[r]$
+  \State \Return $i + 1$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+Las líneas 11 a 18 son la partición de siempre: el pivote se compara
+contra todos los demás del subarreglo, los menores o iguales se van a
+la izquierda y al final el pivote queda en su lugar definitivo. Lo
+único nuevo son las líneas 9 y 10, que sortean quién es el pivote y
+lo mandan al final para que la partición lo encuentre donde lo espera.
+
+\begin{ejemplo}[Una corrida sobre nueve elementos]
+  Entrada: $7, 2, 9, 4, 3, 8, 1, 6, 5$. En cada llamada se sortea el
+  pivote dentro del subarreglo activo; en esta corrida salieron $4$,
+  luego $2$ en la izquierda, $8$ en la derecha y $6$ dentro de lo que
+  quedó de la derecha. En el árbol, el pivote de cada llamada en
+  naranja y los casos base en verde:
+  \begin{center}
+  \begin{tikzpicture}[
+    level distance=1.35cm,
+    level 1/.style={sibling distance=6.4cm},
+    level 2/.style={sibling distance=3cm},
+    level 3/.style={sibling distance=1.6cm},
+    nodo/.style={draw, rounded corners=2pt, fill=fondoIdea,
+                 font=\small, inner sep=3pt},
+    base/.style={nodo, fill=fondoResultado},
+    edge from parent/.style={draw, gray}]
+    \newcommand{\pivoteQS}[1]{{\color{orange!85!black}\mathbf{#1}}}
+    \node[nodo] {$7\ 2\ 9\ \pivoteQS{4}\ 3\ 8\ 1\ 6\ 5$}
+      child {node[nodo] {$\pivoteQS{2}\ 3\ 1$}
+        child {node[base] {$1$}
+          edge from parent node[nota, left] {$< 2$}}
+        child {node[base] {$3$}
+          edge from parent node[nota, right] {$> 2$}}
+        edge from parent node[nota, above left] {$< 4$}}
+      child {node[nodo] {$7\ 9\ \pivoteQS{8}\ 6\ 5$}
+        child {node[nodo] {$7\ \pivoteQS{6}\ 5$}
+          child {node[base] {$5$}}
+          child {node[base] {$7$}}
+          edge from parent node[nota, left] {$< 8$}}
+        child {node[base] {$9$}
+          edge from parent node[nota, right] {$> 8$}}
+        edge from parent node[nota, above right] {$> 4$}};
+  \end{tikzpicture}
+  \end{center}
+  Los grupos se escriben en el orden en que venían; una partición en
+  el lugar los puede revolver por dentro, pero lo único que importa es
+  qué queda de cada lado del pivote. Al regresar de la recursión, cada
+  pivote queda entre lo que se acomodó a su izquierda y a su derecha:
+  $1, 2, 3, 4, 5, 6, 7, 8, 9$.
+
+  Comparaciones: $8$ en la primera partición, $2$ en la de
+  $\set{2, 3, 1}$, $4$ en la de $\set{7, 9, 8, 6, 5}$ y $2$ en la de
+  $\set{7, 6, 5}$, en total $16$. El peor caso con nueve elementos
+  serían $9 \cdot 8 / 2 = 36$.
+\end{ejemplo}
+
+Otra corrida sobre la misma entrada sorteará otros pivotes, hará
+otras comparaciones y tardará otro tanto. La salida va a ser la misma.
+Es un algoritmo Las Vegas: siempre ordena bien, y lo único aleatorio
+es cuánto se tarda.
+
+\subsubsection*{Por qué el promedio es $\Tht{n \log n}$}
+
+El trabajo de quick sort está en las comparaciones de la partición,
+así que basta contar comparaciones. Sean $z_1 < z_2 < \dots < z_n$ los
+elementos ya ordenados, que se suponen distintos, y sea $X$ el número
+total de comparaciones. Dos observaciones:
+
+\begin{itemize}[itemsep=0.3em]
+  \item Dos elementos solo se comparan si uno de ellos es el pivote en
+        ese momento, y un pivote ya no participa en las llamadas de
+        abajo. Así que cada par se compara a lo más una vez.
+  \item Sea el bloque $\set{z_i, z_{i+1}, \dots, z_j}$. Mientras no se
+        escoja como pivote ningún elemento del bloque, el bloque
+        entero viaja junto en el mismo subarreglo. El primer pivote
+        que cae en el bloque decide todo: si es $z_i$ o $z_j$, se
+        compara con todo su subarreglo, incluido el otro extremo; si
+        es uno de en medio, manda a $z_i$ a la izquierda y a $z_j$ a la
+        derecha, y esos dos ya nunca se encuentran.
+\end{itemize}
+
+El pivote es uniforme, así que el primero que cae en el bloque es
+cualquiera de sus $j - i + 1$ elementos con la misma probabilidad:
+\[
+  \Pr[\, z_i \text{ y } z_j \text{ se comparan} \,]
+    = \frac{2}{j - i + 1} .
+\]
+Por linealidad de la esperanza se suman estas probabilidades sobre
+todos los pares. Escribiendo $k = j - i$,
+\[
+  E[X] = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} \frac{2}{j - i + 1}
+       = \sum_{i=1}^{n-1} \sum_{k=1}^{n-i} \frac{2}{k + 1}
+       < \sum_{i=1}^{n-1} \sum_{k=1}^{n} \frac{2}{k}
+       = \Ord{n \log n} ,
+\]
+porque la suma armónica $\sum_{k=1}^{n} 1/k$ vale $\ln n + \Ord{1}$.
+Con más cuidado sale $E[X] \approx 2n \ln n \approx 1.39\, n \lg n$.
+
+En la corrida del ejemplo, $4$ y $5$ son vecinos en el orden
+($j - i + 1 = 2$), así que se comparan con probabilidad $1$: en
+cualquier corrida, alguno de los dos tiene que ser pivote antes de que
+algo los separe. $1$ y $9$, en cambio, solo se comparan si el primer
+pivote es uno de ellos, con probabilidad $2/9$. En esta corrida el
+primer pivote fue $4$ y nunca se vieron.
+
+\begin{center}
+\begin{tabular}{rrr}
+  \toprule
+  $n$ & \textbf{comparaciones esperadas} & \textbf{peor caso},
+    $n(n-1)/2$ \\
+  \midrule
+  $9$           & $20.6$              & $36$ \\
+  $1\,000$      & $10\,986$           & $499\,500$ \\
+  $1\,000\,000$ & $2.5 \times 10^{7}$ & $5 \times 10^{11}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+El peor caso sigue existiendo: si cada pivote sorteado cae en un
+extremo de su subarreglo, se hacen las $n(n-1)/2$ comparaciones. Pero
+eso pasa con probabilidad
+\[
+  \prod_{k=2}^{n} \frac{2}{k} = \frac{2^{\,n-1}}{n!} ,
+\]
+que para $n = 9$ ya es $0.0007$ y para $n = 20$ anda por $10^{-13}$.
+La pila de recursión mide $\Ord{\log n}$ en promedio y $\Ord{n}$ en el
+peor caso.
+
+\begin{ojo}
+  El análisis supone claves distintas y pivotes sorteados de forma
+  uniforme e independiente. Con muchas claves repetidas el pivote
+  aleatorio no salva nada: si todas son iguales, la partición de
+  arriba manda todo a la izquierda sin importar cuál se sortee, y
+  quick sort vuelve a ser $\Tht{n^2}$. La solución es partir en tres
+  grupos, menores, iguales y mayores, y no recursar sobre el de los
+  iguales.
+\end{ojo}
+
+\begin{observacion}
+  Quick sort es de Hoare, de 1962. Sedgewick analizó en 1977 el
+  tiempo esperado de las implementaciones prácticas, que es de donde
+  salen las constantes que usan las bibliotecas.
+\end{observacion}
+
+% =====================================================================
+
+\subsection*{Tres papeles del azar}
+
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{3.2cm}%
+                 >{\raggedright\arraybackslash}p{2.6cm}%
+                 >{\raggedright\arraybackslash}p{5cm}}
+  \toprule
+  \textbf{Algoritmo} & \textbf{Qué se sortea} & \textbf{Tipo}
+    & \textbf{Garantía y costo} \\
+  \midrule
+  RANSAC & la muestra mínima de puntos & Monte Carlo
+    & con $k$ rondas falla con probabilidad a lo más $1 - p$;
+      $\Ord{kn}$, y $k$ crece cuando escasean los inliers \\
+  \addlinespace
+  Bosque aleatorio & filas con reemplazo y atributos por nodo
+    & ninguno de los dos
+    & se busca calidad de la predicción, sin garantía; entrenar
+      $\Ord{T q N D}$, predecir $\Ord{T D}$ \\
+  \addlinespace
+  Quick sort aleatorio & el pivote & Las Vegas
+    & siempre ordena; $\Tht{n \log n}$ esperado y $\Tht{n^2}$ en el
+      peor caso \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{idea}
+  Al hablar del desempeño de un algoritmo aleatorio hay que decir de
+  qué medida se habla: tiempo esperado, peor caso, o una cota que se
+  cumple con alta probabilidad. ``Quick sort es $n \log n$'' es cierto
+  en esperanza y falso en el peor caso, y las dos cosas valen para el
+  mismo código.
+\end{idea}
 
 \end{document}
 
