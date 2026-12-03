@@ -986,15 +986,18 @@ margin-left: auto;
 margin-right: 0; }
 </style>
   <style>
-:root { --r-main-font-size: 29px; --teal: #0b9aa6;
---teal-osc: #0f4c5c; --magenta: #a83487; --ambar: #c97a05;
---tinta: #2b2b2b; --tinta2: #52514e; --crema: #f6f4ec;
---linea: #d9d5c6; }
+:root { --r-main-font-size: 29px; --teal: #4a5866;
+--teal-osc: #1f2a36; --magenta: #8b2332; --ambar: #6e6e6e;
+--tinta: #222222; --tinta2: #555555; --crema: #f5f5f5;
+--linea: #d4d4d4;
+--r-background-color: #f7f7f7;
+--r-heading-color: #1f2a36;
+--r-link-color: #1f2a36; }
 .reveal { color: var(--tinta); }
 .reveal .slides section { padding-bottom: 44px; }
 .reveal h2 { color: var(--teal-osc); font-size: 1.35em;
 padding-bottom: 6px; border-bottom: 3px solid var(--teal);
-margin-bottom: 20px; text-transform: none; letter-spacing: 0; }
+margin-bottom: 18px; text-transform: none; letter-spacing: 0; }
 .reveal .slide-number { font-size: 15px; color: var(--tinta2);
 background: none; }
 .reveal .slides section .aside,
@@ -1002,14 +1005,13 @@ background: none; }
 position: absolute; bottom: 38px; left: 0; right: 0;
 font-size: 15px !important; line-height: 1.25;
 color: var(--tinta2); text-align: left; }
-#title-slide .title { color: #f6f4ec; font-size: 2.0em; }
-#title-slide .subtitle { color: #d9d5c6; font-size: 22px;
-font-style: italic; margin: 10px auto 30px; max-width: 900px; }
-#title-slide .quarto-title-author-name { color: #f6f4ec; }
+#title-slide .title { color: #f5f5f5; font-size: 1.9em; }
+#title-slide .quarto-title-author-name { color: #f5f5f5; }
 #title-slide .quarto-title-authors { flex-direction: column;
 align-items: center; gap: 0; }
 #title-slide .portada-inst { font-size: 22px; margin: 4px 0 0;
-color: #7fd6dd; letter-spacing: 2px; }
+color: #c3cad2; letter-spacing: 2px; }
+#title-slide .portada-liga { font-size: 20px; color: #d4d4d4; }
 .reveal .slides section.level1 { text-align: left; }
 .reveal .slides section.level1 h1 { color: var(--teal-osc);
 font-size: 2.1em; margin-top: 150px; text-transform: none;
@@ -1017,11 +1019,7 @@ letter-spacing: 0; }
 .reveal .slides section.level1 h1 .num { display: block;
 font-size: 150px; line-height: 1; color: var(--teal);
 opacity: .35; margin-bottom: 4px; }
-.reveal .slides section.level1 .lema { font-size: 30px;
-color: var(--tinta2); font-style: italic; }
-.nota { font-size: 21px; color: var(--tinta2); line-height: 1.4; }
-.teal { color: var(--teal); } .mag { color: var(--magenta); }
-.amb { color: var(--ambar); } .gris { color: #8a8984; }
+.nota { font-size: 23px; color: var(--tinta2); line-height: 1.4; }
 .ficha { background: #fff; border: 1px solid var(--linea);
 border-radius: 4px; padding: 10px 20px; margin: 12px 0;
 box-shadow: 3px 3px 0 var(--linea); font-size: 25px; }
@@ -1029,50 +1027,68 @@ box-shadow: 3px 3px 0 var(--linea); font-size: 25px; }
 .ficha.f-teal { border-left: 10px solid var(--teal); }
 .ficha.f-mag { border-left: 10px solid var(--magenta); }
 .ficha.f-amb { border-left: 10px solid var(--ambar); }
-.pregunta { background: var(--teal-osc); color: #f6f4ec;
-border-radius: 4px; padding: 14px 26px; margin: 4px 0 6px;
-font-size: 28px; line-height: 1.35; font-style: italic; }
+.pregunta { background: var(--teal-osc); color: #f5f5f5;
+border-radius: 4px; padding: 14px 26px; margin: 14px 0 6px;
+font-size: 27px; line-height: 1.35; font-style: italic; }
 .pregunta p { margin: 0; }
-.pregunta .etiqueta { display: block; font-size: 15px;
-font-style: normal; letter-spacing: 2px; color: #7fd6dd;
-text-transform: uppercase; margin-bottom: 6px; }
-.cifras { display: flex; gap: 0; margin-top: 18px;
+.cifras { display: flex; gap: 0; margin-top: 16px;
 border-top: 1px solid var(--linea);
 border-bottom: 1px solid var(--linea); }
-.cifras > div { flex: 1; padding: 14px 22px;
+.cifras > div { flex: 1; padding: 12px 20px;
 border-right: 1px solid var(--linea); }
 .cifras > div:last-child { border-right: none; }
-.cifras b { display: block; font-size: 52px; line-height: 1.05;
+.cifras b { display: block; font-size: 46px; line-height: 1.05;
 color: var(--teal-osc); font-weight: 700; }
-.cifras span { font-size: 19px; color: var(--tinta2); }
-.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+.cifras b.mag { color: var(--magenta); }
+.cifras span { font-size: 20px; color: var(--tinta2); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
 margin-top: 10px; }
 .tres { display: grid; grid-template-columns: 1fr 1fr 1fr;
 gap: 16px; margin-top: 10px; }
-.dos > div, .tres > div { background: #fff;
+.cuatro { display: grid; grid-template-columns: repeat(4, 1fr);
+gap: 14px; margin-top: 10px; }
+.dos > div, .tres > div, .cuatro > div { background: #fff;
 border: 1px solid var(--linea); border-radius: 4px;
-padding: 12px 18px; font-size: 22px; line-height: 1.38; }
-.dos > div > b:first-child, .tres > div > b:first-child {
-display: block; font-size: 24px; margin-bottom: 6px; }
-.dos > div.t, .tres > div.t { border-top: 5px solid var(--teal); }
-.dos > div.m, .tres > div.m {
+padding: 12px 18px; font-size: 24px; line-height: 1.34; }
+.dos > div > b:first-child, .tres > div > b:first-child,
+.cuatro > div > b:first-child { display: block; font-size: 25px;
+margin-bottom: 6px; color: var(--teal-osc); }
+.dos > div.t, .tres > div.t, .cuatro > div.t {
+border-top: 5px solid var(--teal); }
+.dos > div.m, .tres > div.m, .cuatro > div.m {
 border-top: 5px solid var(--magenta); }
-.dos > div.a, .tres > div.a { border-top: 5px solid var(--ambar); }
-.dos .sec, .tres .sec { display: block; margin-top: 8px;
-font-size: 15px; letter-spacing: 2px; color: #8a8984;
-text-transform: uppercase; }
-.lista-chica li { font-size: 22px; margin-bottom: 4px; }
-table.datos { font-size: 21px; border-collapse: collapse;
+.dos > div.a, .tres > div.a, .cuatro > div.a {
+border-top: 5px solid var(--ambar); }
+.dos > div.o, .tres > div.o, .cuatro > div.o {
+border-top: 5px solid var(--teal-osc); }
+.pipa { display: flex; align-items: stretch; gap: 10px;
+margin-top: 14px; }
+.pipa > div { flex: 1; background: #fff; border: 1px solid
+var(--linea); border-top: 5px solid var(--teal); padding: 12px
+14px; font-size: 21px; line-height: 1.34; }
+.pipa > div b { display: block; font-size: 24px;
+color: var(--teal-osc); margin-bottom: 4px; }
+.pipa > div.v { border-top-color: var(--magenta); }
+.pipa > div.a { border-top-color: var(--ambar); }
+.pipa > div.o { border-top-color: var(--teal-osc); }
+table.datos { font-size: 24px; border-collapse: collapse;
 width: auto !important; margin: 6px auto; }
 table.datos th { border-bottom: 2px solid var(--teal-osc);
-color: var(--teal-osc); text-align: left; padding: 6px 14px; }
-table.datos td { padding: 6px 14px;
+color: var(--teal-osc); text-align: left; padding: 5px 12px;
+vertical-align: bottom; }
+table.datos td { padding: 5px 12px;
 border-bottom: 1px solid var(--linea); text-align: left;
 vertical-align: top; }
-table.datos.compacta th, table.datos.compacta td {
-padding: 4px 12px; }
-table.datos th.t { border-top: 5px solid var(--teal); }
-.refs li { font-size: 21px; margin-bottom: 10px; }
+table.datos.ancha { width: 100% !important; }
+table.datos.config { font-size: 25px; width: 100% !important;
+margin-top: 8px; }
+table.datos.config td { padding: 9px 12px; line-height: 1.3; }
+table.datos.config td:first-child { color: var(--teal-osc);
+font-weight: 700; white-space: nowrap; }
+.fase { display: block; font-size: 15px; letter-spacing: 1px;
+text-transform: uppercase; color: var(--tinta2);
+margin: 6px 0 2px; }
+.refs li { font-size: 19px; margin-bottom: 8px; line-height: 1.3; }
 .reveal ul { margin-left: 1em; }
 .reveal li { margin-bottom: 6px; }
 </style>
@@ -1081,9 +1097,8 @@ table.datos th.t { border-top: 5px solid var(--teal); }
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#0f4c5c" class="quarto-title-block center">
+<section id="title-slide" data-background-color="#1f2a36" class="quarto-title-block center">
   <h1 class="title">Ética en la investigación científica</h1>
-  <p class="subtitle">Pruzan (2016), Dawson (2002) y el comité de IA del MIT (2026)</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -1100,31 +1115,28 @@ Arturo Zabdi Reyes Pérez
 
 </section>
 <section>
-<section id="la-ética-en-la-ciencia" class="title-slide slide level1 center">
-<h1><span class="num">01</span>La ética en la ciencia</h1>
-<p><span class="lema">La ciencia no es una actividad neutral</span></p>
+<section id="ética" class="title-slide slide level1 center">
+<h1><span class="num">01</span>Ética</h1>
+<!-- --------------------------------- 03 ---------------------------------- -->
 </section>
-<section id="por-qué-hablar-de-ética" class="slide level2">
-<h2>Por qué hablar de ética</h2>
-<p>La ciencia ya puede <strong>destruir en masa, modificar genes, invadir la vida privada, contaminar</strong> y crear vida artificial.</p>
+<section id="contexto" class="slide level2">
+<h2>Contexto</h2>
+<p>La ciencia ya tiene tecnologías con potencial de <strong>destrucción masiva</strong>, de <strong>modificar genes</strong>, de <strong>intervenir en la vida privada</strong>, de <strong>contaminar</strong> y de crear vida artificial.</p>
 <ul>
-<li class="fragment">Su poder para modelar, predecir y controlar creció. La atención a los problemas éticos que trae, no.</li>
-<li class="fragment">Decisiones que afectan a millones se han tomado por <strong>conveniencia industrial, imperativos tecnológicos y presión económica</strong>, y también por razones políticas y militares.</li>
-<li class="fragment">La ciencia compite por puestos, prestigio y financiamiento, igual que un mercado. Y como al mercado, se le exigen estándares éticos.</li>
+<li>Su capacidad para modelar, predecir y controlar creció sin que creciera igual la atención a los problemas éticos que trae</li>
+<li>Decisiones que afectaron a millones se tomaron por conveniencia industrial, imperativos tecnológicos y presiones económicas, y también por razones políticas y militares</li>
 </ul>
 <div class="fragment fade-up">
-<div class="ficha f-teal">
-<p>La investigación no es solo una actividad neutral y objetiva: es una <strong>profesión</strong>, con los valores, la ética y las responsabilidades de sus instituciones y de cada uno de sus miembros.</p>
+<div class="ficha f-mag">
+<p>La investigación no es solo una actividad neutral y objetiva, es también una <strong>profesión</strong> con los valores, la ética y las responsabilidades de sus instituciones y de cada uno de sus miembros.</p>
 </div>
 </div>
 
 <aside class="notes">
 <ul>
-<li>La ciencia ya tiene tecnologías que pueden afectar las condiciones básicas de la vida en el planeta.</li>
-<li>Pruzan: ese poder creció sin que creciera la atención a la ética.</li>
-<li>Cita a Radin: conveniencia industrial, imperativos tecnológicos, presión económica. Pruzan agrega lo político y lo militar.</li>
-<li>Hay competencia por puestos, premios y rankings de universidades y de revistas. Eso trae exigencias éticas, como en el mercado.</li>
-<li>Idea central: investigar es una profesión con valores y responsabilidades.</li>
+<li><p>Así abre Pruzan el capítulo 10.</p></li>
+<li><p>La frase de las decisiones es de Radin (1997). Lo político y lo militar lo agrega Pruzan.</p></li>
+<li><p>La ciencia compite por financiamiento, premios y rankings igual que un mercado, y por eso se le piden estándares éticos.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -1137,104 +1149,70 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<!-- --------------------------------- 04 ---------------------------------- -->
 <aside><div>
 <p>Pruzan (2016), cap. 10, p. 273, y sec. 4.4, p. 113</p>
 </div></aside></section>
-<section id="tres-fuentes" class="slide level2">
-<h2>Tres fuentes</h2>
+<section id="definición" class="slide level2">
+<h2>Definición</h2>
+<div class="ficha f-teal">
+<p><strong>Ética</strong>, las normas y estándares que guían las decisiones sobre la conducta y las relaciones con otros.</p>
+</div>
+<div class="ficha f-mag">
+<p><strong>Ética de la investigación</strong>, tratar con honestidad y respeto a los participantes y a la información que dan.</p>
+</div>
+<div class="dos">
+<div class="fragment fade-up t"><b>Moral y ética</b>La moral son las
+normas de un grupo. La ética trata de cómo se comunican y coordinan
+grupos con morales distintas.</div>
+<div class="fragment fade-up t"><b>Ética y ley</b>Rebasar el límite de
+velocidad en una carretera vacía es ilegal y pocos lo llamarían no
+ético. Manejar dentro del límite de forma que puede dañar a otros es
+legal y no es ético.</div>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Pruzan no da una definición estricta a propósito, usa la de todos los días. La segunda es de Dawson.</p></li>
+<li><p>En la contabilidad ética de Pruzan un acto es ético si todos los afectados lo aprueban.</p></li>
+<li><p>Leyes y códigos no sustituyen a la conciencia. En un dilema complejo la conciencia necesita información y la opinión de expertos.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 05 ---------------------------------- -->
+<aside><div>
+<p>Pruzan (2016), sec. 10.1, pp. 275-276, y sec. 10.1.2, p. 280; Dawson (2002), cap. 13, p. 146</p>
+</div></aside></section>
+<section id="conducta-no-ética" class="slide level2">
+<h2>Conducta no ética</h2>
+<p>Casi siempre se habla de ética para señalar su ausencia. Pruzan la llama <em>unethics</em> y ubica tres áreas.</p>
 <div class="tres">
-<div class="t"><b>Pruzan (2016)</b><i>Research Methodology: The Aims,
-Practices and Ethics of Science.</i> Metodología para el posgrado en
-ciencias naturales. Cierra con un capítulo de ética y responsabilidad.
-Aporta los principios y los casos.</div>
-<div class="m"><b>Dawson (2002)</b><i>Practical Research Methods.</i>
-Guía práctica para investigar con personas: entrevistas, grupos focales,
-cuestionarios. Aporta el trato con los participantes.</div>
-<div class="a"><b>Comité del MIT (2026)</b>Informe sobre el uso de IA en
-la enseñanza, el aprendizaje y la formación en investigación. Aporta la
-ética de usar IA al investigar.</div>
-</div>
-<p><span class="nota">El color de cada fuente se repite en toda la presentación: <span class="teal">teal</span> Pruzan, <span class="mag">magenta</span> Dawson y <span class="amb">ámbar</span> el MIT.</span></p>
-<aside class="notes">
-<ul>
-<li>Tres fuentes, tres escalas.</li>
-<li>Pruzan: libro de metodología para doctorado en ciencias naturales. Su último capítulo es ética y responsabilidad. Es la fuente principal.</li>
-<li>Dawson: guía para quien investiga con personas. Su capítulo 13 es cómo ser un investigador ético.</li>
-<li>MIT: informe de agosto de 2026 de un comité sobre IA en la enseñanza y la formación en investigación.</li>
-<li>Cada color es una fuente durante toda la presentación.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-</section>
-<section id="qué-entendemos-por-ética" class="slide level2">
-<h2>Qué entendemos por ética</h2>
-<div class="ficha f-teal">
-<p>Las <strong>normas y estándares que guían las decisiones</strong> sobre la conducta y las relaciones con otros.</p>
-</div>
-<div class="ficha f-mag">
-<p>Ética de la investigación: tratar a los participantes y la información que nos dan con <strong>honestidad y respeto</strong>.</p>
-</div>
-<ul>
-<li class="fragment">Moral: las normas de un grupo. Ética: cómo se coordinan grupos con morales distintas.</li>
-<li class="fragment">Un acto es ético si <strong>todas las partes afectadas</strong> lo aprueban.</li>
-<li class="fragment"><strong>Legal no es lo mismo que ético.</strong> Rebasar el límite de velocidad en una carretera vacía es ilegal; manejar dentro del límite poniendo en riesgo a otros es legal, y no es ético.</li>
-</ul>
-
-<aside class="notes">
-<ul>
-<li>Pruzan no da una definición cerrada a propósito: usa la de todos los días.</li>
-<li>Dawson la aterriza para quien investiga con personas.</li>
-<li>La moral es de un grupo; la ética coordina grupos con morales distintas.</li>
-<li>Pruzan y un colega propusieron la contabilidad ética: un acto es ético si todos los afectados lo aprueban.</li>
-<li>Leyes y códigos ayudan, pero no sustituyen a la conciencia. Y en un dilema complejo la conciencia necesita información: riesgos, beneficios, opinión de expertos.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>Pruzan (2016), sec. 10.1 y 10.1.2, pp. 275-281; Dawson (2002), cap. 13, p. 146</p>
-</div></aside></section>
-<section id="dónde-se-rompe-la-ética" class="slide level2">
-<h2>Dónde se rompe la ética</h2>
-<p>Pruzan agrupa la conducta sin base ética en tres áreas.</p>
-<div class="dos">
-<div class="t"><b>1. Daño</b>a seres sintientes y al ambiente.
-<span class="sec">Sección 05</span></div>
-<div class="t"><b>2. Falta de consentimiento</b>informado, e invasión de
-la privacidad.<span class="sec">Sección 02</span></div>
-<div class="t"><b>3. Engaño y coerción</b>para obtener lo que de otro
-modo no se obtendría.<span class="sec">Sección 04</span></div>
-<div class="t"><b>Y contra el propio proceso</b>las guías de integridad
-agregan fabricar, falsificar y plagiar.
-<span class="sec">Sección 03</span></div>
+<div class="t"><b>Daño</b>a seres sintientes y al ambiente, como en las
+pruebas con animales o el DDT</div>
+<div class="m"><b>Falta de consentimiento</b>informado, e invasión de la
+privacidad, en los estudios con personas</div>
+<div class="a"><b>Engaño y coerción</b>para obtener conocimiento difícil
+de conseguir de otro modo, como en los experimentos de Milgram</div>
 </div>
 <div class="fragment fade-up">
-<p><span class="nota">Casi siempre que se habla de ética se habla de su ausencia. La sección 06 trata la otra cara: qué hacer, no solo qué evitar.</span></p>
+<div class="ficha f-teal">
+<p>Las leyes, los reglamentos y los códigos de ética buscan prevenir esta conducta, pero cumplir la ley no basta para decir que algo es ético.</p>
+</div>
 </div>
 
 <aside class="notes">
 <ul>
-<li>Pruzan observa que cuando hablamos de ética casi siempre hablamos de su ausencia. Lo llama &quot;unethics&quot;.</li>
-<li>Tres áreas: daño, falta de consentimiento, engaño y coerción.</li>
-<li>Las guías de integridad agregan las faltas contra el proceso: fabricar, falsificar, plagiar.</li>
-<li>Así se ordena la presentación. Al final, la otra cara.</li>
+<li><p>Son las tres áreas a las que Pruzan regresa en todo el capítulo.</p></li>
+<li><p>Las guías de integridad agregan fabricar, falsificar y plagiar, que son faltas contra el propio proceso. Eso va en la sección 03.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -1247,35 +1225,34 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<!-- --------------------------------- 06 ---------------------------------- -->
 <aside><div>
-<p>Pruzan (2016), sec. 10.1.2, pp. 279-283</p>
+<p>Pruzan (2016), sec. 10.1.2, pp. 279-280</p>
 </div></aside></section></section>
 <section>
-<section id="respeto-y-consentimiento" class="title-slide slide level1 center">
-<h1><span class="num">02</span>Respeto y consentimiento</h1>
-<p><span class="lema">La investigación entra en la vida de las personas</span></p>
+<section id="investigación-con-personas" class="title-slide slide level1 center">
+<h1><span class="num">02</span>Investigación con personas</h1>
+<!-- --------------------------------- 07 ---------------------------------- -->
 </section>
-<section id="respetar-a-quien-participa" class="slide level2">
-<h2>Respetar a quien participa</h2>
-<p>Sin la ayuda de otras personas no hay investigación. Si les pedimos su tiempo, les debemos algo a cambio.</p>
+<section id="participantes" class="slide level2">
+<h2>Participantes</h2>
+<p>La investigación depende de la ayuda de otras personas y se mete en su vida.</p>
 <ul>
-<li class="fragment">Hay participantes <strong>vulnerables</strong> por su edad, su posición social o su falta de poder. Con menores, un padre o tutor presente.</li>
-<li class="fragment">La investigación <strong>no debe crear falsas esperanzas</strong> ni ansiedad innecesaria, y debe interrumpir lo menos posible la vida de nadie.</li>
-<li class="fragment">Nadie debe ser <strong>obligado, intimidado ni engatusado</strong> para participar.</li>
+<li>Algunos participantes son <strong>vulnerables</strong> por su edad, su posición social o su falta de poder. Con menores debe estar presente un padre o tutor</li>
+<li>No se deben crear <strong>falsas esperanzas</strong> ni ansiedad innecesaria, y hay que interrumpir lo menos posible la vida de las personas</li>
+<li>Si para alguien fue una mala experiencia, se averigua por qué para que no se repita</li>
 </ul>
 <div class="fragment fade-up">
 <div class="ficha f-mag">
-<p>El anonimato y la confidencialidad se cuidan, pero lo dicho en confianza <strong>no tiene privilegio legal</strong>: un tribunal puede pedirlo. Si el tema es delicado, hay que avisarlo antes.</p>
+<p>Lo que un participante dice en confianza <strong>no tiene privilegio legal</strong>, un tribunal puede pedirlo. Si la información es muy delicada hay que avisarle antes.</p>
 </div>
 </div>
 
 <aside class="notes">
 <ul>
-<li>Dawson parte de algo simple: dependemos de la gente que nos ayuda.</li>
-<li>Vulnerables por edad, estatus o falta de poder. Con menores, tutor presente; con enfermos o ancianos, a veces un apoderado.</li>
-<li>No dar falsas esperanzas ni causar ansiedad.</li>
-<li>Si alguien la pasó mal, averiguar por qué y que no se repita.</li>
-<li>Lo confidencial puede ser citado por un tribunal. Si es delicado, se avisa al participante.</li>
+<li><p>Dawson dice que si les pedimos su tiempo les debemos algo a cambio.</p></li>
+<li><p>Con enfermos o ancianos a veces se usa un apoderado.</p></li>
+<li><p>El anonimato y la confidencialidad se cuidan, pero no protegen ante un tribunal.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -1288,118 +1265,32 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<!-- --------------------------------- 08 ---------------------------------- -->
 <aside><div>
-<p>Dawson (2002), cap. 13, pp. 146-148</p>
+<p>Dawson (2002), cap. 13, pp. 146-147</p>
 </div></aside></section>
-<section id="consentimiento-informado" class="slide level2">
-<h2>Consentimiento informado</h2>
-<p>Todo protocolo con personas se aprueba <strong>antes</strong> en un comité de ética.</p>
+<section id="investigación-abierta-y-encubierta" class="slide level2">
+<h2>Investigación abierta y encubierta</h2>
 <div class="dos">
-<div class="t"><b>Qué se informa</b>propósito, duración, riesgos y
-beneficios, y qué tan probables son. Hasta el riesgo económico: que el
-seguro médico no cubra un daño sufrido en el estudio.</div>
-<div class="t"><b>Sin coerción</b>con salvaguardas para los vulnerables:
-enfermos terminales, presos, militares y <b>estudiantes de posgrado
-subordinados al investigador</b>.</div>
-<div class="t"><b>Cuándo parar</b>el protocolo fija de antemano en qué
-punto los riesgos ya superan a los beneficios.</div>
-<div class="m"><b>Un código para el participante</b>anonimato,
-confidencialidad, derecho a comentar y qué pasa con el informe final.
-Sin prometer lo que no se puede cumplir.</div>
-</div>
-
-<aside class="notes">
-<ul>
-<li>En EE.UU. lo aprueba el IRB; en el Reino Unido, los comités de ética en investigación. Dawson menciona los dos.</li>
-<li>Informar es que la persona entienda: propósito, duración, riesgos, beneficios y sus probabilidades.</li>
-<li>Ejemplo de Pruzan: en una prueba de fármaco, avisar que el seguro podría no cubrir el daño.</li>
-<li>Dato que nos toca: los estudiantes de posgrado bajo el investigador cuentan como población vulnerable.</li>
-<li>Dawson: entregar un código corto justo antes de la entrevista o el cuestionario, y uno largo para quien lo pida.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>Pruzan (2016), sec. 10.2, pp. 294-295, sobre las guías de la Universidad de Pittsburgh; Dawson (2002), cap. 13, pp. 150-154</p>
-</div></aside></section>
-<section id="el-consentimiento-llega-a-los-datos" class="slide level2">
-<h2>El consentimiento llega a los datos</h2>
-<div class="dos">
-<div class="t"><b>Datos de personas</b>los cuestionarios se guardan con
-números de código, y las transcripciones sin nombres ni otros
-identificadores.</div>
-<div class="a"><b>Datos de entrenamiento</b>muchos en el MIT objetan que
-los modelos se entrenaron con textos de internet <b>sin el consentimiento
-explícito de sus autores</b>, y algunos no usan IA por eso.</div>
-<div class="a"><b>Datos en herramientas comerciales</b>lo que se sube a
-un chat comercial puede terminar en su entrenamiento. El MIT pide
-herramientas que protejan esa privacidad.</div>
-<div class="m"><b>No prometer de más</b>si no puedes garantizar el
-anonimato, no lo prometas: di cómo vas a guardar y clasificar la
-información.</div>
-</div>
-<div class="fragment fade-up">
-<div class="ficha f-amb">
-<p>Reconocer todo el rango de posturas ante la IA, del entusiasmo al rechazo, y respetar a quien decide no usarla.</p>
-</div>
-</div>
-
-<aside class="notes">
-<ul>
-<li>El consentimiento no termina en la entrevista: sigue con lo que hacemos con los datos.</li>
-<li>Pruzan: códigos en lugar de nombres, transcripciones sin identificadores.</li>
-<li>El MIT lo lleva a la IA: los modelos se entrenaron sin pedir permiso a los autores, y hay quien no la usa por eso.</li>
-<li>Y al revés: lo que le damos a un chat comercial puede terminar entrenándolo. Para quien trabaja con corpus de personas, esto importa.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>Pruzan (2016), p. 290; Dawson (2002), p. 151; MIT (2026), sec. 3.2.5 y 3.3.8</p>
-</div></aside></section>
-<section id="un-dilema-el-doble-ciego" class="slide level2">
-<h2>Un dilema: el doble ciego</h2>
-<p>Pacientes graves; ni médicos ni pacientes saben quién recibe qué. Todos fueron informados y aceptaron.</p>
-<div class="cifras">
-<div><b>100</b><span>reciben el fármaco experimental</span></div>
-<div><b>100</b><span>reciben el tratamiento estándar</span></div>
+<div class="m"><b>Encubierta</b>Nadie sabe que hay un investigador ni
+qué hace. Se ha usado para entrar a sectas religiosas y pandillas. Pone
+en riesgo al investigador y a quienes trata, y otras personas pueden
+desconfiar después de participar en un proyecto.</div>
+<div class="t"><b>Abierta</b>Todos saben quién es el investigador y qué
+hace, y deciden informados si participan. Negarse es su derecho, nadie
+debe ser obligado, intimidado ni engatusado.</div>
 </div>
 <div class="fragment fade-up">
 <div class="ficha f-teal">
-<p>Si el fármaco nuevo funciona, al grupo de control se le negó una promesa de vida. Si no funciona, se le negó al otro grupo.</p>
+<p>Dawson recomienda dar un <strong>folleto</strong> a quien piensa participar, con quién es el investigador, para qué organización trabaja, quién financia el proyecto, de qué trata y qué pasará con los resultados.</p>
 </div>
-</div>
-<div class="lista-chica">
-<ul>
-<li class="fragment">El juramento hipocrático obliga a salvar <strong>cada</strong> vida, no la vida en promedio.</li>
-<li class="fragment">Casi todos los médicos aceptan estas pruebas: sin ellas no hay medicinas nuevas, y nadie fue engañado. Razonan por las consecuencias generales, no por las particulares.</li>
-<li class="fragment">En algunos países el control no puede recibir placebo: se compara contra el tratamiento estándar, no contra nada.</li>
-</ul>
 </div>
 
 <aside class="notes">
 <ul>
-<li>Ejemplo de Pruzan para mostrar que los dilemas no tienen respuesta limpia.</li>
-<li>Doscientos pacientes, mitad y mitad, informados y de acuerdo.</li>
-<li>Si el fármaco funciona, el control perdió una oportunidad; si no, la perdió el grupo experimental.</li>
-<li>El médico juró salvar cada vida. Aun así casi todos aceptan: razonan por las consecuencias generales.</li>
-<li>Por eso en algunos países el control recibe el tratamiento estándar.</li>
+<li><p>Dawson opina que la encubierta debe ser mínima.</p></li>
+<li><p>Si obligan a alguien a participar se nota, da información falsa o inútil.</p></li>
+<li><p>El folleto puede decir qué gana el participante, sin promesas falsas.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -1412,306 +1303,28 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
-<aside><div>
-<p>Pruzan (2016), sec. 10.1.2, p. 284</p>
-</div></aside></section></section>
-<section>
-<section id="integridad" class="title-slide slide level1 center">
-<h1><span class="num">03</span>Integridad</h1>
-<p><span class="lema">Fabricar, falsificar, plagiar</span></p>
-</section>
-<section id="qué-cuenta-como-mala-conducta" class="slide level2">
-<h2>Qué cuenta como mala conducta</h2>
-<div class="ficha f-teal">
-<p><strong>Fabricación, falsificación o plagio</strong>, incluida la tergiversación de credenciales, al proponer, realizar o revisar investigación, o al reportar sus resultados.</p>
-</div>
-<div class="tres">
-<div class="t"><b>Fabricar</b>inventar datos.</div>
-<div class="t"><b>Falsificar</b>alterar datos para que apoyen la
-hipótesis.</div>
-<div class="t"><b>Plagiar</b>presentar palabras, datos o ideas de otros
-como propios.</div>
-</div>
-<div class="fragment fade-up">
-<div class="ficha f-teal">
-<p><strong>No incluye el error honesto ni las diferencias de opinión.</strong></p>
-</div>
-</div>
-<div class="fragment fade-up">
-<p><span class="nota">Un fraude se acepta con más facilidad si es plausible, coincide con lo que se espera y viene de alguien prestigioso. Creer que la ciencia se corrige sola crea el ambiente donde el engaño florece.</span></p>
-</div>
-
-<aside class="notes">
-<ul>
-<li>Definición de las guías de Pittsburgh, la que usa Pruzan.</li>
-<li>Aplica en todo el ciclo: proponer, hacer, revisar, reportar.</li>
-<li>Queda fuera el error honesto y el desacuerdo. Equivocarse no es mala conducta.</li>
-<li>La ironía que señala Pruzan: la confianza que hace funcionar a la ciencia también protege al fraude.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>Pruzan (2016), sec. 10.2, p. 288, sobre las guías de la Universidad de Pittsburgh; sec. 10.1.2, p. 283, citando a Broad y Wade y a Sheldrake</p>
-</div></aside></section>
-<section id="plagio" class="slide level2">
-<h2>Plagio</h2>
-<div class="ficha f-teal">
-<p>Presentar las <strong>palabras, datos o ideas</strong> de otros como propios, sin atribución. Incluye usar <strong>información privilegiada</strong>: propuestas de financiamiento ajenas o manuscritos recibidos para revisión.</p>
-</div>
-<ul>
-<li class="fragment">Aplica a lo publicado y lo inédito, lo escrito, lo oral y lo que está en una página web.</li>
-<li class="fragment">No hace falta citar los conceptos de libro de texto ni las frases que describen un método común.</li>
-<li class="fragment">A veces <strong>no es consciente</strong>: estudiantes que copian partes sin pensar que está mal. Casi nunca se nota; cuando se nota, las consecuencias son muy serias.</li>
-</ul>
-<div class="fragment fade-up">
-<div class="ficha f-mag">
-<p>Es una forma de <strong>robo intelectual</strong>. Guarda un registro completo de todo lo que lees para poder decir de dónde salió cada idea.</p>
-</div>
-</div>
-
-<aside class="notes">
-<ul>
-<li>Las guías lo definen como robo de propiedad intelectual. Incluye lo que lee un revisor en un manuscrito ajeno.</li>
-<li>Lo de libro de texto no se cita. Las guías ponen el umbral en copiar más de seis o siete palabras seguidas.</li>
-<li>Pruzan: mucho plagio de estudiantes no es deliberado. No es excusa.</li>
-<li>Dawson: guardar registro de todo lo leído es la mejor defensa.</li>
-<li>El costo: la confianza del público en la ciencia, y la confianza entre colegas, de la que depende el trabajo en equipo.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>Pruzan (2016), sec. 10.2, pp. 288-290; Dawson (2002), cap. 12, p. 135</p>
-</div></aside></section>
-<section id="integridad-de-los-datos" class="slide level2">
-<h2>Integridad de los datos</h2>
-<div class="dos">
-<div class="t"><b>Registrar</b>con detalle suficiente para que otro
-replique el trabajo. En papel: tinta, cuaderno encuadernado, páginas
-numeradas, cada entrada fechada y firmada. En digital: cuadernos que
-bloquean los datos.</div>
-<div class="t"><b>Conservar</b>los datos primarios y los materiales
-únicos, disponibles para otros científicos, al menos <b>7 años</b>
-después de terminar, entregar o publicar.</div>
-<div class="t"><b>Reportar todo</b>también lo que contradice la
-conclusión. Millikan escribió que su artículo incluía todas las
-observaciones, y fue acusado de omitir las que no apoyaban su
-resultado.</div>
-<div class="t"><b>No &quot;arreglar&quot; los datos</b>descartar una medición rara
-sin evidencia de error es sospechoso. Se analiza con y sin ella; si la
-conclusión cambia, se discute en el reporte.</div>
-</div>
-
-<aside class="notes">
-<ul>
-<li>Es la otra cara de no fabricar ni falsificar.</li>
-<li>Registro: que otro pueda repetir el trabajo con tu cuaderno. Pruzan insiste en que muchos investigadores no lo hacen.</li>
-<li>Siete años como mínimo. Según esas guías, los datos son de la universidad, no del investigador.</li>
-<li>Millikan, Nobel de 1923. Pruzan aclara que el caso se sigue discutiendo: omitirlas no cambió mucho sus conclusiones.</li>
-<li>Medición absurda sin prueba de error: analizar con y sin ella. Si la conclusión es la misma, se incluye con una nota.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>Pruzan (2016), sec. 10.2, pp. 290-291, y sec. 5.3.3, pp. 128-129</p>
-</div></aside></section>
-<section id="prácticas-que-dañan-sin-ser-fraude" class="slide level2">
-<h2>Prácticas que dañan sin ser fraude</h2>
-<table class="datos compacta caption-top" style="font-size:19px;">
-<tbody>
-<tr class="odd">
-<th class="t" data-quarto-table-cell-role="th">Práctica</th>
-<th class="t" data-quarto-table-cell-role="th">Detalle</th>
-</tr>
-<tr class="even">
-<td>Registros pobres, o datos que no se conservan</td>
-<td>sobre todo en resultados publicados o que otros usan</td>
-</tr>
-<tr class="odd">
-<td>Negar a los colegas el acceso a datos o materiales únicos</td>
-<td>lo aceptado es dar acceso a todos los datos después de publicar</td>
-</tr>
-<tr class="even">
-<td>Supervisar mal a los subordinados, o explotarlos</td>
-<td>Millikan usó su posición de asesor para firmar solo un experimento hecho con su estudiante Fletcher</td>
-</tr>
-<tr class="odd">
-<td>Dar autoría por servicios ajenos al proyecto, u omitir a quien contribuyó</td>
-<td>el orden y los criterios se acuerdan antes</td>
-</tr>
-<tr class="even">
-<td>Usar métodos que inflan la significancia</td>
-<td>si el método más confiable no apoya la hipótesis, cambiar a otro que sí</td>
-</tr>
-<tr class="odd">
-<td>Presentar especulación como hecho, o adelantar resultados a los medios</td>
-<td>la fusión fría se anunció en conferencia de prensa, sin artículo revisado</td>
-</tr>
-<tr class="even">
-<td>Cambiar la hipótesis después del análisis</td>
-<td>&quot;publicar o perecer&quot; premia los resultados positivos</td>
-</tr>
-</tbody>
-</table>
-
-<aside class="notes">
-<ul>
-<li>Un panel de las academias de EE.UU. listó estas prácticas. No son fabricación ni plagio, pero minan la confianza.</li>
-<li>Millikan otra vez: firmó solo el trabajo hecho con su estudiante.</li>
-<li>Si la prueba más confiable no da, cambiar de prueba hasta que dé es engañar.</li>
-<li>Fusión fría: se anunció a la prensa antes de pasar por una revista.</li>
-<li>Cambiar la hipótesis después de ver los datos es mala ciencia en la investigación cuantitativa. Pruzan aclara que en la cualitativa reformular las preguntas sobre la marcha es legítimo.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>Responsible Science (NAS, NAE e IOM, 1992), citado en Pruzan (2016), pp. 282-283; Pruzan, sec. 6.4.1, p. 157</p>
-</div></aside></section>
-<section id="autoría-y-conflicto-de-interés" class="slide level2">
-<h2>Autoría y conflicto de interés</h2>
-<div class="dos">
-<div class="t"><b>Quién es autor</b>quien participó en formular el
-problema, interpretar los resultados y escribir el artículo, y puede
-defenderlo ante la crítica. El asesor que no contribuyó no entra.</div>
-<div class="t"><b>En qué orden</b>depende de la disciplina. Lo
-importante es que todos entiendan el criterio y lo acuerden
-antes.</div>
-<div class="t"><b>Conflicto de interés</b>intereses económicos que
-pueden distorsionar los resultados, o revisar el manuscrito de quien
-compite en tu mismo tema. Se declara.</div>
-<div class="t"><b>Obligación de reportar</b>la sospecha de mala
-conducta se reporta, aunque sea de un colega y amigo. Es de los
-dilemas más incómodos.</div>
-</div>
-<div class="fragment fade-up">
-<div class="ficha f-amb">
-<p><strong>La IA nunca se lista como coautora.</strong></p>
-</div>
-</div>
-
-<aside class="notes">
-<ul>
-<li>Criterio común: formular, interpretar, escribir, defender. Pruzan nota que deja fuera a muchos asesores que hoy firman.</li>
-<li>A veces el más senior va primero sin haber contribuido; eso no cumple las guías.</li>
-<li>Mandar el mismo manuscrito a dos revistas a la vez es mala práctica.</li>
-<li>El patrocinador no puede vetar la publicación; solo retrasarla hasta seis meses para patentar.</li>
-<li>Reportar a un colega es difícil. Algunas universidades usan códigos de honor.</li>
-<li>Y lo nuevo: la IA no es autora.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>Pruzan (2016), sec. 10.2, pp. 291-294; MIT (2026), sec. 3.2.6</p>
-</div></aside></section></section>
-<section>
-<section id="honestidad-y-transparencia" class="title-slide slide level1 center">
-<h1><span class="num">04</span>Honestidad y transparencia</h1>
-<p><span class="lema">Decir quién eres y qué estás haciendo</span></p>
-</section>
-<section id="abierta-o-encubierta" class="slide level2">
-<h2>Abierta o encubierta</h2>
-<div class="dos">
-<div class="m"><b>Encubierta</b>nadie sabe que eres investigador. Se ha
-justificado como la única forma de entrar a sectas o pandillas. Pone en
-riesgo al investigador y a quienes lo rodean, y le da mala fama a la
-investigación: otros desconfían de participar después.</div>
-<div class="m"><b>Abierta</b>todos saben quién eres y qué haces, y
-pueden decidir informados si participan. Negarse es su derecho. Si los
-obligan, se nota: dan información falsa o inútil.</div>
-</div>
-<div class="fragment fade-up">
-<div class="ficha f-mag">
-<p><strong>Un folleto para quien piensa participar:</strong> quién eres y para quién trabajas, quién financia, de qué trata el proyecto, qué pasará con los resultados y qué gana el participante, sin promesas falsas.</p>
-</div>
-</div>
-
-<aside class="notes">
-<ul>
-<li>Dawson toma postura: la investigación encubierta debe ser mínima.</li>
-<li>Se ha usado en sectas y pandillas, pero arriesga a todos y quema el terreno para quien venga después.</li>
-<li>Abierta: la gente decide informada.</li>
-<li>El folleto resuelve lo básico antes de empezar.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
+<!-- --------------------------------- 09 ---------------------------------- -->
 <aside><div>
 <p>Dawson (2002), cap. 13, pp. 147-150</p>
 </div></aside></section>
-<section id="el-caso-de-steve" class="slide level2">
-<h2>El caso de Steve</h2>
+<section id="investigación-abierta-ejemplo" class="slide level2">
+<h2>Investigación abierta (ejemplo)</h2>
 <div class="ficha f-mag">
-<p>En su primer proyecto, Steve estudiaba un programa de educación para los trabajadores de una fábrica de autos. El encargado del programa organizó el grupo focal: <strong>eligió a los participantes y les dijo que era obligatorio</strong>. Nadie les explicó quién era Steve.</p>
+<p>Steve estudiaba un programa de educación para los trabajadores de una fábrica de autos. El encargado del programa organizó el grupo focal, <strong>escogió a los participantes y les dijo que tenían que ir</strong>. Nadie les explicó quién era Steve ni qué hacían ahí.</p>
 </div>
 <ul>
-<li class="fragment">Lo tomaron por <strong>espía de la empresa</strong>.</li>
-<li class="fragment">Unos repitieron la versión oficial; otros no dijeron nada.</li>
-<li class="fragment">Los datos no sirvieron para su pregunta. Sí sirvieron para entender la relación entre la empresa y los trabajadores.</li>
+<li>Creyeron que era un <strong>espía de la empresa</strong></li>
+<li>Unos repitieron la versión de la empresa y otros no dijeron nada</li>
+<li>La información no le sirvió para su pregunta, pero sí para darse una idea de la relación entre la empresa y los trabajadores</li>
 </ul>
 <div class="fragment fade-up">
-<div class="ficha f-mag">
-<p>Quien te abre la puerta también tiene que explicar quién eres y qué haces, sobre todo si tiene autoridad sobre los participantes.</p>
-</div>
+<p><span class="nota">Si otra persona consigue a los participantes, tiene que saber quién es el investigador y qué hace, y decírselo a todos.</span></p>
 </div>
 
 <aside class="notes">
 <ul>
-<li>Ejemplo de Dawson, de un estudiante nuevo.</li>
-<li>Le facilitaron todo y ese fue el problema: el encargado escogió a la gente y la obligó a ir.</li>
-<li>Pensaron que Steve iba a llevar los resultados a la gerencia.</li>
-<li>Lección: si alguien te consigue participantes, asegúrate de que sepan quién eres y que participar es voluntario.</li>
+<li><p>Era su primer proyecto. Un tutor conocía al encargado del programa.</p></li>
+<li><p>Los trabajadores pensaban que los resultados iban directo a la gerencia.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -1724,35 +1337,154 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<!-- --------------------------------- 10 ---------------------------------- -->
 <aside><div>
-<p>Dawson (2002), cap. 13, ejemplo 14, p. 149</p>
+<p>Dawson (2002), cap. 13, ejemplo 14, pp. 149-150</p>
+</div></aside></section>
+<section id="consentimiento-informado" class="slide level2">
+<h2>Consentimiento informado</h2>
+<p>Todo protocolo con personas se aprueba <strong>antes</strong> en un comité de ética, el IRB en Estados Unidos.</p>
+<table class="datos config caption-top">
+<tbody>
+<tr class="odd">
+<td>Información</td>
+<td>propósito, duración, riesgos y beneficios posibles y qué tan probables son, de forma que la persona los entienda</td>
+</tr>
+<tr class="even">
+<td>Sin coerción</td>
+<td>con salvaguardas para poblaciones vulnerables, como enfermos terminales, presos, militares y quienes están subordinados al investigador, por ejemplo <strong>estudiantes de posgrado</strong></td>
+</tr>
+<tr class="odd">
+<td>Cuándo parar</td>
+<td>el protocolo trae criterios para detener el estudio si los riesgos resultan demasiado grandes frente a los beneficios</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment fade-up">
+<p><span class="nota">También hay riesgos económicos. En la prueba de un medicamento, el seguro médico puede negarse a cubrir un daño por haber participado en el experimento.</span></p>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>En el Reino Unido son los comités de ética en investigación, según Dawson.</p></li>
+<li><p>El comité revisa también cómo se escoge a los participantes.</p></li>
+<li><p>El estudiante de posgrado cuenta como población vulnerable frente a su investigador.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 11 ---------------------------------- -->
+<aside><div>
+<p>Pruzan (2016), sec. 10.2, pp. 294-295</p>
+</div></aside></section>
+<section id="código-de-ética" class="slide level2">
+<h2>Código de ética</h2>
+<p>Dawson propone dárselo al participante justo antes de la entrevista, el grupo focal o el cuestionario.</p>
+<div class="cuatro">
+<div class="t"><b>Anonimato</b>lo dicho no se puede rastrear hasta
+quien lo dijo, se guarda y se clasifica sin nombres ni direcciones</div>
+<div class="t"><b>Confidencialidad</b>la información no se pasa a
+terceros, y en un grupo todos se comprometen a lo mismo</div>
+<div class="t"><b>Derecho a comentar</b>si el participante podrá opinar
+sobre los resultados y el informe, se aclara desde el principio</div>
+<div class="t"><b>Informe final</b>quién recibe copia y dónde queda
+disponible</div>
+</div>
+<div class="fragment fade-up">
+<div class="ficha f-mag">
+<p><strong>No prometer lo que no se puede cumplir.</strong> Las guías que revisa Pruzan piden guardar los cuestionarios con números de código y las transcripciones de entrevistas sin nombres ni otros identificadores.</p>
+</div>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Uno corto para todos y uno largo para quien lo pida.</p></li>
+<li><p>El quinto punto de Dawson es la ley británica de protección de datos de 1998, por eso no va aquí.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 12 ---------------------------------- -->
+<aside><div>
+<p>Dawson (2002), cap. 13, pp. 150-154; Pruzan (2016), sec. 10.2, p. 290</p>
+</div></aside></section>
+<section id="doble-ciego" class="slide level2">
+<h2>Doble ciego</h2>
+<p>Ni los médicos ni los pacientes saben quién recibe cada tratamiento. En el ejemplo de Pruzan son 200 pacientes graves, informados y de acuerdo en participar.</p>
+<div class="cifras">
+<div><b>100</b><span>reciben el medicamento experimental</span></div>
+<div><b>100</b><span>reciben el tratamiento estándar, el grupo de
+control</span></div>
+</div>
+<div class="fragment fade-up">
+<ul>
+<li>Si el medicamento nuevo funciona, se le negó al grupo de control, y si no funciona, al otro grupo se le negó el tratamiento estándar</li>
+<li>El juramento hipocrático compromete al médico con <strong>cada</strong> vida, no con la vida en promedio</li>
+<li>La mayoría de los médicos no se opone, porque así se desarrollan los medicamentos nuevos y los dos grupos aceptaron participar</li>
+</ul>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Ejemplo de un dilema sin respuesta limpia.</p></li>
+<li><p>Los médicos razonan por las consecuencias generales, no por las particulares.</p></li>
+<li><p>En algunos países el grupo de control no puede recibir placebo, se compara contra el tratamiento estándar.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 13 ---------------------------------- -->
+<aside><div>
+<p>Pruzan (2016), sec. 10.1.2, p. 284</p>
 </div></aside></section>
 <section id="engaño-y-coerción" class="slide level2">
 <h2>Engaño y coerción</h2>
 <div class="dos">
-<div class="t"><b>Milgram</b>estudió la obediencia. El participante
-creía estar en un experimento sobre el aprendizaje y aplicar descargas
-cada vez más fuertes a un actor que fingía dolor, mientras un
-investigador le insistía en seguir. Algunos sufrieron daño psicológico
-al descubrir que lastimarían a alguien por obedecer.</div>
-<div class="m"><b>En el trabajo de campo</b>al observar como
-participante: ¿mentirías para entrar al grupo?, ¿participarías en algo
-ilegal para ganarte su confianza?, ¿te retirarías, perdiendo tu
-trabajo, para proteger a tus informantes?</div>
+<div class="t"><b>Experimentos de Milgram</b>Estudió la obediencia a una
+autoridad científica. El participante creía estar en un estudio sobre
+el aprendizaje y daba descargas cada vez más fuertes a un actor que
+fingía dolor. Varios sufrieron daño psicológico al ver que lastimarían
+a otro por obedecer.</div>
+<div class="m"><b>Observación participante</b>Dawson plantea tres
+preguntas antes de entrar a un grupo, si se haría algo ilegal para
+ganar su confianza, si se mentiría para entrar y si se dejaría el
+trabajo hecho para proteger a los informantes.</div>
 </div>
 <div class="fragment fade-up">
 <div class="pregunta">
-<p><span class="etiqueta">La pregunta de fondo</span> ¿Cuándo, si alguna vez, es legítimo engañar o coaccionar a una persona para obtener conocimiento?</p>
+<p>¿Cuándo, si acaso, es legítimo engañar o coaccionar a una persona para que actúe contra su voluntad?</p>
 </div>
 </div>
 
 <aside class="notes">
 <ul>
-<li>Milgram es famoso por el engaño y por no tener consentimiento informado.</li>
-<li>El daño fue real: personas que descubrieron que obedecerían hasta lastimar a otro.</li>
-<li>Pruzan lo liga con la coerción: la tortura justificada por salvar vidas plantea la misma pregunta.</li>
-<li>Dawson lleva el dilema al campo.</li>
-<li>No hay respuesta general. Sí hay obligación de hacerse la pregunta antes.</li>
+<li><p>Milgram lo hizo con engaño y sin consentimiento informado. El investigador que insistía en seguir también era un actor.</p></li>
+<li><p>Pruzan lo liga con la coerción, la tortura para obtener información.</p></li>
+<li><p>La pregunta es de Pruzan y no tiene respuesta general.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -1765,36 +1497,39 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<!-- --------------------------------- 14 ---------------------------------- -->
 <aside><div>
 <p>Pruzan (2016), sec. 10.1.2, pp. 284-285; Dawson (2002), cap. 10, pp. 103-104</p>
-</div></aside></section>
-<section id="declarar-el-uso-de-ia" class="slide level2">
-<h2>Declarar el uso de IA</h2>
+</div></aside></section></section>
+<section>
+<section id="integridad" class="title-slide slide level1 center">
+<h1><span class="num">03</span>Integridad</h1>
+<!-- --------------------------------- 15 ---------------------------------- -->
+</section>
+<section id="mala-conducta" class="slide level2">
+<h2>Mala conducta</h2>
+<p>Definición de las guías de conducta responsable de la Universidad de Pittsburgh (2011), las que revisa Pruzan.</p>
+<div class="ficha f-teal">
+<p><strong>Fabricación, falsificación o plagio</strong>, incluida la tergiversación de credenciales, al proponer, realizar o revisar investigación, o al reportar sus resultados.</p>
+</div>
 <div class="tres">
-<div class="a"><b>Efectivo</b>saber plantear el problema, verificar la
-salida, reconocer cuándo el modelo alucina y cuándo no usarlo.</div>
-<div class="a"><b>Responsable</b>distinguir cuando la IA
-<b>aumenta</b> el trabajo humano de cuando lo <b>sustituye</b>, y
-declarar con honestidad su aporte en tareas, tesis, informes y
-artículos.</div>
-<div class="a"><b>Ético</b>procedencia de los datos de entrenamiento,
-sesgo, homogeneización, costo ambiental, propiedad intelectual y la
-línea entre ayuda y autoría falsa.</div>
+<div class="t"><b>Fabricar</b>inventar datos</div>
+<div class="t"><b>Falsificar</b>alterar datos para que apoyen la
+hipótesis</div>
+<div class="t"><b>Plagiar</b>presentar palabras, datos o ideas de otros
+como propios</div>
 </div>
 <div class="fragment fade-up">
-<div class="ficha f-amb">
-<p>Toda tesis debe declarar cómo se usó la IA. Quien firma responde por todo lo que entrega, incluidas las citas o los datos que el modelo haya inventado.</p>
+<div class="ficha f-mag">
+<p>No incluye el <strong>error honesto</strong> ni las <strong>diferencias de opinión</strong>.</p>
 </div>
 </div>
 
 <aside class="notes">
 <ul>
-<li>El informe separa tres cosas que se suelen confundir.</li>
-<li>Efectivo: saber usarla y saber cuándo no.</li>
-<li>Responsable: aumentar contra sustituir, y declarar.</li>
-<li>Ético: preguntas que la comunidad no ha resuelto.</li>
-<li>Tesis con declaración, IA nunca coautora, revisar las reglas de cada revista. El humano verifica.</li>
-<li>En la encuesta del MIT, la mayoría acepta usarla para ortografía, búsqueda y código, y la rechaza para revisar artículos de otros o para redactar párrafos a partir de notas.</li>
+<li><p>Aplica al proponer, hacer, revisar y reportar la investigación.</p></li>
+<li><p>La sancionan la universidad y la agencia que financia.</p></li>
+<li><p>Según Broad y Wade un fraude se acepta más fácil si es plausible, coincide con lo que se espera y viene de una institución de élite.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -1807,35 +1542,214 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<!-- --------------------------------- 16 ---------------------------------- -->
 <aside><div>
-<p>MIT (2026), sec. 3.1.8, 3.2.4 y 3.2.6</p>
+<p>Pruzan (2016), sec. 10.2, pp. 287-288</p>
+</div></aside></section>
+<section id="plagio" class="slide level2">
+<h2>Plagio</h2>
+<div class="ficha f-teal">
+<p>Presentar las <strong>palabras, datos o ideas</strong> de otros como propios, sin atribución. Incluye el mal uso de <strong>información privilegiada</strong>, la de propuestas de financiamiento ajenas o manuscritos recibidos para revisión.</p>
+</div>
+<table class="datos config caption-top">
+<tbody>
+<tr class="odd">
+<td>Aplica a</td>
+<td>lo publicado y lo inédito, lo escrito, lo oral y lo que está en una página web</td>
+</tr>
+<tr class="even">
+<td>No se cita</td>
+<td>conceptos establecidos de libro de texto ni frases que describen un método de uso común</td>
+</tr>
+<tr class="odd">
+<td>Se cita</td>
+<td>toda copia textual de más de una frase corta, o de seis o siete palabras</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment fade-up">
+<p><span class="nota">Pruzan observa que muchas veces no es consciente. Dawson recomienda llevar un registro completo de todo lo que se lee.</span></p>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Las guías lo definen como robo de propiedad intelectual.</p></li>
+<li><p>Hay estudiantes que copian partes sin pensar que está mal. Casi nunca se nota, y cuando se nota las consecuencias son serias.</p></li>
+<li><p>El costo es la confianza del público y entre colegas.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 17 ---------------------------------- -->
+<aside><div>
+<p>Pruzan (2016), sec. 10.2, pp. 288-290; Dawson (2002), cap. 12, p. 135</p>
+</div></aside></section>
+<section id="datos" class="slide level2">
+<h2>Datos</h2>
+<div class="tres">
+<div class="t"><b>Registro</b>con detalle suficiente para que otro
+pueda replicar el trabajo. En laboratorio, cuaderno encuadernado, con
+tinta, páginas numeradas y cada entrada con fecha e iniciales</div>
+<div class="t"><b>Conservación</b>datos primarios y materiales únicos
+disponibles para otros científicos, al menos <b>7 años</b> después de
+terminar el proyecto, entregar el informe o publicar</div>
+<div class="t"><b>Reporte</b>todas las observaciones relevantes,
+también las que contradicen o no apoyan la conclusión</div>
+</div>
+<div class="fragment fade-up">
+<div class="ficha f-mag">
+<p><strong>Millikan</strong> escribió que su artículo incluía todas las observaciones del experimento de la gota de aceite, y había omitido algunas que no apoyaban con fuerza su valor de la carga del electrón.</p>
+</div>
+</div>
+<div class="fragment fade-up">
+<p><span class="nota">Quitar una medición anómala sin evidencia de error se puede tomar como arreglar los datos. Pruzan sugiere analizar con ella y sin ella, y si la conclusión cambia, discutirlo en el reporte.</span></p>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Según estas guías los datos son de la universidad, no del investigador.</p></li>
+<li><p>Millikan, Nobel de 1923. El caso se sigue discutiendo, omitirlas no cambió mucho la conclusión.</p></li>
+<li><p>En digital, cuadernos electrónicos que bloquean los datos.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 18 ---------------------------------- -->
+<aside><div>
+<p>Pruzan (2016), sec. 10.2, pp. 290-291, nota 6, p. 283, y sec. 5.3.3, pp. 128-129</p>
+</div></aside></section>
+<section id="prácticas-cuestionables" class="slide level2">
+<h2>Prácticas cuestionables</h2>
+<p>Un panel de las academias de ciencias de Estados Unidos identificó estos problemas en 1992.</p>
+<div class="dos">
+<div class="t"><b>Datos</b>no conservarlos un tiempo razonable, llevar
+registros inadecuados o negar a los colegas el acceso a datos y
+materiales únicos</div>
+<div class="t"><b>Subordinados</b>supervisarlos mal o explotarlos.
+Millikan firmó solo el experimento que hizo con su estudiante
+Fletcher</div>
+<div class="t"><b>Autoría</b>darla o pedirla sin una contribución real
+al proyecto, u omitir a quien sí contribuyó</div>
+<div class="t"><b>Resultados</b>usar métodos inadecuados para inflar la
+significancia, presentar especulaciones como hechos o adelantar
+resultados a los medios, como la fusión fría en 1989</div>
+</div>
+<div class="fragment fade-up">
+<p><span class="nota">Pruzan agrega cambiar la hipótesis después del análisis para que el resultado parezca positivo.</span></p>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Inflar la significancia es ignorar el método estadístico más confiable porque no apoya la hipótesis y citar otro que sí.</p></li>
+<li><p>La fusión fría se anunció a la prensa antes de mandarse a una revista.</p></li>
+<li><p>&quot;Publicar o perecer&quot; empuja a buscar resultados positivos.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 19 ---------------------------------- -->
+<aside><div>
+<p>Responsible Science (NAS, NAE e IOM, 1992), en Pruzan (2016), pp. 282-283; Pruzan, sec. 6.4.1, p. 157</p>
+</div></aside></section>
+<section id="autoría-y-conflicto-de-interés" class="slide level2">
+<h2>Autoría y conflicto de interés</h2>
+<table class="datos config caption-top">
+<tbody>
+<tr class="odd">
+<td>Autor</td>
+<td>quien participó en formular el problema, interpretar los resultados y escribir el artículo, y puede defenderlo ante la crítica</td>
+</tr>
+<tr class="even">
+<td>Orden</td>
+<td>cambia con la disciplina, y todos los coautores deben entender el criterio y aceptarlo de antemano</td>
+</tr>
+<tr class="odd">
+<td>Patrocinador</td>
+<td>no puede vetar la publicación, solo retrasarla hasta seis meses para solicitar una patente</td>
+</tr>
+<tr class="even">
+<td>Conflicto de interés</td>
+<td>intereses económicos que pueden distorsionar los resultados, o revisar un manuscrito del mismo tema en el que uno trabaja. Se declara</td>
+</tr>
+<tr class="odd">
+<td>Reporte</td>
+<td>la sospecha de mala conducta se reporta, aunque sea de un colega</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment fade-up">
+<div class="ficha f-mag">
+<p>Con este criterio puede quedar fuera el asesor que guía al estudiante pero no participó en la investigación ni en la redacción.</p>
+</div>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>En algunos grupos el más senior va primero sin ser quien más contribuyó. Eso no cumple las guías.</p></li>
+<li><p>Mandar el mismo manuscrito a dos revistas a la vez es mala práctica.</p></li>
+<li><p>Reportar a un colega que es amigo es de los dilemas difíciles. Princeton, Stanford y Oxford usan códigos de honor.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 20 ---------------------------------- -->
+<aside><div>
+<p>Pruzan (2016), sec. 10.2, pp. 291-293</p>
 </div></aside></section></section>
 <section>
 <section id="responsabilidad" class="title-slide slide level1 center">
-<h1><span class="num">05</span>Responsabilidad</h1>
-<p><span class="lema">En 1945 la investigación básica perdió su inocencia</span></p>
+<h1><span class="num">04</span>Responsabilidad</h1>
+<!-- --------------------------------- 21 ---------------------------------- -->
 </section>
-<section id="básica-o-aplicada" class="slide level2">
-<h2>¿Básica o aplicada?</h2>
-<p>Quien hace ciencia básica suele decir que su trabajo es neutral: solo importa <strong>cómo</strong> se hace y <strong>cómo</strong> otros usan los resultados.</p>
+<section id="investigación-básica-y-aplicada" class="slide level2">
+<h2>Investigación básica y aplicada</h2>
+<p>Muchos científicos de investigación básica sostienen que su trabajo es libre de valores y que la ética solo toca <strong>cómo</strong> se investiga y <strong>cómo</strong> se usan los resultados.</p>
 <ul>
-<li class="fragment">En el Proyecto Manhattan la aplicación, la bomba, <strong>fijó los problemas teóricos</strong> que resolvió la investigación básica.</li>
-<li class="fragment">Fermi dirigió la primera reacción en cadena controlada en 1942. Cuidó el riesgo inmediato; las consecuencias lejanas quedaron en abstracto.</li>
-<li class="fragment">Hoy la física de altas energías o el genoma humano dependen de sistemas militares, políticos y comerciales con intereses propios, a menudo ocultos para el científico.</li>
+<li>En el Proyecto Manhattan la aplicación, la bomba, determinó los problemas teóricos de los físicos y químicos que hicieron la investigación básica</li>
+<li>Hoy la física de altas energías o el genoma humano son parte de sistemas financiados por organizaciones militares, políticas y comerciales, con intereses propios que el científico muchas veces no ve</li>
 </ul>
 <div class="fragment fade-up">
-<div class="ficha f-teal">
-<p>&quot;La ética tiene una exigencia: el científico debe asumir la responsabilidad de cómo su investigación puede afectar a otros, incluida la naturaleza.&quot;</p>
+<div class="ficha f-mag">
+<p>&quot;En 1945 la investigación básica perdió su inocencia&quot;, ya no se pudo ver aislada de los procesos políticos, militares, sociales y comerciales.</p>
 </div>
 </div>
 
 <aside class="notes">
 <ul>
-<li>El argumento de que la ciencia básica es neutral es tentador.</li>
-<li>Pruzan responde con el Proyecto Manhattan: la bomba definió qué física básica se hacía.</li>
-<li>Fermi hizo las pruebas bajo las gradas de un estadio para reducir el riesgo inmediato. Apoyó la bomba, como Einstein en su carta a Roosevelt.</li>
-<li>Bohr se opuso. Einstein después lamentó su uso y firmó el manifiesto Russell-Einstein.</li>
-<li>Eisenhower advirtió contra el complejo militar-industrial; el mensaje también era para los científicos que trabajan en él.</li>
+<li><p>Pasa también en biomedicina, donde la aplicación que se busca define los proyectos de investigación básica.</p></li>
+<li><p>La distinción entre básica y aplicada es cada vez menos clara.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -1848,126 +1762,38 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<!-- --------------------------------- 22 ---------------------------------- -->
 <aside><div>
-<p>Pruzan (2016), sec. 10.1.2, p. 283, y sec. 10.4, pp. 302-304</p>
+<p>Pruzan (2016), sec. 10.4, pp. 303-304</p>
 </div></aside></section>
-<section id="benéfica-o-dañina" class="slide level2">
-<h2>¿Benéfica o dañina?</h2>
-<div class="dos">
-<div class="t"><b>El DDT</b>Rachel Carson expuso sus daños en
-<i>Silent Spring</i> (1962). Se prohibió en EE.UU. en 1972 y después en
-la agricultura de todo el mundo. Aún se usa contra la malaria, y es
-polémico. Prohibirlo y seguir usándolo fueron respuestas a dilemas
-éticos.</div>
-<div class="t"><b>Las pruebas en animales</b>dañan a unos seres vivos y
-pueden mejorar la vida de otros: a veces son requisito para producir
-medicamentos. También se usan para producir cosméticos.</div>
-</div>
-<div class="fragment fade-up">
-<div class="ficha f-teal">
-<p>Un cuchillo sirve al asesino, al cocinero y al cirujano. Lo que hoy parece benéfico puede resultar destructivo.</p>
-</div>
-</div>
-
-<aside class="notes">
-<ul>
-<li>La historia muestra que lo benéfico puede volverse dañino. El DDT es el ejemplo.</li>
-<li>Carson hizo investigación más bien básica, movida por un valor de no violencia, y abrió el campo de la ética ambiental.</li>
-<li>Animales: medicamentos por un lado, lápiz labial por otro.</li>
-<li>No hay una línea clara. Eso no quita la responsabilidad de pensarlo.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>Pruzan (2016), sec. 10.3, pp. 297-298, y sec. 10.4, pp. 304-305</p>
-</div></aside></section>
-<section id="la-tentación-de-la-especialización" class="slide level2">
-<h2>La tentación de la especialización</h2>
-<p>El especialista sabe <strong>cada vez más de cada vez menos</strong>, y pierde de vista para qué sirve el proyecto completo.</p>
-<ul>
-<li class="fragment">Es tentador limitar la responsabilidad a <strong>cómo</strong> se investiga, y dejarle a otros el <strong>para qué</strong> y el <strong>quién paga</strong>.</li>
-<li class="fragment">Pero la razón solo dice cómo llegar, no adónde ir. Elegir una pregunta de investigación ya es elegir valores: <strong>ninguna investigación está libre de valores</strong>.</li>
-<li class="fragment">No hay lista de verificación: cada quien decide si trabaja para una institución o un proyecto, y lo sigue revisando.</li>
-</ul>
-<div class="fragment fade-up">
-<div class="ficha f-amb">
-<p>Los estudiantes de hoy van a ayudar a definir la dirección intelectual, ética y técnica de la sociedad, y pronto.</p>
-</div>
-</div>
-
-<aside class="notes">
-<ul>
-<li>Con la especialización aparece la visión de túnel.</li>
-<li>La salida fácil: mi responsabilidad termina en hacer bien mi parte.</li>
-<li>Simon: la razón es instrumental. Los fines los ponemos nosotros. Por eso ninguna investigación es neutral.</li>
-<li>Pruzan pide usar la cabeza y el corazón, y seguir revisando.</li>
-<li>El MIT lo dice desde otro lado y tiene un programa para eso: Social and Ethical Responsibilities of Computing.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>Pruzan (2016), sec. 10.3, p. 297, citando a Herbert Simon, y sec. 10.4, pp. 305-306; MIT (2026), sec. 2.2</p>
-</div></aside></section></section>
-<section>
-<section id="de-evitar-a-promover" class="title-slide slide level1 center">
-<h1><span class="num">06</span>De evitar a promover</h1>
-<p><span class="lema">La ética no es solo lo que no se hace</span></p>
-</section>
-<section id="de-la-no-ética-a-la-ética" class="slide level2">
-<h2>De la &quot;no ética&quot; a la ética</h2>
-<p>Las guías dicen qué evitar y cómo protegerse a uno mismo y a la institución. Casi nunca dicen qué hacer.</p>
-<table class="datos caption-top">
+<section id="proyecto-manhattan" class="slide level2">
+<h2>Proyecto Manhattan</h2>
+<table class="datos config caption-top">
 <tbody>
 <tr class="odd">
-<th class="t" data-quarto-table-cell-role="th">Evitar</th>
-<th class="t" data-quarto-table-cell-role="th">Promover</th>
+<td>Fermi</td>
+<td>dirigió en 1942 la primera reacción nuclear en cadena autosostenida, bajo las gradas de un estadio de la Universidad de Chicago para reducir el riesgo de radiactividad. Apoyó el desarrollo de la bomba</td>
 </tr>
 <tr class="even">
-<td>La falta de consentimiento y la invasión de la privacidad</td>
-<td><strong>Cooperación y participación:</strong> ponerse en el lugar de todos los afectados</td>
+<td>Einstein</td>
+<td>firmó en 1939 una carta al presidente Roosevelt para que se construyera. Después lamentó su uso y en 1955 firmó el manifiesto Russell-Einstein sobre el peligro de las armas nucleares</td>
 </tr>
 <tr class="odd">
-<td>El daño</td>
-<td><strong>Servir:</strong> elegir problemas cuya solución beneficie a las personas, la sociedad y el ambiente</td>
-</tr>
-<tr class="even">
-<td>El engaño y la coerción</td>
-<td><strong>Honestidad y transparencia:</strong> buscar y presentar la verdad, convenga o no</td>
+<td>Bohr</td>
+<td>protestó contra la idea misma de la bomba, por razones humanitarias y pacifistas y por el riesgo a largo plazo para la civilización</td>
 </tr>
 </tbody>
 </table>
 <div class="fragment fade-up">
 <div class="ficha f-teal">
-<p>La transparencia tiene límites legítimos: una patente en trámite, un artículo en revisión, el retraso que pide un patrocinador o información que ayudaría a fabricar armas biológicas.</p>
+<p>Fermi cuidó el riesgo inmediato, la radiactividad alrededor del reactor. Las consecuencias lejanas en tiempo y lugar, las de la bomba, se perciben de forma más abstracta.</p>
 </div>
 </div>
 
 <aside class="notes">
 <ul>
-<li>Pruzan critica que la ética en la ciencia se reduzca a evitar faltas y a protegerse de demandas.</li>
-<li>Las guías de Pittsburgh se justifican por integridad y mejores resultados, pero también por evitar demandas y cumplir con el gobierno.</li>
-<li>Propone complementar cada falta con su contraparte positiva.</li>
-<li>Cooperar: pensar en todos los afectados, incluida la naturaleza y quienes aún no nacen.</li>
-<li>Servir: muchos en la ciencia básica lo rechazan; Pruzan responde que el conocimiento es un medio, no un fin.</li>
-<li>Honestidad: presentar la verdad aunque no convenga, con límites razonables.</li>
+<li><p>El argumento a favor era tenerla antes que Alemania y Japón y terminar antes la guerra.</p></li>
+<li><p>Fermi y Einstein salieron de Europa por el nazismo. Pruzan cree que su experiencia personal pesó en lo que decidieron.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -1980,77 +1806,200 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<!-- --------------------------------- 23 ---------------------------------- -->
+<aside><div>
+<p>Pruzan (2016), sec. 10.1.2, pp. 285-286, sec. 10.3, p. 298, y sec. 10.4, p. 303</p>
+</div></aside></section>
+<section id="investigación-benéfica-y-dañina" class="slide level2">
+<h2>Investigación benéfica y dañina</h2>
+<div class="dos">
+<div class="t"><b>DDT</b>Rachel Carson expuso sus riesgos en <i>Silent
+Spring</i> (1962). Su producción y uso se prohibieron en Estados Unidos
+en 1972 y después su uso agrícola en todo el mundo. Se sigue usando
+contra la malaria en varios países.</div>
+<div class="m"><b>Pruebas en animales</b>Dañan a los animales y pueden
+mejorar la vida de las personas, a veces son requisito para producir
+medicamentos. También se hacen para producir cosméticos.</div>
+</div>
+<div class="fragment fade-up">
+<div class="ficha f-teal">
+<p>Lo que parece benéfico puede resultar destructivo, y lo potencialmente destructivo tampoco se puede descartar sin más. Un cuchillo lo usan el asesino, el cocinero y el cirujano.</p>
+</div>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Prohibir el DDT y seguir usándolo fueron las dos respuestas a dilemas éticos.</p></li>
+<li><p>Contra la malaria es polémico porque los mosquitos se hacen resistentes.</p></li>
+<li><p>Con Carson empezó el campo de la ética ambiental.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 24 ---------------------------------- -->
+<aside><div>
+<p>Pruzan (2016), sec. 10.3, pp. 297-298, y sec. 10.4, pp. 304-305</p>
+</div></aside></section>
+<section id="especialización" class="slide level2">
+<h2>Especialización</h2>
+<p>Con la especialización el investigador aprende cada vez más sobre cada vez menos y pierde la vista de conjunto del proyecto al que contribuye.</p>
+<ul>
+<li>De ahí el argumento de que su responsabilidad se limita a <strong>cómo</strong> hace su parte, y no a para qué se usa ni por qué se financia</li>
+<li>Las decisiones estratégicas las toman líderes políticos, empresariales o militares, lejos del investigador</li>
+<li>Pruzan responde que no hay lista de verificación, cada científico decide si trabaja para una institución o en un proyecto y lo sigue revisando</li>
+</ul>
+<div class="fragment fade-up">
+<div class="ficha f-mag">
+<p>Escoger una hipótesis o una pregunta de investigación ya implica valores. &quot;La razón es totalmente instrumental. No puede decirnos a dónde ir, a lo más cómo llegar&quot; (Simon, 1983).</p>
+</div>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Visión de túnel, como mirar por un microscopio.</p></li>
+<li><p>Es tentador pensar así porque reduce la responsabilidad a hacer bien la parte de uno.</p></li>
+<li><p>Para Pruzan ninguna investigación es libre de valores.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 25 ---------------------------------- -->
+<aside><div>
+<p>Pruzan (2016), sec. 10.3, p. 297, y sec. 10.4, pp. 305-306</p>
+</div></aside></section>
+<section id="contrapartes-positivas" class="slide level2">
+<h2>Contrapartes positivas</h2>
+<p>Las guías se enfocan en qué evitar y en cómo protegerse. Pruzan propone complementar cada área de conducta no ética con su contraparte.</p>
+<table class="datos ancha caption-top">
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Área</th>
+<th data-quarto-table-cell-role="th">Contraparte</th>
+<th data-quarto-table-cell-role="th">Qué implica</th>
+</tr>
+<tr class="even">
+<td>Falta de consentimiento e invasión de la privacidad</td>
+<td><strong>Cooperación y participación</strong></td>
+<td>ponerse en el lugar de todos los afectados por la investigación, incluida la naturaleza y quienes aún no nacen</td>
+</tr>
+<tr class="odd">
+<td>Daño</td>
+<td><strong>Servicio</strong></td>
+<td>escoger problemas cuya solución pueda beneficiar a las personas, la sociedad y el ambiente</td>
+</tr>
+<tr class="even">
+<td>Engaño y coerción</td>
+<td><strong>Honestidad y transparencia</strong></td>
+<td>buscar y presentar los resultados, beneficien o no al investigador</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment fade-up">
+<p><span class="nota">La transparencia tiene límites, como una patente en trámite, un artículo en revisión, el retraso de hasta seis meses que puede pedir un patrocinador o la información que serviría para fabricar armas biológicas.</span></p>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Las guías de Pittsburgh se justifican por la integridad y los mejores resultados, y también por evitar demandas.</p></li>
+<li><p>Muchos en ciencia básica rechazan lo de servir. Pruzan responde que el conocimiento es un medio y no un fin.</p></li>
+<li><p>Su ejemplo de servicio es Rachel Carson.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 26 ---------------------------------- -->
 <aside><div>
 <p>Pruzan (2016), sec. 10.3, pp. 295-300</p>
 </div></aside></section>
-<section id="normas-no-vigilancia" class="slide level2">
-<h2>Normas, no vigilancia</h2>
-<div class="dos">
-<div class="a"><b>Los detectores fallan</b>no ven la IA que solo ayudó
-con un esquema o una edición, y pueden marcar como IA a hablantes no
-nativos o a estudiantes neurodivergentes.</div>
-<div class="a"><b>Vigilar rompe la confianza</b>los profesores sienten
-que &quot;policiar&quot; daña su relación con los alumnos, y los alumnos temen
-ser acusados por error. La salida de un detector no basta como
-prueba.</div>
-<div class="a"><b>Evidencia del proceso</b>borradores a mano en clase,
-entregas parciales, historial de versiones: muestran cómo evolucionó el
-trabajo.</div>
-<div class="a"><b>Reglas con razones</b>cada curso con una política de
-IA clara y justificada por lo que se quiere aprender. Y profesores que
-modelen el uso responsable.</div>
+<section id="formación-en-ética" class="slide level2">
+<h2>Formación en ética</h2>
+<div class="cifras">
+<div><b>&gt;40 %</b><span>de los profesores de ciencias e ingeniería
+encuestados en Estados Unidos cree que al entrar al posgrado los
+valores y estándares éticos ya son difíciles de cambiar</span></div>
+</div>
+<ul>
+<li>La evidencia dice lo contrario, la forma de resolver dilemas éticos sigue cambiando durante toda la formación</li>
+<li>Cada vez más propuestas y tesis incluyen una reflexión sobre los aspectos éticos de la investigación</li>
+</ul>
+
+<aside class="notes">
+<ul>
+<li><p>Un estudiante de posgrado puede aprender a ver los problemas éticos, a razonarlos y a aplicarlo a su trabajo.</p></li>
+<li><p>Para eso sirven los códigos y las guías.</p></li>
+<li><p>Pruzan ve la propuesta como un &quot;contrato social&quot; para investigar de forma ética.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 27 ---------------------------------- -->
+<aside><div>
+<p>Swazey y Bird (1997), en Pruzan (2016), p. 286; Pruzan, sec. 7.2.2, p. 194</p>
+</div></aside></section></section>
+<section>
+<section id="inteligencia-artificial" class="title-slide slide level1 center">
+<h1><span class="num">05</span>Inteligencia artificial</h1>
+<!-- --------------------------------- 28 ---------------------------------- -->
+</section>
+<section id="uso-de-ia" class="slide level2">
+<h2>Uso de IA</h2>
+<p>El comité del MIT distingue tres usos, distintos pero relacionados.</p>
+<div class="tres">
+<div class="t"><b>Efectivo</b>plantear bien el problema, verificar la
+salida, saber cuándo el modelo puede alucinar y cuándo no usar IA</div>
+<div class="m"><b>Responsable</b>distinguir cuándo la IA ayuda a hacer
+mejor el trabajo y cuándo lo sustituye, y declarar su aporte en tareas,
+tesis, informes y artículos</div>
+<div class="a"><b>Ético</b>procedencia de los datos de entrenamiento,
+sesgo, homogeneización de los resultados, costo ambiental, propiedad
+intelectual y la línea entre ayuda y autoría falsa</div>
 </div>
 <div class="fragment fade-up">
-<div class="ficha f-amb">
-<p>El mal uso de la IA es una desviación de <strong>normas y valores compartidos</strong> por la comunidad, no la violación de una regla burocrática arbitraria.</p>
-</div>
-</div>
-
-<aside class="notes">
-<ul>
-<li>El MIT llega a la misma conclusión que Pruzan por otro camino.</li>
-<li>Los detectores fallan, y fallan contra quien menos debería.</li>
-<li>Vigilar crea lo que el informe llama un río subterráneo de sospecha mutua.</li>
-<li>Mejor: evidencia del proceso y reglas con razones.</li>
-<li>Los estudiantes notan el doble estándar cuando el profesor usa IA y se la prohíbe a ellos.</li>
-</ul>
-<style type="text/css">
-span.MJX_Assistive_MathML {
-position:absolute!important;
-clip: rect(1px, 1px, 1px, 1px);
-padding: 1px 0 0 0!important;
-border: 0!important;
-height: 1px!important;
-width: 1px!important;
-overflow: hidden!important;
-display:block!important;
-}</style></aside>
-<aside><div>
-<p>MIT (2026), sec. 2.3, 3.1.8, 3.1.9 y 3.2.3</p>
-</div></aside></section>
-<section id="la-ética-se-aprende" class="slide level2">
-<h2>La ética se aprende</h2>
 <div class="cifras">
-<div><b>&gt;40%</b><span>de los profesores de ciencias e ingeniería
-encuestados en EE.UU. cree que a un estudiante de posgrado ya no le
-cambian los valores</span></div>
-<div><b>25%</b><span>de los estudiantes del MIT encuestados siente que
-el instituto los prepara bien para usar IA; más de dos tercios cree que
-será importante en su carrera</span></div>
+<div><b>70 %</b><span>de los estudiantes encuestados cree que saber
+usar IA será importante en su carrera</span></div>
+<div><b class="mag">25 %</b><span>cree que el MIT los prepara para
+usarla profesionalmente</span></div>
 </div>
-<ul>
-<li class="fragment">La evidencia contradice a esos profesores: la forma de resolver dilemas éticos sigue cambiando durante toda la formación.</li>
-<li class="fragment">Cada vez más propuestas y tesis incluyen una sección de ética. La propuesta funciona como un <strong>contrato social</strong> para investigar.</li>
-<li class="fragment">El MIT pide llevar el uso responsable de la IA a la inducción y a cada grupo de investigación, sin recurrir a cursos genéricos de terceros para cumplir el trámite.</li>
-</ul>
+<p><span class="nota">El comité recomienda llevar estos temas a la inducción de licenciatura y posgrado, y que asesores y grupos de investigación discutan el uso de IA al investigar y al publicar.</span></p>
+</div>
 
 <aside class="notes">
 <ul>
-<li>Creencia común entre profesores: a los veintitantos ya no cambias tus valores.</li>
-<li>La evidencia que cita Pruzan lo refuta: en el posgrado se aprende a ver los problemas, a razonarlos y a aplicarlo al trabajo.</li>
-<li>Para eso existen los códigos y las guías: entrenan ese juicio.</li>
-<li>En la práctica: la sección de ética en la propuesta. La lista de Pruzan pregunta si discutes los aspectos éticos de tu estudio y cómo afectaron el diseño.</li>
-<li>El MIT: integrarlo desde la inducción, en cada disciplina, y no como trámite.</li>
+<li><p>Informe de agosto de 2026 de un comité del MIT sobre IA en la enseñanza y la formación en investigación.</p></li>
+<li><p>Lo ético son temas que la comunidad todavía no resuelve.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -2063,38 +2012,172 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<!-- --------------------------------- 29 ---------------------------------- -->
 <aside><div>
-<p>Swazey y Bird (1997), citado en Pruzan (2016), p. 286; Pruzan, sec. 7.2.2; MIT (2026), sec. 3.2.4 y 3.3</p>
+<p>MIT (2026), sec. 3.2.4 y apéndice C.3, encuesta de The Tech de otoño de 2025 con 1,002 respuestas</p>
 </div></aside></section>
-<section id="conclusiones" class="slide level2">
+<section id="ia-en-tesis-y-artículos" class="slide level2">
+<h2>IA en tesis y artículos</h2>
+<table class="datos config caption-top">
+<tbody>
+<tr class="odd">
+<td>Tesis</td>
+<td>toda tesis incluye una declaración de cómo se usó la IA</td>
+</tr>
+<tr class="even">
+<td>Autoría</td>
+<td>la IA <strong>nunca</strong> se lista como coautora</td>
+</tr>
+<tr class="odd">
+<td>Revistas</td>
+<td>la mayoría de las revistas y congresos pide declarar el uso y algunas prohíben ciertos usos, así que se revisan sus reglas antes de preparar el manuscrito</td>
+</tr>
+<tr class="even">
+<td>Responsabilidad</td>
+<td>quien entrega responde por todo el trabajo, incluidos los datos y las citas que el modelo haya inventado</td>
+</tr>
+</tbody>
+</table>
+
+<div class="dos">
+<div class="fragment fade-up t"><b>Aceptable para la
+mayoría</b>ortografía y gramática, búsqueda de información y generación
+de código</div>
+<div class="fragment fade-up m"><b>Inaceptable para la
+mayoría</b>revisar artículos de otros o redactar párrafos a partir de
+un esquema o de notas</div>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>La IA es una herramienta bajo la dirección de una persona, que es quien verifica lo que sale.</p></li>
+<li><p>Los modelos pueden inventar hechos y citas.</p></li>
+<li><p>En los demás usos las opiniones se dividen, por eso es difícil una política única.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 30 ---------------------------------- -->
+<aside><div>
+<p>MIT (2026), sec. 3.1.8 y 3.2.6, y apéndice C.1, encuesta del comité de primavera de 2026 con 1,632 respuestas</p>
+</div></aside></section>
+<section id="datos-y-privacidad" class="slide level2">
+<h2>Datos y privacidad</h2>
+<div class="dos">
+<div class="t"><b>Datos de entrenamiento</b>La mayoría de los modelos
+se entrenó con grandes cantidades de datos de internet, muchas veces
+sin el consentimiento explícito de los autores. En el MIT muchos lo
+objetan y algunos no usan IA por eso.</div>
+<div class="m"><b>Herramientas comerciales</b>Por defecto suelen
+guardar las sesiones para entrenar, así que datos privados o sensibles
+pueden terminar en las respuestas del modelo. En la mayoría de los
+planes la captura se puede desactivar.</div>
+</div>
+<div class="fragment fade-up">
+<div class="ficha f-teal">
+<p>El comité pide reconocer todas las posturas ante la IA, del entusiasmo al escepticismo y al rechazo, y dar acceso a herramientas que protejan la privacidad de lo que se les comparte.</p>
+</div>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Es el consentimiento informado llevado a los datos.</p></li>
+<li><p>El MIT tiene una guía de qué tipo de datos se puede usar con cada proveedor.</p></li>
+<li><p>También preocupa que las tesis y los artículos propios se usen para entrenar.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 31 ---------------------------------- -->
+<aside><div>
+<p>MIT (2026), sec. 3.2.5 y 3.3.8</p>
+</div></aside></section>
+<section id="detectores" class="slide level2">
+<h2>Detectores</h2>
+<p>El comité del MIT recomienda no depender de los detectores de IA.</p>
+<ul>
+<li>Aciertan con texto generado por completo con IA, pero no detectan a quien la usó para un esquema o para editar una sección</li>
+<li>Pueden confundir con IA la escritura de <strong>hablantes no nativos de inglés</strong> o de estudiantes <strong>neurodivergentes</strong></li>
+<li>En el MIT la salida de un detector no basta como evidencia en un caso de integridad académica</li>
+</ul>
+<div class="dos">
+<div class="fragment fade-up t"><b>Evidencia del proceso</b>borradores
+a mano en clase, entregas parciales e historial de versiones del
+trabajo</div>
+<div class="fragment fade-up m"><b>Políticas con justificación</b>cada
+curso con una política clara de uso de IA y su razón, ligada a lo que
+se quiere aprender</div>
+</div>
+
+<aside class="notes">
+<ul>
+<li><p>Vigilar daña la relación, los profesores sienten que hacen de policías y los alumnos temen ser acusados por error.</p></li>
+<li><p>Los detectores llevan a una carrera contra los &quot;humanizadores&quot; de texto.</p></li>
+<li><p>Los alumnos notan cuando el profesor usa IA y se la prohíbe a ellos.</p></li>
+</ul>
+<style type="text/css">
+span.MJX_Assistive_MathML {
+position:absolute!important;
+clip: rect(1px, 1px, 1px, 1px);
+padding: 1px 0 0 0!important;
+border: 0!important;
+height: 1px!important;
+width: 1px!important;
+overflow: hidden!important;
+display:block!important;
+}</style></aside>
+<!-- --------------------------------- 32 ---------------------------------- -->
+<aside><div>
+<p>MIT (2026), sec. 2.3, 3.1.8 y 3.1.9</p>
+</div></aside></section></section>
+<section>
+<section id="conclusiones" class="title-slide slide level1 center">
+<h1><span class="num">06</span>Conclusiones</h1>
+<!-- --------------------------------- 33 ---------------------------------- -->
+</section>
+<section id="conclusiones-1" class="slide level2">
 <h2>Conclusiones</h2>
 <div class="dos">
-<div class="fragment fade-up"><b>Respeto y consentimiento</b>la
-investigación entra en la vida de las personas: se informa, no se
-obliga, y se cuidan sus datos.</div>
-<div class="fragment fade-up"><b>Integridad</b>fabricar, falsificar y
-plagiar son mala conducta; el error honesto no. Registrar, conservar y
-reportar todo.</div>
-<div class="fragment fade-up"><b>Honestidad</b>decir quién eres y qué
-haces. Con la IA, declarar cómo se usó y responder por lo que se
-entrega.</div>
-<div class="fragment fade-up"><b>Responsabilidad</b>ninguna
-investigación está libre de valores, tampoco la básica.</div>
-<div class="fragment fade-up"><b>Promover, no solo evitar</b>cooperar,
-servir y ser transparente; normas compartidas antes que
-vigilancia.</div>
-<div class="fragment fade-up"><b>La ética se aprende</b>en la propuesta,
-en el grupo de investigación y en cada decisión.</div>
+<div class="fragment fade-up t"><b>Con personas, informar y no
+obligar</b>el protocolo pasa antes por un comité de ética, y el
+participante sabe quién investiga, para qué y qué pasará con lo que
+diga</div>
+<div class="fragment fade-up m"><b>Fabricar, falsificar y
+plagiar</b>son la mala conducta. El error honesto y las diferencias de
+opinión quedan fuera</div>
+<div class="fragment fade-up t"><b>Los datos se guardan y se reportan
+completos</b>con un registro que permita replicar, y también las
+observaciones que no apoyan la conclusión</div>
+<div class="fragment fade-up m"><b>La investigación básica también
+tiene valores</b>desde 1945 no se puede ver aislada de sus aplicaciones
+ni de quien la financia</div>
+<div class="fragment fade-up t"><b>El uso de IA se declara</b>en tesis
+y artículos. La IA no es coautora y quien entrega responde por todo el
+contenido</div>
+<div class="fragment fade-up a"><b>No hay lista de verificación</b>las
+guías ayudan, pero cada científico decide para quién y en qué trabaja,
+y lo sigue revisando</div>
 </div>
 <aside class="notes">
 <ul>
-<li>Una idea por sección y una que las une.</li>
-<li>Respeto: informar, no obligar, cuidar los datos.</li>
-<li>Integridad: las tres faltas graves, y el error honesto fuera.</li>
-<li>Honestidad: decir quién eres; con IA, declarar.</li>
-<li>Responsabilidad: no hay ciencia neutral.</li>
-<li>Promover: la ética no es solo una lista de prohibiciones.</li>
-<li>Y se aprende: no viene fija.</li>
+<li><p>Una por sección, y la última las junta.</p></li>
+<li><p>La forma de resolver dilemas éticos se sigue formando en el posgrado.</p></li>
 </ul>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -2107,14 +2190,29 @@ width: 1px!important;
 overflow: hidden!important;
 display:block!important;
 }</style></aside>
+<!-- --------------------------------- 34 ---------------------------------- -->
 </section>
 <section id="referencias" class="slide level2 refs">
 <h2>Referencias</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="fase">Lecturas</span></p>
 <ul>
-<li>C. Dawson. <em>Practical Research Methods: A User-Friendly Guide to Mastering Research Techniques and Projects</em>. How To Books, 2002. Capítulo 13, &quot;How to be an Ethical Researcher&quot;.</li>
-<li>MIT Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training. <em>Report of MIT&#39;s Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training</em>. Massachusetts Institute of Technology, 13 de agosto de 2026.</li>
-<li>P. Pruzan. <em>Research Methodology: The Aims, Practices and Ethics of Science</em>. Springer, 2016. Capítulo 10, &quot;Ethics and Responsibility in Scientific Research&quot;.</li>
+<li>Dawson, C. (2002). <em>Practical Research Methods: A User-Friendly Guide to Mastering Research Techniques and Projects</em>. How To Books.</li>
+<li>MIT Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training (2026). <em>Report of MIT&#39;s Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training</em>. Massachusetts Institute of Technology.</li>
+<li>Pruzan, P. (2016). <em>Research Methodology: The Aims, Practices and Ethics of Science</em>. Springer.</li>
 </ul>
+</div><div class="column" style="width:50%;">
+<p><span class="fase">Citadas en Pruzan (2016)</span></p>
+<ul>
+<li>Milgram, S. (1983). <em>Obedience to Authority</em>. Harper and Row.</li>
+<li>National Academy of Sciences, National Academy of Engineering e Institute of Medicine (1992). <em>Responsible Science, Volume I: Ensuring the Integrity of the Research Process</em>. National Academies Press.</li>
+<li>Radin, D. (1997). <em>The Conscious Universe: The Scientific Truth of Psychic Phenomena</em>. HarperCollins.</li>
+<li>Simon, H. A. (1983). <em>Reason in Human Affairs</em>. Stanford University Press.</li>
+<li>Swazey, J. P., y Bird, S. J. (1997). Teaching and learning research ethics. En D. Elliott y J. E. Stern (eds.), <em>Research Ethics: A Reader</em>. University Press of New England.</li>
+<li>University of Pittsburgh (2011). <em>Guidelines for Responsible Conduct of Research</em>. Office of Research Integrity.</li>
+</ul>
+</div></div>
 <!--
 ######################### END OF ETICAINVESTIGACION.QMD ########################
 ################################################################################
@@ -3474,6 +3572,10 @@ window.QuartoSupport = function () {
       i.className = "portada-inst";
       i.textContent = "INAOE";
       if (a) a.insertAdjacentElement("afterend", i);
+      var l = document.createElement("p");
+      l.className = "portada-liga";
+      l.textContent = "Seminario de Metodología, otoño 2026";
+      t.appendChild(l);
     })();
     </script>
     
