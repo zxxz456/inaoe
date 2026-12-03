@@ -21,13 +21,15 @@ Considerations:
 Metadata:
 ----------
 * Author: zxxz6 (Bryan Violante Arriaga)
-* Version: 1.25.0
+* Version: 1.25.1
 * License: Copyright (c) 2026 Bryan Violante Arriaga.
 
 
 History:
 ------------
 Author      Date            Description
+zxxz6       02/12/2026      Presentacion de etica con la estructura
+                            nueva
 zxxz6       26/11/2026      Agregue seminario1/presentacion_etica
 zxxz6       17/11/2026      Presentacion del capitulo 9 con los
                             ejemplos del libro
@@ -167,9 +169,9 @@ para ejercicios, prácticas y experimentos de las materias del INAOE.
     solo la toma cruda en [raw_notes/](seminario1/apuntes/raw_notes/).
   - [presentacion_etica/](seminario1/presentacion_etica/) - Presentación
     sobre ética en la investigación científica con Pruzan, Dawson y el
-    informe de IA del MIT: respeto y consentimiento, integridad,
-    honestidad, responsabilidad y el paso de evitar faltas a promover lo
-    ético.
+    informe de IA del MIT, en cinco secciones que son ética,
+    investigación con personas, integridad, responsabilidad e
+    inteligencia artificial.
 - [taylf/](taylf/) - Teoría de Autómatas y Lenguajes Formales.
   - [DTM_simple/](taylf/DTM_simple/) - Simulador de una Máquina de Turing
     determinista de una sola cinta
