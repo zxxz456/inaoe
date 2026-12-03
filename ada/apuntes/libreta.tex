@@ -17,6 +17,7 @@
 %  History:
 %  ------------
 %  Author      Date            Description
+%  zxxz6       02/12/2026      Clase 26 Nov, teoria de la complejidad
 %  zxxz6       02/12/2026      Clase 24 Nov, algoritmos aleatorios
 %  zxxz6       08/11/2026      Parte de grafos resumida; la version larga
 %                              queda en grafos/GrafosExtendido.tex
@@ -16281,6 +16282,920 @@ peor caso.
   en esperanza y falso en el peor caso, y las dos cosas valen para el
   mismo código.
 \end{idea}
+
+\newpage
+
+% =====================================================================
+%  Clase 26 Nov - Teoria de la complejidad
+% =====================================================================
+
+\clase{Teoría de la complejidad}{26 de noviembre de 2026}
+\label{sec:complejidad}
+
+\begin{quick_sum}
+  La pregunta de la clase: si una respuesta es fácil de verificar,
+  ¿también es fácil de encontrar? Se aterriza con SAT. Una máquina no
+  determinista prueba todas las asignaciones a la vez y acepta si
+  alguna rama funciona; NP es lo que una máquina así decide en tiempo
+  polinomial o, dicho de otra forma, lo que tiene certificados que se
+  revisan en tiempo polinomial. P es lo que se resuelve en tiempo
+  polinomial sin adivinar, y el problema del paro queda fuera de las
+  dos. Con reducciones polinomiales se definen NP-difícil y
+  NP-completo, y se ven dos reducciones completas: de 3-SAT a clique y
+  de 3-coloración a SAT. Al final, cómo se ataca SAT en la práctica
+  con azar y con aprendizaje, y por qué ninguno de los dos demuestra
+  que una fórmula no tiene solución.
+\end{quick_sum}
+
+\subsection*{Problemas de decisión y tamaño de la entrada}
+
+Las clases de complejidad se definen sobre \textbf{problemas de
+decisión}, los que se contestan con sí o no. ``¿Hay un recorrido del
+agente viajero de longitud a lo más $B$?'' es de decisión; ``encuentra
+el recorrido más corto'' es de optimización. Parece una restricción
+fuerte, pero casi no lo es. Si se sabe contestar la versión de
+decisión, la longitud óptima se encuentra con búsqueda binaria sobre
+$B$: está entre $0$ y la suma $W$ de todos los pesos, así que bastan
+unas $\log_2 W$ preguntas, y $\log_2 W$ no pasa del número de bits con
+que se escribieron los pesos.
+
+``Tiempo polinomial'' quiere decir polinomial en el tamaño de la
+entrada, medido en los símbolos o bits que hacen falta para
+escribirla. Es la misma razón por la que la mochila 0/1 en
+$\Tht{nW}$ no cuenta como polinomial (clase del 15 de octubre): $W$
+ocupa $\log_2 W$ bits, y agregarle uno duplica la tabla. Lo mismo pasa
+con Ford-Fulkerson en $\Ord{m \abs{f^*}}$.
+
+% =====================================================================
+
+\subsection*{SAT}
+
+Una \textbf{variable booleana} vale $1$ (verdadero) o $0$ (falso). Un
+\textbf{literal} es una variable o su negación, como $x_2$ o
+$\neg x_2$. Una \textbf{cláusula} es un ``o'' de literales, y una
+fórmula está en \textbf{forma normal conjuntiva} (CNF) si es un ``y''
+de cláusulas. En 3-CNF cada cláusula tiene exactamente tres literales.
+
+\begin{definicion}[SAT]
+  Dada una fórmula booleana en CNF, ¿existe una asignación de valores
+  a sus variables que la haga verdadera, es decir, que haga verdadera
+  cada una de sus cláusulas? \textbf{3-SAT} es lo mismo restringido a
+  fórmulas en 3-CNF.
+\end{definicion}
+
+La fórmula que se usa en toda la clase tiene cinco variables y tres
+cláusulas:
+\[
+  \varphi = \underbrace{(x_1 \lor x_2 \lor x_3)}_{C_1} \land
+            \underbrace{(\neg x_2 \lor x_3 \lor x_5)}_{C_2} \land
+            \underbrace{(x_1 \lor \neg x_4 \lor x_5)}_{C_3} .
+\]
+Una asignación se escribe como el vector $(x_1, x_2, x_3, x_4, x_5)$.
+Algunas:
+
+\begin{center}
+\begin{tabular}{ccccc|ccc|c}
+  \toprule
+  $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$ & $C_1$ & $C_2$ & $C_3$
+    & $\varphi$ \\
+  \midrule
+  $1$ & $0$ & $0$ & $0$ & $0$ & $1$ & $1$ & $1$ & $1$ \\
+  $0$ & $0$ & $0$ & $1$ & $0$ & $0$ & $1$ & $0$ & $0$ \\
+  $0$ & $1$ & $0$ & $0$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+  $1$ & $1$ & $0$ & $1$ & $0$ & $1$ & $0$ & $1$ & $0$ \\
+  $0$ & $0$ & $1$ & $1$ & $0$ & $1$ & $1$ & $0$ & $0$ \\
+  $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Revisar una asignación es rápido: se recorre la fórmula una vez. Lo
+difícil es cuántas hay. De las $2^5 = 32$ asignaciones de $\varphi$,
+$22$ la satisfacen, así que aquí cualquier intento tiene buenas
+probabilidades. Pero el método obvio, probarlas todas, cuesta
+$\Ord{2^n L}$ con $n$ variables y una fórmula de longitud $L$, y con
+$n = 100$ son $2^{100} \approx 1.3 \times 10^{30}$ asignaciones.
+Revisar es lineal; buscar, por ahora, es exponencial. Toda la clase
+gira alrededor de esa diferencia.
+
+% =====================================================================
+
+\subsection*{Cómputo no determinista}
+
+Una máquina determinista tiene, en cada paso, un único movimiento
+posible. Una \textbf{máquina no determinista} puede tener varios, y la
+ejecución se ramifica: cada elección abre una rama y las ramas forman
+un árbol de cómputo. La regla de aceptación es asimétrica: la máquina
+\textbf{acepta si al menos una rama acepta}, y rechaza solo si
+rechazan todas.
+
+Para SAT, la máquina escoge los valores de las variables, uno por
+paso, y cada combinación de elecciones es una rama. Al final de cada
+rama se revisan las cláusulas.
+
+\begin{center}
+\begin{tikzpicture}[
+  caja/.style={draw, rounded corners=2pt, fill=fondoIdea,
+               font=\small, inner sep=3pt},
+  si/.style={caja, fill=fondoResultado, draw=green!45!black},
+  no/.style={caja, fill=red!8, draw=red!60!black},
+  flecha/.style={->, >=stealth, gray, thick}]
+  \node[caja] (phi) at (0,0) {$\varphi$};
+  \node[caja] (a1) at (4.2,1.4) {$(0,0,0,1,0)$};
+  \node[caja] (a2) at (4.2,0.2) {$(1,1,0,1,0)$};
+  \node[caja] (a3) at (4.2,-1.0) {$(1,0,0,0,0)$};
+  \node[nota] at (4.2,-1.8) {$\vdots$ \ hasta $2^5 = 32$ ramas};
+  \node[no] (r1) at (8.6,1.4) {rechaza: $C_1$ falsa};
+  \node[no] (r2) at (8.6,0.2) {rechaza: $C_2$ falsa};
+  \node[si] (r3) at (8.6,-1.0) {acepta};
+  \foreach \i in {1,2,3} {
+    \draw[flecha] (phi) -- (a\i);
+    \draw[flecha] (a\i) -- (r\i);
+  }
+  \node[nota] at (1.9,1.25) {elige valores};
+  \node[nota] at (6.55,1.75) {revisa};
+\end{tikzpicture}
+\end{center}
+
+Una rama de aceptación basta para que $\varphi$ se acepte.
+
+\begin{definicion}[Tiempo polinomial no determinista]
+  Una máquina no determinista corre en tiempo polinomial si existe un
+  polinomio $p$ tal que, con una entrada de tamaño $n$, \emph{toda}
+  rama se detiene en a lo más $p(n)$ pasos. El tiempo de la máquina es
+  la longitud de la rama más larga.
+\end{definicion}
+
+Con SAT, cada rama escoge $n$ bits en $\Ord{n}$ pasos y revisa la
+fórmula en $\Ord{L}$, en total $\Ord{n + L} = \Ord{L}$, porque cada
+variable aparece en la fórmula y entonces $n \le L$. Es polinomial,
+aunque haya $2^n$ ramas: el tiempo cuenta la rama más larga, no la
+suma de todas.
+
+\begin{ojo}
+  Una máquina no determinista no es algo que se pueda construir. Es un
+  modelo teórico, y simularla con una máquina real obliga a recorrer
+  las ramas una por una, que en el peor caso son las $2^n$. Tampoco es
+  un algoritmo aleatorio como los de la clase pasada. El aleatorio
+  sigue \emph{una} rama escogida al azar: si de las $2^n$ asignaciones
+  solo una funciona, le atina con probabilidad $2^{-n}$. La no
+  determinista acepta si \emph{alguna} rama acepta, como si siempre
+  adivinara bien.
+\end{ojo}
+
+% =====================================================================
+
+\subsection*{NP: adivinar o verificar}
+
+\begin{definicion}[NP, con máquinas]
+  Un problema de decisión está en \textbf{NP}
+  (\textit{nondeterministic polynomial time}) si una máquina no
+  determinista lo decide en tiempo polinomial.
+\end{definicion}
+
+La misma clase tiene una definición sin máquinas raras, que es la que
+se usa en la práctica.
+
+\begin{definicion}[NP, con certificados]
+  Un problema de decisión está en NP si existe un algoritmo
+  determinista $V$, el \textbf{verificador}, que corre en tiempo
+  polinomial y tal que, para cada entrada $x$:
+  \begin{itemize}[itemsep=0.1em]
+    \item si la respuesta es sí, existe un \textbf{certificado} $y$, de
+          tamaño polinomial en $\abs{x}$, con el que $V(x, y)$ acepta;
+    \item si la respuesta es no, $V(x, y)$ rechaza para todo $y$.
+  \end{itemize}
+\end{definicion}
+
+Las dos dicen lo mismo. De la máquina al verificador: el certificado
+es la lista de elecciones que tomó una rama de aceptación, y el
+verificador repite esa rama sin tener que escoger nada. Del
+verificador a la máquina: la máquina adivina el certificado, que son
+polinomialmente muchos bits, y luego corre $V$.
+
+\begin{ojo}
+  NP no quiere decir ``no polinomial''. Quiere decir ``polinomial no
+  determinista'', y todo lo que se resuelve en tiempo polinomial
+  también está en NP. Decir ``este problema es NP'' para dar a
+  entender que es difícil es un error común; lo que se quiere decir es
+  NP-difícil o NP-completo, que se definen más abajo.
+\end{ojo}
+
+Para SAT, el certificado es una asignación y el verificador revisa las
+cláusulas una por una:
+
+\begin{algorithm}[H]
+\caption{\textsc{Verificar-SAT}$(\varphi, a)$}
+\label{alg:verificar-sat}
+\begin{algorithmic}[1]
+\Function{Verificar-SAT}{$\varphi, a$}
+  \If{$a$ no le da valor a todas las variables de $\varphi$}
+    \State \Return rechaza
+  \EndIf
+  \ForAll{cláusula $C$ de $\varphi$}
+    \If{todos los literales de $C$ son falsos con $a$}
+      \State \Return rechaza
+    \EndIf
+  \EndFor
+  \State \Return acepta
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+Tarda $\Ord{\abs{\varphi} + \abs{a}}$, polinomial en la entrada y en el
+certificado. Con $a = (1, 0, 0, 0, 0)$: $C_1$ se cumple porque
+$x_1 = 1$, $C_2$ porque $x_2 = 0$ hace verdadero a $\neg x_2$, y
+$C_3$ otra vez por $x_1 = 1$. Acepta.
+
+La definición es asimétrica a propósito. Una fórmula satisfacible
+tiene al menos una asignación que el verificador acepta; una que no se
+puede satisfacer no tiene ninguna, y nada garantiza que exista una
+prueba \emph{corta} de que no se puede. Para demostrar que la
+respuesta es sí basta enseñar una asignación; para demostrar que es
+no, en general no se conoce nada mejor que descartarlas todas. Eso va
+a importar al final de la clase.
+
+% =====================================================================
+
+\subsection*{P}
+
+\begin{definicion}[P]
+  \textbf{P} es la clase de los problemas de decisión que un algoritmo
+  determinista resuelve en tiempo polinomial en el tamaño de la
+  entrada codificada.
+\end{definicion}
+
+Dados un grafo y dos vértices, ``¿hay un camino entre ellos?'' está en
+P: una búsqueda en anchura lo contesta en $\Ord{\abs{V} + \abs{E}}$
+(sección~\ref{sec:busquedas}). Casi todo lo que se vio en la parte de
+grafos está en P en su versión de decisión: ¿la distancia de $s$ a $t$
+es a lo más $B$?, ¿hay un árbol de expansión de peso a lo más $B$?,
+¿hay un flujo de valor al menos $k$?
+
+$P \subseteq NP$, porque un algoritmo determinista es una máquina no
+determinista que en cada paso tiene una sola opción. Dicho con
+certificados: el verificador ignora el certificado y resuelve el
+problema él solo.
+
+\begin{ojo}
+  No haber encontrado un algoritmo polinomial no prueba que no exista;
+  puede ser que simplemente no se sepa. Decidir si un número $n$ es
+  primo es el caso clásico. Probar divisores hasta $\sqrt{n}$ es
+  exponencial en los bits de $n$, y durante décadas se supo que el
+  problema estaba en NP (Pratt, 1975) sin saber si estaba en P. En
+  2002 Agrawal, Kayal y Saxena dieron un algoritmo polinomial. Y al
+  revés, no estar en P no mete a un problema en NP: para estar en NP
+  hace falta el verificador polinomial.
+\end{ojo}
+
+% =====================================================================
+
+\subsection*{El problema del paro, fuera de las dos}
+
+En la primera clase quedó la definición: un problema es
+\textbf{decidible} si hay un algoritmo que, para toda entrada, se
+detiene y da la respuesta correcta. Todo problema de P es decidible.
+Todo problema de NP también: una simulación determinista puede
+recorrer todas las ramas, que son finitas porque cada una mide a lo
+más $p(n)$ pasos, y contestar sí si alguna aceptó. Tarda un tiempo
+exponencial, pero termina.
+
+El \textbf{problema del paro} recibe un programa $M$ y una entrada $w$
+y pregunta si $M$ termina cuando se corre con $w$. Turing demostró en
+1936 que es indecidible. Supóngase que existe un algoritmo
+$\textsc{Alto}(M, w)$ que siempre contesta bien. Con él se construye:
+
+\begin{algorithm}[H]
+\caption{\textsc{Contrario}$(M)$, armado sobre el supuesto
+         \textsc{Alto}}
+\begin{algorithmic}[1]
+\Procedure{Contrario}{$M$}
+  \If{$\textsc{Alto}(M, M)$ dice que $M$ termina con entrada $M$}
+    \State ciclar para siempre
+  \Else
+    \State detenerse
+  \EndIf
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+Se le da a \textsc{Contrario} su propio código. Si
+\textsc{Contrario}$(\textsc{Contrario})$ termina, es porque
+\textsc{Alto} dijo que no termina, y \textsc{Alto} se equivocó. Si no
+termina, es porque \textsc{Alto} dijo que sí termina, y otra vez se
+equivocó. No hay salida, así que \textsc{Alto} no puede existir.
+
+Como es indecidible, el problema del paro no está en P. Y como todo
+problema de NP es decidible, tampoco está en NP.
+
+% =====================================================================
+
+\subsection*{Reducciones, NP-difícil y NP-completo}
+
+\begin{definicion}[Reducción polinomial]
+  $A \le_p B$ si existe una función $f$, calculable en tiempo
+  polinomial, que convierte instancias de $A$ en instancias de $B$
+  conservando la respuesta: $x$ es un sí de $A$ si y solo si $f(x)$ es
+  un sí de $B$.
+\end{definicion}
+
+Si se tiene un algoritmo para $B$, se tiene uno para $A$: se calcula
+$f(x)$ y se le pregunta a $B$. Como $f$ es polinomial, $f(x)$ mide un
+polinomio en $\abs{x}$, y un polinomio aplicado a un polinomio sigue
+siendo polinomio. Entonces, si $B \in P$, también $A \in P$. Por la
+misma razón las reducciones se componen: si $A \le_p B$ y
+$B \le_p C$, entonces $A \le_p C$.
+
+\begin{ojo}
+  La dirección es donde todos se equivocan. $A \le_p B$ se lee ``$A$
+  no es más difícil que $B$''. Para demostrar que $B$ es difícil, se
+  reduce un problema que ya se sabe difícil \emph{hacia} $B$. Reducir
+  $B$ hacia un problema difícil no prueba nada sobre $B$, salvo que
+  no es peor que ese otro.
+\end{ojo}
+
+\begin{definicion}[NP-difícil y NP-completo]
+  Un problema $B$ es \textbf{NP-difícil} si todo problema de NP se
+  reduce a él en tiempo polinomial. Es \textbf{NP-completo} si además
+  está en NP.
+\end{definicion}
+
+Los NP-completos son los problemas más difíciles dentro de NP: si
+cualquiera de ellos tuviera un algoritmo polinomial, todo NP lo
+tendría, y $P = NP$. Nadie sabe si pasa.
+
+Pedir que \emph{todo} NP se reduzca a $B$ suena imposible de
+demostrar directamente, y para el primero lo fue: Cook en 1971, y
+Levin por su lado, probaron que SAT es NP-completo escribiendo el
+cómputo de cualquier máquina no determinista polinomial como una
+fórmula en CNF que se puede satisfacer exactamente cuando alguna rama
+acepta. Después de eso ya no hace falta repetir la hazaña. Gracias a
+la composición, para probar que $B$ es NP-difícil basta reducirle
+\emph{un} NP-completo conocido. Karp lo hizo en 1972 con $21$
+problemas, y casi todas las pruebas de NP-completitud desde entonces
+descienden de esa cadena.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \def\regionNP{(0,0) ellipse (3.3cm and 1.8cm)}
+  \def\regionDif{(1.6,-2.3) rectangle (7.6,2.3)}
+  \fill[orange!10] \regionDif;
+  \fill[fondoIdea] \regionNP;
+  \begin{scope}
+    \clip \regionNP;
+    \fill[orange!32] \regionDif;
+  \end{scope}
+  \draw[orange!80!black, thick] \regionDif;
+  \draw[acento, thick] \regionNP;
+  \draw[green!45!black, thick, fill=fondoResultado]
+    (-1.5,0) ellipse (1.15cm and 0.85cm);
+  \node at (-1.5,0) {P};
+  \node[text=acento] at (0.25,1.05) {NP};
+  \node[align=center] at (2.45,0) {NP-\\completo};
+  \node[text=orange!80!black] at (5.6,1.75) {NP-difícil};
+  \node[nota, align=center] at (5.6,-0.3)
+    {problemas de optimización,\\ el problema del paro};
+\end{tikzpicture}
+\end{center}
+
+El dibujo supone $P \ne NP$. Si resultara $P = NP$, P y NP serían la
+misma clase y todo problema de NP sería NP-completo, salvo los dos
+triviales: el que siempre contesta sí y el que siempre contesta no,
+a los que no se les puede reducir nada que tenga respuestas de los dos
+tipos.
+
+\begin{observacion}
+  Si $P \ne NP$, el hueco del dibujo entre P y los NP-completos no está
+  vacío: Ladner probó en 1975 que hay problemas en NP que no están en
+  P ni son NP-completos. No se conoce ninguno con certeza, porque
+  encontrarlo probaría $P \ne NP$, pero la factorización de enteros y
+  el isomorfismo de grafos son los candidatos de siempre.
+\end{observacion}
+
+Un problema NP-difícil no tiene que estar en NP. Los de optimización
+no pueden estar, porque NP solo contiene problemas de decisión. Lo
+usual es que la versión de optimización sea NP-difícil y la de
+decisión NP-completa:
+
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{5.3cm}%
+                 >{\raggedright\arraybackslash}p{5.3cm}}
+  \toprule
+  \textbf{Problema} & \textbf{Optimización (NP-difícil)}
+    & \textbf{Decisión (NP-completo)} \\
+  \midrule
+  Agente viajero & encontrar el recorrido más corto
+    & ¿hay un recorrido de longitud a lo más $B$? \\
+  \addlinespace
+  Cobertura de vértices & encontrar el menor conjunto de vértices que
+      toca todas las aristas
+    & ¿hay una cobertura de a lo más $k$ vértices? \\
+  \addlinespace
+  Coloración & encontrar el menor número de colores
+    & ¿se puede colorear con $3$ colores? \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{El paro es NP-difícil}
+
+El caso extremo es el problema del paro, que es indecidible y aun así
+NP-difícil. Sea $A$ cualquier problema de NP, con verificador $V$ y
+certificados de longitud a lo más $p(\abs{x})$. Para una entrada $x$
+de $A$, la reducción escribe este programa:
+
+\begin{algorithm}[H]
+\caption{$Q_x$, el programa que escribe la reducción}
+\begin{algorithmic}[1]
+\ForAll{cadena $y$ con $\abs{y} \le p(\abs{x})$}
+  \If{$V(x, y)$ acepta}
+    \State detenerse
+  \EndIf
+\EndFor
+\State ciclar para siempre
+\end{algorithmic}
+\end{algorithm}
+
+$Q_x$ termina exactamente cuando algún certificado funciona, o sea,
+cuando $x$ es un sí de $A$. Entonces $A \le_p \text{PARO}$, y como
+eso vale para todo $A$ de NP, el paro es NP-difícil.
+
+\begin{ojo}
+  Correr $Q_x$ puede tardar un tiempo exponencial, porque hay del orden
+  de $2^{p(\abs{x})}$ certificados. No importa: la reducción no corre
+  $Q_x$, solo lo \emph{escribe}, copiando $x$, el código de $V$ y la
+  cota $p$, y eso es polinomial en $\abs{x}$. Que una reducción sea
+  polinomial se refiere al tiempo de construir la instancia nueva, no
+  al de resolverla.
+\end{ojo}
+
+% =====================================================================
+
+\subsection*{De 3-SAT a clique}
+
+El problema CLIQUE recibe un grafo $G$ y un entero $k$ y pregunta si
+$G$ tiene una clique de tamaño $k$, un conjunto de $k$ vértices unidos
+todos con todos (definición~\ref{def:clique}). Está en NP: el
+certificado son los $k$ vértices y se revisan sus $\binom{k}{2}$ pares
+en tiempo polinomial. Para ver que es NP-difícil se reduce 3-SAT
+hacia CLIQUE, en esa dirección.
+
+\subsubsection*{La construcción}
+
+Sea $\varphi$ una fórmula en 3-CNF con $k$ cláusulas. El grafo tiene
+un vértice por cada literal de cada cláusula, $3k$ en total, y dos
+vértices se unen exactamente cuando:
+\begin{enumerate}[itemsep=0.1em]
+  \item vienen de cláusulas distintas, y
+  \item sus literales no son opuestos, es decir, no son $x_i$ y
+        $\neg x_i$.
+\end{enumerate}
+La pregunta que se le hace al grafo es si tiene una clique de tamaño
+$k$, una por cláusula.
+
+La idea detrás es que una arista significa ``estos dos literales
+pueden ser verdaderos al mismo tiempo''. Dos literales de la misma
+cláusula no se unen porque solo se necesita uno verdadero por
+cláusula, y dos opuestos no se unen porque no pueden ser verdaderos a
+la vez.
+
+En $\varphi$, el único par de literales opuestos en cláusulas
+distintas es $x_2$ de $C_1$ con $\neg x_2$ de $C_2$; $x_4$ solo
+aparece negado, y $x_1$, $x_3$ y $x_5$ solo aparecen sin negar. De los
+$27$ pares de vértices en cláusulas distintas, el grafo tiene todos
+menos ese, $26$ aristas:
+
+\begin{center}
+\begin{tikzpicture}[
+  lit/.style={vert, minimum size=0.9cm, font=\footnotesize},
+  litSel/.style={vertMarca, minimum size=0.9cm, font=\footnotesize},
+  fina/.style={draw=gray!45, thin}]
+  % C1 a la izquierda, C3 a la derecha y C2 abajo, para que ninguna
+  % arista pase por encima de un vertice
+  \coordinate (c11) at (0,3);     \coordinate (c12) at (0,1.8);
+  \coordinate (c13) at (0,0.6);
+  \coordinate (c21) at (2.6,-2);  \coordinate (c22) at (4,-2);
+  \coordinate (c23) at (5.4,-2);
+  \coordinate (c31) at (8,3);     \coordinate (c32) at (8,1.8);
+  \coordinate (c33) at (8,0.6);
+  \foreach \u in {c11,c12,c13} \foreach \v in {c31,c32,c33}
+    {\draw[fina] (\u) -- (\v);}
+  \foreach \u in {c21,c22,c23} \foreach \v in {c31,c32,c33}
+    {\draw[fina] (\u) -- (\v);}
+  \foreach \u/\v in {c11/c21, c11/c22, c11/c23, c12/c22, c12/c23,
+                     c13/c21, c13/c22, c13/c23}
+    {\draw[fina] (\u) -- (\v);}
+  % el unico par opuesto: x2 de C1 con no x2 de C2
+  \draw[red!70!black, thick, dotted] (c12) -- (c21);
+  % la clique que da a = (1,0,0,0,0)
+  \draw[aristaResalte] (c11) -- (c21) -- (c32) -- cycle;
+  \node[litSel] at (c11) {$x_1$};
+  \node[lit]    at (c12) {$x_2$};
+  \node[lit]    at (c13) {$x_3$};
+  \node[litSel] at (c21) {$\neg x_2$};
+  \node[lit]    at (c22) {$x_3$};
+  \node[lit]    at (c23) {$x_5$};
+  \node[lit]    at (c31) {$x_1$};
+  \node[litSel] at (c32) {$\neg x_4$};
+  \node[lit]    at (c33) {$x_5$};
+  \node[font=\small] at (0,3.85) {$C_1$};
+  \node[font=\small] at (8,3.85) {$C_3$};
+  \node[font=\small] at (4,-2.85) {$C_2$};
+\end{tikzpicture}
+\end{center}
+
+La línea punteada roja marca el par que no se une. En naranja, la
+clique que sale de la asignación $(1, 0, 0, 0, 0)$: $x_1$ de $C_1$,
+$\neg x_2$ de $C_2$ y $\neg x_4$ de $C_3$, los tres verdaderos con esa
+asignación.
+
+\begin{teorema}
+  $\varphi$ se puede satisfacer si y solo si su grafo tiene una clique
+  de tamaño $k$.
+\end{teorema}
+
+\begin{proof}
+  ($\Rightarrow$) Con una asignación que satisface $\varphi$, cada
+  cláusula tiene al menos un literal verdadero; se escoge uno de cada
+  una. Son $k$ vértices, cada par viene de cláusulas distintas, y dos
+  literales verdaderos no pueden ser opuestos. Entonces todos los
+  pares están unidos y forman una clique de tamaño $k$.
+
+  ($\Leftarrow$) Dentro de una cláusula no hay aristas, así que una
+  clique de tamaño $k$ tiene exactamente un vértice de cada cláusula.
+  Ningún par de la clique es opuesto, así que se pueden hacer
+  verdaderos todos sus literales a la vez sin contradicción: $x_i = 1$
+  si aparece $x_i$, $x_i = 0$ si aparece $\neg x_i$, y las variables
+  que no aparecen con cualquier valor. Cada cláusula queda con un
+  literal verdadero.
+\end{proof}
+
+Una misma asignación puede dar varias cliques. Con $(0, 1, 0, 0, 1)$,
+en $C_3$ son verdaderos tanto $\neg x_4$ como $x_5$, y cualquiera de
+los dos completa una clique con $x_2$ de $C_1$ y $x_5$ de $C_2$. Lo
+que no se puede es tomar los dos, porque vienen de la misma cláusula y
+no están unidos.
+
+La construcción es polinomial: $3k$ vértices, a lo más $\binom{3k}{2}$
+pares, y cada par se decide en tiempo constante mirando de qué
+cláusula viene y si los literales son opuestos. Entonces
+$\text{3-SAT} \le_p \text{CLIQUE}$. Como 3-SAT es NP-completo, CLIQUE
+es NP-difícil, y como está en NP, es NP-completo; es el resultado que
+se citó en la sección~\ref{sec:hamilton-arboles}.
+
+\begin{ojo}
+  La reducción no sabe si $\varphi$ se puede satisfacer, y no le hace
+  falta: solo construye el grafo. Las cliques en naranja sirven para
+  entender por qué la equivalencia es cierta, pero la reducción nunca
+  ve una asignación.
+\end{ojo}
+
+% =====================================================================
+
+\subsection*{De 3-coloración a SAT}
+
+El problema \textbf{3-COLORACIÓN} pregunta si a cada vértice de un
+grafo se le puede dar uno de tres colores de forma que toda arista
+tenga extremos de colores distintos. El ejemplo de la clase tiene
+$V = \set{A, B, C, D, E}$ y
+$E = \set{AB, BC, CD, DE, EA, AC}$: un pentágono con la diagonal $AC$.
+
+\begin{center}
+\begin{tikzpicture}[
+  rojo/.style={vert, draw=red!60!black, fill=red!18},
+  verde/.style={vert, draw=green!45!black, fill=green!18},
+  azul/.style={vert, draw=blue!60!black, fill=blue!15}]
+  \node[rojo]  (A) at (90:1.9)   {A};
+  \node[verde] (B) at (18:1.9)   {B};
+  \node[azul]  (C) at (-54:1.9)  {C};
+  \node[rojo]  (D) at (-126:1.9) {D};
+  \node[verde] (E) at (162:1.9)  {E};
+  \draw[arista] (A) -- (B) -- (C) -- (D) -- (E) -- (A);
+  \draw[arista] (A) -- (C);
+  \node[nota, above] at (A.north) {rojo};
+  \node[nota, right] at (B.east)  {verde};
+  \node[nota, right] at (C.east)  {azul};
+  \node[nota, left]  at (D.west)  {rojo};
+  \node[nota, left]  at (E.west)  {verde};
+\end{tikzpicture}
+\end{center}
+
+La coloración del dibujo es un certificado: se revisan las seis
+aristas, $AB$, $BC$, $CD$, $DE$, $EA$ y $AC$, y en todas los extremos
+tienen colores distintos. Revisarla cuesta
+$\Ord{\abs{V} + \abs{E}}$, así que 3-COLORACIÓN está en NP. Con dos
+colores no se puede: $A$, $B$ y $C$ forman un triángulo, un ciclo
+impar, y por el teorema~\ref{teo:bipartito-ciclos} el grafo no es
+bipartito.
+
+\subsubsection*{La traducción a una fórmula}
+
+Se numeran los colores, $1$ rojo, $2$ verde y $3$ azul, y por cada
+vértice $v$ y color $c$ se pone una variable $x_{v,c}$ que vale $1$
+si $v$ recibe el color $c$. Las diapositivas usan $R_v$, $G_v$, $B_v$
+por las iniciales en inglés; aquí no, porque $B$ ya es un vértice y
+$B_B$ se lee mal.
+
+Cada vértice recibe exactamente un color: al menos uno, y ningún par.
+\[
+  \text{UNO}(v) = (x_{v,1} \lor x_{v,2} \lor x_{v,3}) \land
+    (\neg x_{v,1} \lor \neg x_{v,2}) \land
+    (\neg x_{v,1} \lor \neg x_{v,3}) \land
+    (\neg x_{v,2} \lor \neg x_{v,3}) .
+\]
+Los extremos de una arista no comparten color:
+\[
+  \text{DIF}(u, v) = (\neg x_{u,1} \lor \neg x_{v,1}) \land
+    (\neg x_{u,2} \lor \neg x_{v,2}) \land
+    (\neg x_{u,3} \lor \neg x_{v,3}) .
+\]
+La fórmula del grafo es el ``y'' de todo:
+\[
+  \varphi_G = \bigwedge_{v \in V} \text{UNO}(v) \ \land
+    \bigwedge_{\set{u, v} \in E} \text{DIF}(u, v) .
+\]
+Para el pentágono son $15$ variables y $5 \cdot 4 + 6 \cdot 3 = 38$
+cláusulas, ninguna de más de tres literales. En general,
+$3\abs{V}$ variables y $4\abs{V} + 3\abs{E}$ cláusulas: la fórmula
+crece linealmente con el grafo.
+
+La coloración del dibujo se vuelve una asignación poniendo un $1$ en
+el color de cada vértice y $0$ en los otros dos:
+
+\begin{center}
+\begin{tabular}{cccc}
+  \toprule
+  \textbf{Vértice} & $x_{v,1}$ (rojo) & $x_{v,2}$ (verde)
+    & $x_{v,3}$ (azul) \\
+  \midrule
+  A & $1$ & $0$ & $0$ \\
+  B & $0$ & $1$ & $0$ \\
+  C & $0$ & $0$ & $1$ \\
+  D & $1$ & $0$ & $0$ \\
+  E & $0$ & $1$ & $0$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Las cinco UNO se cumplen porque cada renglón tiene exactamente un
+$1$, y las seis DIF porque los extremos de cada arista tienen su $1$
+en columnas distintas. Al revés, de cualquier asignación que satisfaga
+$\varphi_G$ se lee una coloración válida: UNO da un color por vértice
+y DIF garantiza que las aristas no repiten. El grafo es 3-coloreable
+exactamente cuando $\varphi_G$ se puede satisfacer.
+
+\begin{observacion}
+  Las cláusulas de ``ningún par'' en UNO se pueden quitar sin cambiar
+  la respuesta. Si una asignación le prende dos colores a un vértice,
+  DIF ya les prohíbe esos dos colores a todos sus vecinos, así que
+  cualquiera de los dos sirve. Se dejan porque así la coloración se
+  lee directo de la asignación, sin tener que escoger.
+\end{observacion}
+
+\begin{ojo}
+  Esta reducción va de 3-COLORACIÓN hacia SAT. Dice que colorear no es
+  más difícil que SAT, o sea, que un resolvedor de SAT colorea grafos.
+  \emph{No} prueba que 3-COLORACIÓN sea NP-difícil; para eso habría
+  que reducir 3-SAT hacia 3-COLORACIÓN, que también se puede, con
+  subgrafos que imitan variables y cláusulas. En la práctica, sin
+  embargo, esta es la dirección útil: se traduce un problema a SAT y
+  se le entrega a un resolvedor. Así se atacan horarios,
+  planificación y verificación de circuitos.
+\end{ojo}
+
+% =====================================================================
+
+\subsection*{El mapa}
+
+Problemas conocidos acomodados por clase. Las clases se traslapan:
+$P \subseteq NP$, y los NP-completos son la intersección de NP con los
+NP-difíciles.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}%
+                >{\raggedright\arraybackslash}p{6cm}%
+                >{\raggedright\arraybackslash}p{4.6cm}}
+  \toprule
+  \textbf{Problema} & \textbf{Pregunta o tarea} & \textbf{Nota} \\
+  \midrule
+  \multicolumn{3}{@{}l}{\textit{En P}} \\
+  \addlinespace[2pt]
+  2-SAT & ¿se satisface una fórmula con dos literales por cláusula?
+    & componentes fuertemente conexas (sec.~\ref{sec:aplicaciones-dfs})
+      \\
+  Alcanzabilidad & ¿hay camino de $s$ a $t$? & BFS o DFS \\
+  Bipartito & ¿se colorea con $2$ colores? & BFS \\
+  Camino más corto & con pesos no negativos, ¿la distancia es a lo más
+      $B$? & Dijkstra \\
+  Árbol de expansión & ¿hay uno de peso a lo más $B$?
+    & Kruskal o Prim \\
+  Primalidad & ¿$n$ es primo? & Agrawal, Kayal y Saxena, 2002 \\
+  \midrule
+  \multicolumn{3}{@{}l}{\textit{NP-completos}} \\
+  \addlinespace[2pt]
+  SAT y 3-SAT & ¿se puede satisfacer? & Cook y Levin \\
+  3-coloración & ¿se colorea con $3$ colores? & \\
+  Clique & ¿hay una clique de tamaño al menos $k$? & desde 3-SAT \\
+  Ciclo hamiltoniano & ¿hay un ciclo que pase una vez por cada
+      vértice? & sec.~\ref{sec:hamilton-arboles} \\
+  Suma de subconjuntos & ¿algún subconjunto suma exactamente $T$?
+    & pseudopolinomial, como la mochila \\
+  Agente viajero & ¿hay un recorrido de longitud a lo más $B$? & \\
+  \midrule
+  \multicolumn{3}{@{}l}{\textit{NP-difíciles que no están en NP}} \\
+  \addlinespace[2pt]
+  Agente viajero & encontrar el recorrido más corto & optimización \\
+  Clique máxima & encontrar la más grande & optimización \\
+  Cobertura de conjuntos & encontrar la menor cantidad de conjuntos
+      que cubren $U$ & optimización \\
+  Número cromático & encontrar el menor número de colores
+    & optimización \\
+  Job shop & minimizar el tiempo total de una planificación
+    & optimización \\
+  Problema del paro & ¿$M$ termina con $w$? & indecidible \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{idea}
+  La frontera entre lo fácil y lo difícil pasa muy cerca. 2-SAT está
+  en P y 3-SAT es NP-completo; colorear con $2$ colores es una BFS y
+  con $3$ es NP-completo; un circuito de Euler se decide contando
+  grados y un ciclo de Hamilton no se sabe decidir en tiempo
+  polinomial. En cada pareja los problemas se ven casi iguales, y
+  cambiar un $2$ por un $3$ basta para cruzar la línea.
+\end{idea}
+
+% =====================================================================
+
+\subsection*{Métodos probabilistas para SAT}
+
+Lo de la clase pasada se puede aplicar aquí. El intento más simple es
+sortear una asignación completa y revisarla. Si $s$ de las $2^n$
+asignaciones satisfacen la fórmula, cada sorteo acierta con
+probabilidad $s/2^n$, y en promedio hacen falta $2^n/s$ sorteos. Con
+$\varphi$ es fácil, $22/32$; si solo una asignación funciona, son
+$2^n$ sorteos en promedio, igual que probarlas todas.
+
+Lo que se gana con el azar es la mitad del problema. Si un sorteo
+encuentra una asignación que satisface, eso es un certificado y la
+respuesta es sí, sin duda. Si después de muchos sorteos no aparece
+ninguna, no se probó nada: puede que no exista o puede que no se haya
+tenido suerte. Es un Monte Carlo con error de un solo lado.
+
+\subsubsection*{Caminata aleatoria de Schöning}
+
+Una mejora fuerte es no sortear desde cero cada vez, sino corregir.
+Se empieza con una asignación al azar y, mientras haya una cláusula
+falsa, se escoge uno de sus literales al azar y se voltea su variable.
+Si después de $3n$ pasos no se encontró nada, se vuelve a empezar.
+
+\begin{algorithm}[H]
+\caption{\textsc{Schöning}$(\varphi)$, para 3-CNF con $n$ variables}
+\label{alg:schoning}
+\begin{algorithmic}[1]
+\Function{Schöning}{$\varphi$}
+  \Loop
+    \State $a \gets$ asignación uniforme al azar en $\set{0, 1}^n$
+    \For{$t \gets 1$ \Hasta $3n$}
+      \If{$a$ satisface $\varphi$}
+        \State \Return $a$
+      \EndIf
+      \State $C \gets$ una cláusula falsa con $a$
+      \State escoger al azar uno de los tres literales de $C$ y
+             voltear su variable en $a$
+    \EndFor
+  \EndLoop
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+La razón de que funcione: si $a^*$ es una asignación que satisface y
+$C$ es falsa con $a$, al menos uno de los tres literales de $C$ tiene
+en $a$ un valor distinto que en $a^*$, porque $a^*$ sí hace verdadera
+a $C$. Con probabilidad al menos $1/3$ el volteo acerca a $a$ hacia
+$a^*$ en una variable. Schöning demostró en 1999 que el tiempo
+esperado es $\text{poly}(n) \cdot (4/3)^n$. Sigue siendo exponencial,
+pero con otra base: para $n = 100$, $(4/3)^{100} \approx 3 \times
+10^{12}$ contra $2^{100} \approx 1.3 \times 10^{30}$. La misma
+caminata en 2-SAT acierta con probabilidad al menos $1/2$ en cada
+volteo y termina en $\Ord{n^2}$ pasos esperados (Papadimitriou, 1991).
+
+Si $\varphi$ no se puede satisfacer, el ciclo no termina nunca. En la
+práctica se corta después de cierto número de reinicios, y entonces
+es otra vez un Monte Carlo de un solo lado.
+
+\subsubsection*{Paso de mensajes y fórmulas aleatorias}
+
+Propagación de creencias (\textit{belief propagation}) y propagación
+de encuestas (\textit{survey propagation}) pasan estimaciones locales
+entre variables y cláusulas: cada cláusula le dice a sus variables qué
+tanto necesita que valgan cierto valor, y cada variable junta lo que
+le dicen. Con esas estimaciones se fija la variable más segura, se
+simplifica la fórmula y se repite, lo que se llama
+\textbf{decimación}. Se han estudiado sobre todo con fórmulas
+aleatorias de $k$-SAT.
+
+Ahí hay que tener cuidado con qué se está preguntando. En 3-SAT
+aleatorio, con $\alpha$ cláusulas por variable, se ha medido un
+cambio brusco alrededor de $\alpha \approx 4.27$: por debajo, casi
+todas las fórmulas se pueden satisfacer; por arriba, casi ninguna; y
+las más difíciles de resolver están cerca de ese umbral. Pero eso
+habla de una distribución de fórmulas, no de \emph{una} fórmula. Saber
+que el $90\%$ de las fórmulas de cierto tipo tiene solución no decide
+si la que se tiene enfrente la tiene.
+
+\begin{idea}
+  El azar puede encontrar una solución o guiar la búsqueda. Una
+  asignación que satisface prueba que sí; los intentos fallidos, por
+  muchos que sean, no prueban que no.
+\end{idea}
+
+% =====================================================================
+
+\subsection*{Aprendizaje alrededor de SAT}
+
+La última parte fue sobre redes neuronales que intentan resolver SAT,
+o que ayudan a un resolvedor a hacerlo.
+
+\subsubsection*{NeuroSAT}
+
+NeuroSAT (Selsam y coautores, 2018) recibe la fórmula como un grafo
+con un nodo por literal, uno para $x_i$ y otro para $\neg x_i$, y un
+nodo por cláusula. Cada cláusula se une con los literales que
+contiene, y cada literal con su opuesto. Para
+$(x_1 \lor x_2) \land (\neg x_1 \lor \neg x_2)$:
+
+\begin{center}
+\begin{tikzpicture}[
+  clau/.style={rectangle, draw=acento, fill=fondoIdea, font=\small,
+               minimum size=0.62cm, rounded corners=2pt},
+  lit/.style={vert, minimum size=0.82cm, font=\footnotesize}]
+  \node[clau] (C1)  at (0,1.5)    {$C_1$};
+  \node[lit]  (x1)  at (-1.7,0.5) {$x_1$};
+  \node[lit]  (x2)  at (1.7,0.5)  {$x_2$};
+  \node[lit]  (nx1) at (-1.7,-0.9) {$\neg x_1$};
+  \node[lit]  (nx2) at (1.7,-0.9)  {$\neg x_2$};
+  \node[clau] (C2)  at (0,-1.9)   {$C_2$};
+  \draw[arista] (C1) -- (x1);  \draw[arista] (C1) -- (x2);
+  \draw[arista] (C2) -- (nx1); \draw[arista] (C2) -- (nx2);
+  \draw[aristaFuera] (x1) -- (nx1);
+  \draw[aristaFuera] (x2) -- (nx2);
+  \node[nota, right, align=left] at (3,0.6)
+    {gris: el literal aparece\\ en la cláusula};
+  \node[nota, right, align=left] at (3,-0.6)
+    {naranja: literales\\ opuestos};
+\end{tikzpicture}
+\end{center}
+
+El grafo conserva la estructura de la fórmula y no depende del orden
+en que se escribieron las cláusulas ni las variables, que de todos
+modos no significa nada.
+
+Cada nodo lleva un vector de números aprendido. Una ronda tiene dos
+pasos: primero cada cláusula junta los mensajes de sus literales y
+actualiza su vector; después cada literal junta los mensajes de sus
+cláusulas y de su opuesto y actualiza el suyo. Después de $T$ rondas,
+cada literal emite un voto y el promedio de los votos es una
+calificación de qué tan probable es que la fórmula se pueda
+satisfacer.
+
+Lo curioso es cómo se entrenó. Cada fórmula venía con un solo bit,
+se puede o no se puede satisfacer, y nunca se le dio una asignación
+correcta. Aun así, en las fórmulas que resuelve, los vectores de los
+literales tienden a separarse en dos grupos después de varias rondas,
+y de esa separación se puede leer una asignación candidata. En el
+conjunto de prueba de los autores, fórmulas generadas de $40$
+variables, clasificó bien el $85\%$ y sacó una asignación que
+satisface en el $70\%$ de las que tenían solución. Los mismos autores
+lo presentaron como prueba de concepto, no como competencia para los
+resolvedores de verdad, y esas cifras valen para su distribución de
+fórmulas, no para SAT en general.
+
+\subsubsection*{Aprender a guiar en lugar de resolver}
+
+Graph-Q-SAT toma otro camino: una red sobre el mismo tipo de grafo,
+entrenada por refuerzo, decide sobre qué variable ramificar dentro de
+un resolvedor completo. La red solo sugiere. El resolvedor explora,
+verifica, y la respuesta final sigue siendo exacta aunque la red se
+equivoque; lo peor que puede pasar es que tarde más.
+
+\begin{idea}
+  Una predicción de ``sí se puede'' con su asignación se revisa contra
+  todas las cláusulas en tiempo lineal, y si pasa es un certificado
+  válido, venga de donde venga. Una predicción de ``no se puede'' es
+  solo una corazonada. Para certificar que ninguna asignación funciona
+  hace falta un resolvedor completo o una prueba verificada aparte. Es
+  la misma asimetría de la definición de NP: el sí trae certificado
+  corto y el no, en general, no.
+\end{idea}
+
+La pregunta del santo grial de la primera clase sigue abierta. Lo que
+cambió es que ahora se puede plantear con precisión: P es lo que se
+encuentra rápido, NP es lo que se revisa rápido, y nadie sabe si son
+lo mismo.
 
 \end{document}
 
