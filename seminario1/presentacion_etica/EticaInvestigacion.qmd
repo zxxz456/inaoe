@@ -19,8 +19,9 @@
 #  reveal.js, fondo gris muy claro, texto casi negro, titulos con
 #  subrayado gris pizarra, secciones numeradas y portada en pizarra
 #  oscuro. El color solo sirve para distinguir, vino es lo que se
-#  resalta, pizarra la base y gris lo secundario. La fuente de cada
-#  diapositiva va al pie, con seccion y pagina.
+#  resalta, pizarra la base y gris lo secundario. Las diapositivas no
+#  llevan pie. La fuente de cada una, con seccion y pagina, va al final
+#  de sus notas.
 #
 #  Los titulos son sustantivos cortos, las secciones no llevan lema y
 #  el texto no trae frases de cierre. Lo que hay que explicar de viva
@@ -39,12 +40,13 @@
 #  Metadata:
 #  ----------
 #   * Author: zxxz6 (Bryan Violante Arriaga)
-#   * Version: 2.1.1
+#   * Version: 2.2.0
 #
 #
 #  History:
 #  ------------
 #  Author      Date            Description
+#  zxxz6       02/12/2026      Sin pie de fuente; la cita pasa a las notas
 #  zxxz6       02/12/2026      La recomendacion del MIT sobre formacion
 #                              en IA pasa a Uso de IA
 #  zxxz6       02/12/2026      Sin la diapositiva de contenido; IA como
@@ -92,11 +94,6 @@ format:
           margin-bottom: 18px; text-transform: none; letter-spacing: 0; }
         .reveal .slide-number { font-size: 15px; color: var(--tinta2);
           background: none; }
-        .reveal .slides section .aside,
-        .reveal .slides section aside {
-          position: absolute; bottom: 38px; left: 0; right: 0;
-          font-size: 15px !important; line-height: 1.25;
-          color: var(--tinta2); text-align: left; }
         #title-slide .title { color: #f5f5f5; font-size: 1.9em; }
         #title-slide .quarto-title-author-name { color: #f5f5f5; }
         #title-slide .quarto-title-authors { flex-direction: column;
@@ -232,10 +229,6 @@ sus instituciones y de cada uno de sus miembros.
 :::
 :::
 
-::: aside
-Pruzan (2016), cap. 10, p. 273, y sec. 4.4, p. 113
-:::
-
 ::: {.notes}
 - Así abre Pruzan el capítulo 10.
 
@@ -244,6 +237,8 @@ Pruzan (2016), cap. 10, p. 273, y sec. 4.4, p. 113
 
 - La ciencia compite por financiamiento, premios y rankings igual que
   un mercado, y por eso se le piden estándares éticos.
+
+- Pruzan (2016), cap. 10, p. 273, y sec. 4.4, p. 113.
 :::
 
 
@@ -273,11 +268,6 @@ legal y no es ético.</div>
 </div>
 ```
 
-::: aside
-Pruzan (2016), sec. 10.1, pp. 275-276, y sec. 10.1.2, p. 280; Dawson
-(2002), cap. 13, p. 146
-:::
-
 ::: {.notes}
 - Pruzan no da una definición estricta a propósito, usa la de todos los
   días. La segunda es de Dawson.
@@ -287,6 +277,9 @@ Pruzan (2016), sec. 10.1, pp. 275-276, y sec. 10.1.2, p. 280; Dawson
 
 - Leyes y códigos no sustituyen a la conciencia. En un dilema complejo
   la conciencia necesita información y la opinión de expertos.
+
+- Pruzan (2016), sec. 10.1, pp. 275-276, y sec. 10.1.2, p. 280; Dawson (2002),
+  cap. 13, p. 146.
 :::
 
 
@@ -315,15 +308,13 @@ conducta, pero cumplir la ley no basta para decir que algo es ético.
 :::
 :::
 
-::: aside
-Pruzan (2016), sec. 10.1.2, pp. 279-280
-:::
-
 ::: {.notes}
 - Son las tres áreas a las que Pruzan regresa en todo el capítulo.
 
 - Las guías de integridad agregan fabricar, falsificar y plagiar, que
   son faltas contra el propio proceso. Eso va en la sección 03.
+
+- Pruzan (2016), sec. 10.1.2, pp. 279-280.
 :::
 
 
@@ -355,10 +346,6 @@ avisarle antes.
 :::
 :::
 
-::: aside
-Dawson (2002), cap. 13, pp. 146-147
-:::
-
 ::: {.notes}
 - Dawson dice que si les pedimos su tiempo les debemos algo a cambio.
 
@@ -366,6 +353,8 @@ Dawson (2002), cap. 13, pp. 146-147
 
 - El anonimato y la confidencialidad se cuidan, pero no protegen ante
   un tribunal.
+
+- Dawson (2002), cap. 13, pp. 146-147.
 :::
 
 
@@ -393,10 +382,6 @@ el proyecto, de qué trata y qué pasará con los resultados.
 :::
 :::
 
-::: aside
-Dawson (2002), cap. 13, pp. 147-150
-:::
-
 ::: {.notes}
 - Dawson opina que la encubierta debe ser mínima.
 
@@ -404,6 +389,8 @@ Dawson (2002), cap. 13, pp. 147-150
   inútil.
 
 - El folleto puede decir qué gana el participante, sin promesas falsas.
+
+- Dawson (2002), cap. 13, pp. 147-150.
 :::
 
 
@@ -428,15 +415,13 @@ explicó quién era Steve ni qué hacían ahí.
 el investigador y qué hace, y decírselo a todos.]{.nota}
 :::
 
-::: aside
-Dawson (2002), cap. 13, ejemplo 14, pp. 149-150
-:::
-
 ::: {.notes}
 - Era su primer proyecto. Un tutor conocía al encargado del programa.
 
 - Los trabajadores pensaban que los resultados iban directo a la
   gerencia.
+
+- Dawson (2002), cap. 13, ejemplo 14, pp. 149-150.
 :::
 
 
@@ -468,10 +453,6 @@ seguro médico puede negarse a cubrir un daño por haber participado en
 el experimento.]{.nota}
 :::
 
-::: aside
-Pruzan (2016), sec. 10.2, pp. 294-295
-:::
-
 ::: {.notes}
 - En el Reino Unido son los comités de ética en investigación, según
   Dawson.
@@ -480,6 +461,8 @@ Pruzan (2016), sec. 10.2, pp. 294-295
 
 - El estudiante de posgrado cuenta como población vulnerable frente a
   su investigador.
+
+- Pruzan (2016), sec. 10.2, pp. 294-295.
 :::
 
 
@@ -511,15 +494,13 @@ transcripciones de entrevistas sin nombres ni otros identificadores.
 :::
 :::
 
-::: aside
-Dawson (2002), cap. 13, pp. 150-154; Pruzan (2016), sec. 10.2, p. 290
-:::
-
 ::: {.notes}
 - Uno corto para todos y uno largo para quien lo pida.
 
 - El quinto punto de Dawson es la ley británica de protección de datos
   de 1998, por eso no va aquí.
+
+- Dawson (2002), cap. 13, pp. 150-154; Pruzan (2016), sec. 10.2, p. 290.
 :::
 
 
@@ -548,10 +529,6 @@ control</span></div>
   medicamentos nuevos y los dos grupos aceptaron participar
 :::
 
-::: aside
-Pruzan (2016), sec. 10.1.2, p. 284
-:::
-
 ::: {.notes}
 - Ejemplo de un dilema sin respuesta limpia.
 
@@ -560,6 +537,8 @@ Pruzan (2016), sec. 10.1.2, p. 284
 
 - En algunos países el grupo de control no puede recibir placebo, se
   compara contra el tratamiento estándar.
+
+- Pruzan (2016), sec. 10.1.2, p. 284.
 :::
 
 
@@ -588,11 +567,6 @@ que actúe contra su voluntad?
 :::
 :::
 
-::: aside
-Pruzan (2016), sec. 10.1.2, pp. 284-285; Dawson (2002), cap. 10,
-pp. 103-104
-:::
-
 ::: {.notes}
 - Milgram lo hizo con engaño y sin consentimiento informado. El
   investigador que insistía en seguir también era un actor.
@@ -600,6 +574,8 @@ pp. 103-104
 - Pruzan lo liga con la coerción, la tortura para obtener información.
 
 - La pregunta es de Pruzan y no tiene respuesta general.
+
+- Pruzan (2016), sec. 10.1.2, pp. 284-285; Dawson (2002), cap. 10, pp. 103-104.
 :::
 
 
@@ -637,10 +613,6 @@ No incluye el **error honesto** ni las **diferencias de opinión**.
 :::
 :::
 
-::: aside
-Pruzan (2016), sec. 10.2, pp. 287-288
-:::
-
 ::: {.notes}
 - Aplica al proponer, hacer, revisar y reportar la investigación.
 
@@ -648,6 +620,8 @@ Pruzan (2016), sec. 10.2, pp. 287-288
 
 - Según Broad y Wade un fraude se acepta más fácil si es plausible,
   coincide con lo que se espera y viene de una institución de élite.
+
+- Pruzan (2016), sec. 10.2, pp. 287-288.
 :::
 
 
@@ -678,10 +652,6 @@ de seis o siete palabras</td></tr>
 llevar un registro completo de todo lo que se lee.]{.nota}
 :::
 
-::: aside
-Pruzan (2016), sec. 10.2, pp. 288-290; Dawson (2002), cap. 12, p. 135
-:::
-
 ::: {.notes}
 - Las guías lo definen como robo de propiedad intelectual.
 
@@ -689,6 +659,8 @@ Pruzan (2016), sec. 10.2, pp. 288-290; Dawson (2002), cap. 12, p. 135
   se nota, y cuando se nota las consecuencias son serias.
 
 - El costo es la confianza del público y entre colegas.
+
+- Pruzan (2016), sec. 10.2, pp. 288-290; Dawson (2002), cap. 12, p. 135.
 :::
 
 
@@ -723,11 +695,6 @@ arreglar los datos. Pruzan sugiere analizar con ella y sin ella, y si
 la conclusión cambia, discutirlo en el reporte.]{.nota}
 :::
 
-::: aside
-Pruzan (2016), sec. 10.2, pp. 290-291, nota 6, p. 283, y sec. 5.3.3,
-pp. 128-129
-:::
-
 ::: {.notes}
 - Según estas guías los datos son de la universidad, no del
   investigador.
@@ -736,6 +703,9 @@ pp. 128-129
   cambió mucho la conclusión.
 
 - En digital, cuadernos electrónicos que bloquean los datos.
+
+- Pruzan (2016), sec. 10.2, pp. 290-291, nota 6, p. 283, y sec. 5.3.3, pp.
+  128-129.
 :::
 
 
@@ -767,11 +737,6 @@ resultados a los medios, como la fusión fría en 1989</div>
 resultado parezca positivo.]{.nota}
 :::
 
-::: aside
-Responsible Science (NAS, NAE e IOM, 1992), en Pruzan (2016),
-pp. 282-283; Pruzan, sec. 6.4.1, p. 157
-:::
-
 ::: {.notes}
 - Inflar la significancia es ignorar el método estadístico más
   confiable porque no apoya la hipótesis y citar otro que sí.
@@ -780,6 +745,9 @@ pp. 282-283; Pruzan, sec. 6.4.1, p. 157
   revista.
 
 - "Publicar o perecer" empuja a buscar resultados positivos.
+
+- Responsible Science (NAS, NAE e IOM, 1992), en Pruzan (2016), pp. 282-283;
+  Pruzan, sec. 6.4.1, p. 157.
 :::
 
 
@@ -811,10 +779,6 @@ pero no participó en la investigación ni en la redacción.
 :::
 :::
 
-::: aside
-Pruzan (2016), sec. 10.2, pp. 291-293
-:::
-
 ::: {.notes}
 - En algunos grupos el más senior va primero sin ser quien más
   contribuyó. Eso no cumple las guías.
@@ -823,6 +787,8 @@ Pruzan (2016), sec. 10.2, pp. 291-293
 
 - Reportar a un colega que es amigo es de los dilemas difíciles.
   Princeton, Stanford y Oxford usan códigos de honor.
+
+- Pruzan (2016), sec. 10.2, pp. 291-293.
 :::
 
 
@@ -855,15 +821,13 @@ comerciales.
 :::
 :::
 
-::: aside
-Pruzan (2016), sec. 10.4, pp. 303-304
-:::
-
 ::: {.notes}
 - Pasa también en biomedicina, donde la aplicación que se busca
   define los proyectos de investigación básica.
 
 - La distinción entre básica y aplicada es cada vez menos clara.
+
+- Pruzan (2016), sec. 10.4, pp. 303-304.
 :::
 
 
@@ -895,17 +859,15 @@ se perciben de forma más abstracta.
 :::
 :::
 
-::: aside
-Pruzan (2016), sec. 10.1.2, pp. 285-286, sec. 10.3, p. 298, y sec. 10.4,
-p. 303
-:::
-
 ::: {.notes}
 - El argumento a favor era tenerla antes que Alemania y Japón y
   terminar antes la guerra.
 
 - Fermi y Einstein salieron de Europa por el nazismo. Pruzan cree que
   su experiencia personal pesó en lo que decidieron.
+
+- Pruzan (2016), sec. 10.1.2, pp. 285-286, sec. 10.3, p. 298, y sec. 10.4, p.
+  303.
 :::
 
 
@@ -933,10 +895,6 @@ asesino, el cocinero y el cirujano.
 :::
 :::
 
-::: aside
-Pruzan (2016), sec. 10.3, pp. 297-298, y sec. 10.4, pp. 304-305
-:::
-
 ::: {.notes}
 - Prohibir el DDT y seguir usándolo fueron las dos respuestas a dilemas
   éticos.
@@ -945,6 +903,8 @@ Pruzan (2016), sec. 10.3, pp. 297-298, y sec. 10.4, pp. 304-305
   resistentes.
 
 - Con Carson empezó el campo de la ética ambiental.
+
+- Pruzan (2016), sec. 10.3, pp. 297-298, y sec. 10.4, pp. 304-305.
 :::
 
 
@@ -971,10 +931,6 @@ dónde ir, a lo más cómo llegar" (Simon, 1983).
 :::
 :::
 
-::: aside
-Pruzan (2016), sec. 10.3, p. 297, y sec. 10.4, pp. 305-306
-:::
-
 ::: {.notes}
 - Visión de túnel, como mirar por un microscopio.
 
@@ -982,6 +938,8 @@ Pruzan (2016), sec. 10.3, p. 297, y sec. 10.4, pp. 305-306
   la parte de uno.
 
 - Para Pruzan ninguna investigación es libre de valores.
+
+- Pruzan (2016), sec. 10.3, p. 297, y sec. 10.4, pp. 305-306.
 :::
 
 
@@ -1015,10 +973,6 @@ patrocinador o la información que serviría para fabricar armas
 biológicas.]{.nota}
 :::
 
-::: aside
-Pruzan (2016), sec. 10.3, pp. 295-300
-:::
-
 ::: {.notes}
 - Las guías de Pittsburgh se justifican por la integridad y los mejores
   resultados, y también por evitar demandas.
@@ -1027,6 +981,8 @@ Pruzan (2016), sec. 10.3, pp. 295-300
   el conocimiento es un medio y no un fin.
 
 - Su ejemplo de servicio es Rachel Carson.
+
+- Pruzan (2016), sec. 10.3, pp. 295-300.
 :::
 
 
@@ -1047,11 +1003,6 @@ valores y estándares éticos ya son difíciles de cambiar</span></div>
 - Cada vez más propuestas y tesis incluyen una reflexión sobre los
   aspectos éticos de la investigación
 
-::: aside
-Swazey y Bird (1997), en Pruzan (2016), p. 286; Pruzan, sec. 7.2.2,
-p. 194
-:::
-
 ::: {.notes}
 - Un estudiante de posgrado puede aprender a ver los problemas éticos,
   a razonarlos y a aplicarlo a su trabajo.
@@ -1060,6 +1011,8 @@ p. 194
 
 - Pruzan ve la propuesta como un "contrato social" para investigar de
   forma ética.
+
+- Swazey y Bird (1997), en Pruzan (2016), p. 286; Pruzan, sec. 7.2.2, p. 194.
 :::
 
 
@@ -1102,16 +1055,14 @@ y posgrado, y que asesores y grupos de investigación discutan el uso de
 IA al investigar y al publicar.]{.nota}
 :::
 
-::: aside
-MIT (2026), sec. 3.2.4 y apéndice C.3, encuesta de The Tech de otoño de
-2025 con 1,002 respuestas
-:::
-
 ::: {.notes}
 - Informe de agosto de 2026 de un comité del MIT sobre IA en la
   enseñanza y la formación en investigación.
 
 - Lo ético son temas que la comunidad todavía no resuelve.
+
+- MIT (2026), sec. 3.2.4 y apéndice C.3, encuesta de The Tech de otoño de 2025
+  con 1,002 respuestas.
 :::
 
 
@@ -1145,11 +1096,6 @@ un esquema o de notas</div>
 </div>
 ```
 
-::: aside
-MIT (2026), sec. 3.1.8 y 3.2.6, y apéndice C.1, encuesta del comité de
-primavera de 2026 con 1,632 respuestas
-:::
-
 ::: {.notes}
 - La IA es una herramienta bajo la dirección de una persona, que es
   quien verifica lo que sale.
@@ -1158,6 +1104,9 @@ primavera de 2026 con 1,632 respuestas
 
 - En los demás usos las opiniones se dividen, por eso es difícil una
   política única.
+
+- MIT (2026), sec. 3.1.8 y 3.2.6, y apéndice C.1, encuesta del comité de
+  primavera de 2026 con 1,632 respuestas.
 :::
 
 
@@ -1186,10 +1135,6 @@ la privacidad de lo que se les comparte.
 :::
 :::
 
-::: aside
-MIT (2026), sec. 3.2.5 y 3.3.8
-:::
-
 ::: {.notes}
 - Es el consentimiento informado llevado a los datos.
 
@@ -1198,6 +1143,8 @@ MIT (2026), sec. 3.2.5 y 3.3.8
 
 - También preocupa que las tesis y los artículos propios se usen para
   entrenar.
+
+- MIT (2026), sec. 3.2.5 y 3.3.8.
 :::
 
 
@@ -1225,10 +1172,6 @@ se quiere aprender</div>
 </div>
 ```
 
-::: aside
-MIT (2026), sec. 2.3, 3.1.8 y 3.1.9
-:::
-
 ::: {.notes}
 - Vigilar daña la relación, los profesores sienten que hacen de
   policías y los alumnos temen ser acusados por error.
@@ -1237,6 +1180,8 @@ MIT (2026), sec. 2.3, 3.1.8 y 3.1.9
   texto.
 
 - Los alumnos notan cuando el profesor usa IA y se la prohíbe a ellos.
+
+- MIT (2026), sec. 2.3, 3.1.8 y 3.1.9.
 :::
 
 
