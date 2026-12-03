@@ -13,12 +13,13 @@ capitulo 13 de Dawson y el informe del comite de IA del MIT
 Metadata:
 ----------
 * Author: zxxz6 (Bryan Violante Arriaga)
-* Version: 1.3.0
+* Version: 1.4.0
 
 
 History:
 ------------
 Author      Date            Description
+zxxz6       02/12/2026      Sin pie de fuente en las diapositivas
 zxxz6       02/12/2026      Sin la diapositiva de contenido; IA antes
                             de las conclusiones
 zxxz6       02/12/2026      Estructura y paleta nuevas, como proyecto2
@@ -37,7 +38,7 @@ Presentación en Quarto (reveal.js) para el Seminario de Metodología, con tres 
 - **Dawson (2002)**, *Practical Research Methods*, capítulo 13, "How to be an Ethical Researcher", y la sección de ética de la observación participante.
 - **Comité del MIT (2026)**, *Report of MIT's Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training*.
 
-La plantilla y la paleta son las de `matcomp/proyecto2/presentacion`, con tema serif, fondo gris muy claro, títulos con subrayado gris pizarra, secciones numeradas y portada en pizarra oscuro. El color solo sirve para distinguir, vino para lo que se resalta, pizarra para la base y gris para lo secundario. La fuente de cada diapositiva, con sección y página, va al pie.
+La plantilla y la paleta son las de `matcomp/proyecto2/presentacion`, con tema serif, fondo gris muy claro, títulos con subrayado gris pizarra, secciones numeradas y portada en pizarra oscuro. El color solo sirve para distinguir, vino para lo que se resalta, pizarra para la base y gris para lo secundario. Las diapositivas no llevan pie, y la fuente de cada una, con sección y página, va al final de sus notas.
 
 Los títulos son sustantivos cortos, las secciones no llevan lema y las diapositivas no cierran con una frase de moraleja. Lo que hay que explicar de viva voz va en las notas del presentador, que se abren con la tecla `s`.
 
