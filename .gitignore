@@ -100,4 +100,9 @@ matcomp/proyecto2/
 # Aqui solo vive su clon local
 ada/proyecto/
 
+# Presentaciones del profesor de ADA. Los derechos son de su autor y el
+# repo es publico; la libreta se escribe a partir de ellas, pero ellas
+# se quedan solo en local
+ada/apuntes/material_apoyo/
+
 glove/
