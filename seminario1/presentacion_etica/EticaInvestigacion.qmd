@@ -40,12 +40,14 @@
 #  Metadata:
 #  ----------
 #   * Author: zxxz6 (Bryan Violante Arriaga)
-#   * Version: 2.2.0
+#   * Version: 2.3.0
 #
 #
 #  History:
 #  ------------
 #  Author      Date            Description
+#  zxxz6       03/12/2026      Guion literal en las notas desde la
+#                              seccion 04
 #  zxxz6       02/12/2026      Sin pie de fuente; la cita pasa a las notas
 #  zxxz6       02/12/2026      La recomendacion del MIT sobre formacion
 #                              en IA pasa a Uso de IA
@@ -796,6 +798,11 @@ pero no participó en la investigación ni en la redacción.
 
 # [04]{.num}Responsabilidad
 
+::: {.notes}
+Hasta aquí vimos qué evitar al investigar. Ahora la pregunta es otra, de
+qué es responsable quien investiga por lo que produce su trabajo.
+:::
+
 
 <!-- --------------------------------- 21 ---------------------------------- -->
 
@@ -822,12 +829,19 @@ comerciales.
 :::
 
 ::: {.notes}
-- Pasa también en biomedicina, donde la aplicación que se busca
-  define los proyectos de investigación básica.
+Entre quienes hacen investigación básica es común decir que su trabajo
+es neutral, que la ética solo entra en cómo se investiga y en cómo otros
+usan los resultados.
 
-- La distinción entre básica y aplicada es cada vez menos clara.
+Pruzan lo cuestiona con el Proyecto Manhattan. Ahí la bomba, que era la
+aplicación, decidió qué problemas teóricos tenían que resolver los
+físicos y los químicos. Hoy pasa algo parecido con la física de altas
+energías o el genoma humano, que dependen de quien los financia.
 
-- Pruzan (2016), sec. 10.4, pp. 303-304.
+(clic) Por eso Pruzan dice que en 1945 la investigación básica perdió su
+inocencia.
+
+*Pruzan (2016), sec. 10.4, pp. 303-304.*
 :::
 
 
@@ -860,14 +874,18 @@ se perciben de forma más abstracta.
 :::
 
 ::: {.notes}
-- El argumento a favor era tenerla antes que Alemania y Japón y
-  terminar antes la guerra.
+Son tres científicos que decidieron distinto frente a la misma bomba.
+Fermi dirigió la primera reacción en cadena en 1942, bajo las gradas de
+un estadio para reducir el riesgo de radiactividad. Einstein le pidió a
+Roosevelt en 1939 que se construyera, y después lamentó que se usara.
+Bohr se opuso a la idea misma de la bomba.
 
-- Fermi y Einstein salieron de Europa por el nazismo. Pruzan cree que
-  su experiencia personal pesó en lo que decidieron.
+(clic) Con Fermi, Pruzan señala que cuidamos mucho el riesgo que tenemos
+enfrente, y las consecuencias lejanas, como la bomba, las vemos en
+abstracto.
 
-- Pruzan (2016), sec. 10.1.2, pp. 285-286, sec. 10.3, p. 298, y sec. 10.4, p.
-  303.
+*Pruzan (2016), sec. 10.1.2, pp. 285-286, sec. 10.3, p. 298, y sec.
+10.4, p. 303.*
 :::
 
 
@@ -896,15 +914,18 @@ asesino, el cocinero y el cirujano.
 :::
 
 ::: {.notes}
-- Prohibir el DDT y seguir usándolo fueron las dos respuestas a dilemas
-  éticos.
+Tampoco es fácil separar la investigación benéfica de la dañina. El DDT
+parecía una solución, y Rachel Carson mostró sus daños en 1962. Se
+prohibió, pero todavía se usa contra la malaria en algunos países.
+Prohibirlo y seguir usándolo fueron respuestas a dilemas éticos.
 
-- Contra la malaria es polémico porque los mosquitos se hacen
-  resistentes.
+Con los animales pasa algo parecido. Las pruebas pueden ser requisito
+para un medicamento, y también se hacen para cosméticos.
 
-- Con Carson empezó el campo de la ética ambiental.
+(clic) Pruzan lo resume con un cuchillo, que lo usan el asesino, el
+cocinero y el cirujano.
 
-- Pruzan (2016), sec. 10.3, pp. 297-298, y sec. 10.4, pp. 304-305.
+*Pruzan (2016), sec. 10.3, pp. 297-298, y sec. 10.4, pp. 304-305.*
 :::
 
 
@@ -932,14 +953,18 @@ dónde ir, a lo más cómo llegar" (Simon, 1983).
 :::
 
 ::: {.notes}
-- Visión de túnel, como mirar por un microscopio.
+Otro obstáculo es la especialización. Cada vez sabemos más de menos y
+perdemos de vista el proyecto completo en el que trabajamos.
 
-- Es tentador pensar así porque reduce la responsabilidad a hacer bien
-  la parte de uno.
+De ahí sale un argumento cómodo, que mi responsabilidad es hacer bien mi
+parte y lo demás lo deciden otros. Pruzan reconoce que es tentador, pero
+dice que no hay una lista que lo resuelva. Cada uno decide para quién
+trabaja y lo sigue revisando.
 
-- Para Pruzan ninguna investigación es libre de valores.
+(clic) Y cita a Herbert Simon. La razón nos dice cómo llegar, pero no a
+dónde ir. Escoger la pregunta de investigación ya es escoger valores.
 
-- Pruzan (2016), sec. 10.3, p. 297, y sec. 10.4, pp. 305-306.
+*Pruzan (2016), sec. 10.3, p. 297, y sec. 10.4, pp. 305-306.*
 :::
 
 
@@ -974,15 +999,18 @@ biológicas.]{.nota}
 :::
 
 ::: {.notes}
-- Las guías de Pittsburgh se justifican por la integridad y los mejores
-  resultados, y también por evitar demandas.
+Casi todas las guías dicen qué no hacer. Pruzan propone decir también
+qué sí hacer, y a cada área de conducta no ética le pone su contraparte.
 
-- Muchos en ciencia básica rechazan lo de servir. Pruzan responde que
-  el conocimiento es un medio y no un fin.
+Frente a la falta de consentimiento, cooperar y ponerse en el lugar de
+los afectados. Frente al daño, servir, escoger problemas que beneficien
+a alguien. Frente al engaño, honestidad y transparencia, aunque el
+resultado no nos convenga.
 
-- Su ejemplo de servicio es Rachel Carson.
+(clic) La transparencia tiene límites razonables, como una patente en
+trámite o información que serviría para fabricar armas biológicas.
 
-- Pruzan (2016), sec. 10.3, pp. 295-300.
+*Pruzan (2016), sec. 10.3, pp. 295-300.*
 :::
 
 
@@ -1004,21 +1032,28 @@ valores y estándares éticos ya son difíciles de cambiar</span></div>
   aspectos éticos de la investigación
 
 ::: {.notes}
-- Un estudiante de posgrado puede aprender a ver los problemas éticos,
-  a razonarlos y a aplicarlo a su trabajo.
+Un último punto de Pruzan. En una encuesta en Estados Unidos, más del 40
+% de los profesores de ciencias e ingeniería cree que al llegar al
+posgrado los valores ya son difíciles de cambiar.
 
-- Para eso sirven los códigos y las guías.
+La evidencia dice lo contrario. La forma de resolver dilemas éticos
+sigue cambiando durante toda la formación, y eso nos incluye. Por eso
+cada vez más propuestas y tesis incluyen una reflexión sobre la ética de
+la investigación.
 
-- Pruzan ve la propuesta como un "contrato social" para investigar de
-  forma ética.
-
-- Swazey y Bird (1997), en Pruzan (2016), p. 286; Pruzan, sec. 7.2.2, p. 194.
+*Swazey y Bird (1997), en Pruzan (2016), p. 286; Pruzan, sec. 7.2.2, p.
+194.*
 :::
 
 
 <!-- --------------------------------- 27 ---------------------------------- -->
 
 # [05]{.num}Inteligencia artificial
+
+::: {.notes}
+La última sección es sobre inteligencia artificial, con el informe que
+publicó un comité del MIT en agosto de este año.
+:::
 
 
 <!-- --------------------------------- 28 ---------------------------------- -->
@@ -1056,13 +1091,20 @@ IA al investigar y al publicar.]{.nota}
 :::
 
 ::: {.notes}
-- Informe de agosto de 2026 de un comité del MIT sobre IA en la
-  enseñanza y la formación en investigación.
+El comité distingue tres cosas que solemos mezclar. Usar la IA de forma
+efectiva es saber pedir, revisar lo que responde y saber cuándo no
+usarla. Usarla de forma responsable es distinguir cuándo nos ayuda y
+cuándo hace el trabajo por nosotros, y decirlo. Lo ético son las
+preguntas que todavía no tienen respuesta, como de dónde salieron los
+datos o cuánto cuesta al ambiente.
 
-- Lo ético son temas que la comunidad todavía no resuelve.
+(clic) En una encuesta del MIT, el 70 % de los estudiantes cree que la
+IA será importante en su carrera, y solo el 25 % siente que lo están
+preparando. Por eso el comité pide llevar el tema a la inducción y a los
+grupos de investigación.
 
-- MIT (2026), sec. 3.2.4 y apéndice C.3, encuesta de The Tech de otoño de 2025
-  con 1,002 respuestas.
+*MIT (2026), sec. 3.2.4 y apéndice C.3, encuesta de The Tech de otoño de
+2025 con 1,002 respuestas.*
 :::
 
 
@@ -1097,16 +1139,17 @@ un esquema o de notas</div>
 ```
 
 ::: {.notes}
-- La IA es una herramienta bajo la dirección de una persona, que es
-  quien verifica lo que sale.
+Para la investigación las reglas son concretas. Toda tesis declara cómo
+se usó la IA, y la IA nunca va como coautora. Antes de mandar un
+artículo hay que revisar qué permite la revista. Y si el modelo inventó
+una cita o un dato, responde quien lo entregó.
 
-- Los modelos pueden inventar hechos y citas.
+(clic) En la encuesta del comité la mayoría acepta usarla para
+ortografía, búsqueda y código. (clic) Y la mayoría rechaza usarla para
+revisar artículos de otros o para redactar a partir de notas.
 
-- En los demás usos las opiniones se dividen, por eso es difícil una
-  política única.
-
-- MIT (2026), sec. 3.1.8 y 3.2.6, y apéndice C.1, encuesta del comité de
-  primavera de 2026 con 1,632 respuestas.
+*MIT (2026), sec. 3.1.8 y 3.2.6, y apéndice C.1, encuesta del comité de
+primavera de 2026 con 1,632 respuestas.*
 :::
 
 
@@ -1136,15 +1179,18 @@ la privacidad de lo que se les comparte.
 :::
 
 ::: {.notes}
-- Es el consentimiento informado llevado a los datos.
+Aquí regresa el consentimiento, ahora con los datos. Los modelos se
+entrenaron con textos de internet, muchas veces sin permiso de sus
+autores, y hay gente en el MIT que no usa IA por eso.
 
-- El MIT tiene una guía de qué tipo de datos se puede usar con cada
-  proveedor.
+Y al revés, lo que subimos a una herramienta comercial puede usarse para
+entrenarla si no desactivamos esa opción. Eso importa si trabajamos con
+datos de participantes.
 
-- También preocupa que las tesis y los artículos propios se usen para
-  entrenar.
+(clic) El comité pide respetar todas las posturas, también la de quien
+decide no usarla.
 
-- MIT (2026), sec. 3.2.5 y 3.3.8.
+*MIT (2026), sec. 3.2.5 y 3.3.8.*
 :::
 
 
@@ -1173,21 +1219,26 @@ se quiere aprender</div>
 ```
 
 ::: {.notes}
-- Vigilar daña la relación, los profesores sienten que hacen de
-  policías y los alumnos temen ser acusados por error.
+Sobre los detectores de IA, el comité recomienda no depender de ellos.
+Detectan un texto hecho completo con IA, pero no a quien la usó para un
+esquema o para editar. Además pueden marcar como IA a hablantes no
+nativos de inglés o a estudiantes neurodivergentes. En el MIT un
+detector no basta como prueba.
 
-- Los detectores llevan a una carrera contra los "humanizadores" de
-  texto.
+(clic) En su lugar proponen ver el proceso, con borradores y versiones.
+(clic) Y que cada curso explique su política de IA y por qué.
 
-- Los alumnos notan cuando el profesor usa IA y se la prohíbe a ellos.
-
-- MIT (2026), sec. 2.3, 3.1.8 y 3.1.9.
+*MIT (2026), sec. 2.3, 3.1.8 y 3.1.9.*
 :::
 
 
 <!-- --------------------------------- 32 ---------------------------------- -->
 
 # [06]{.num}Conclusiones
+
+::: {.notes}
+Para cerrar, una conclusión por sección.
+:::
 
 
 <!-- --------------------------------- 33 ---------------------------------- -->
@@ -1219,15 +1270,33 @@ y lo sigue revisando</div>
 ```
 
 ::: {.notes}
-- Una por sección, y la última las junta.
+(clic) Con personas, informar y no obligar, y pasar antes por un comité
+de ética.
 
-- La forma de resolver dilemas éticos se sigue formando en el posgrado.
+(clic) La mala conducta es fabricar, falsificar y plagiar. Equivocarse
+de buena fe no lo es.
+
+(clic) Los datos se guardan y se reportan completos, también los que no
+nos convienen.
+
+(clic) La investigación básica también tiene valores.
+
+(clic) El uso de IA se declara, y la responsabilidad es de quien
+entrega.
+
+(clic) Y no hay una lista de verificación. Las guías ayudan, pero para
+quién y en qué trabajamos lo decide cada uno.
 :::
 
 
 <!-- --------------------------------- 34 ---------------------------------- -->
 
 ## Referencias {.refs}
+
+::: {.notes}
+Estas son las lecturas y las obras que citamos a través de Pruzan.
+Gracias. ¿Alguna pregunta?
+:::
 
 :::: {.columns}
 ::: {.column width="50%"}
