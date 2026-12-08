@@ -11,12 +11,14 @@
 %  Metadata:
 %  ----------
 %   * Author : zxxz6 (Bryan Violante Arriaga)
-%   * Version: 4.1.0
+%   * Version: 4.2.0
 %
 %
 %  History:
 %  ------------
 %  Author      Date            Description
+%  zxxz6       04/12/2026      Complemento de aleatorios con el cap. 13
+%                              de Alsuwaiyel
 %  zxxz6       02/12/2026      Clase 26 Nov, teoria de la complejidad
 %  zxxz6       02/12/2026      Clase 24 Nov, algoritmos aleatorios
 %  zxxz6       08/11/2026      Parte de grafos resumida; la version larga
@@ -16282,6 +16284,933 @@ peor caso.
   en esperanza y falso en el peor caso, y las dos cosas valen para el
   mismo código.
 \end{idea}
+
+\newpage
+
+% =====================================================================
+%  Complemento de aleatorios - Alsuwaiyel, cap. 13
+% =====================================================================
+
+\clase{Más algoritmos aleatorios y cómo analizarlos}%
+      {Complemento: Alsuwaiyel, cap.\ 13}
+\label{sec:aleatorios-complemento}
+
+\begin{quick_sum}
+  Lo que vale la pena del capítulo 13 de Alsuwaiyel, \textit{Algorithms:
+  Design Techniques and Analysis}, que está en el material de apoyo.
+  Primero, qué se le exige a un algoritmo aleatorio y qué quiere decir
+  ``con alta probabilidad''. Luego tres ejemplos chicos y completos: un
+  Monte Carlo que encuentra un número mayor que la mediana, un Las
+  Vegas que encuentra el elemento repetido, y la prueba de si un
+  polinomio es cero. Después, revolver la entrada como alternativa al
+  pivote aleatorio, y quickselect, que encuentra el $k$-ésimo menor en
+  tiempo lineal esperado. La segunda mitad son herramientas de
+  análisis: pelotas en cajas, que explica el bootstrap, la paradoja
+  del cumpleaños y el coleccionista de cupones, y las cotas de Markov,
+  Chebyshev y Chernoff, que dicen qué tan lejos del promedio puede caer
+  un algoritmo.
+\end{quick_sum}
+
+% =====================================================================
+
+\subsection*{Qué se le pide a un algoritmo aleatorio}
+
+El libro parte de la misma definición que la clase: un algoritmo que,
+además de su entrada, recibe una sucesión de bits al azar y los usa
+para tomar decisiones. Y da dos razones para usarlos. La primera es
+que muchas veces son más rápidos, o gastan menos memoria, que el mejor
+algoritmo determinista que se conoce para el mismo problema. La
+segunda es que casi siempre son muy simples de entender y de
+programar. Los ejemplos de esta sección lo confirman: ninguno pasa de
+cinco renglones de pseudocódigo.
+
+La medida de desempeño es el \textbf{tiempo esperado sobre una
+instancia fija}: se corre el algoritmo una y otra vez con la misma
+entrada y se promedia. No es el caso promedio de un determinista, que
+supone que todas las entradas son igual de probables; esa diferencia
+ya quedó en el primer recuadro de la sección~\ref{sec:aleatorios}.
+
+\begin{observacion}
+  El libro define Las Vegas un poco más amplio que las diapositivas:
+  un algoritmo que \emph{siempre da la respuesta correcta o no da
+  ninguna}. Así cabe un Las Vegas que se corta después de cierto
+  tiempo y contesta ``no sé''. Lo que nunca hace es contestar mal. Un
+  Monte Carlo, en cambio, siempre contesta, y a veces se equivoca.
+\end{observacion}
+
+\subsubsection*{Con alta probabilidad}
+
+Decir que un algoritmo acierta ``casi siempre'' no basta; hay que
+decir qué tan casi. La convención es esta:
+
+\begin{definicion}[Con alta probabilidad]
+  Un algoritmo tiene éxito \textbf{con alta probabilidad} si, con
+  entradas de tamaño $n$, acierta con probabilidad al menos
+  $1 - 1/n^{c}$ para alguna constante $c > 0$.
+\end{definicion}
+
+La probabilidad de fallar no es una constante fija como $0.01$, sino
+que se hace más chica conforme crece la entrada. Con $n = 10^{6}$ y
+$c = 1$, falla una vez en un millón; con $c = 2$, una vez en un
+billón. Justo cuando la entrada es grande, que es cuando importa,
+el error se vuelve despreciable.
+
+\subsubsection*{Repetir para equivocarse menos}
+
+El libro también dice que la probabilidad de error de un Monte Carlo
+``se puede hacer tan chica como se quiera'' repitiéndolo. Eso funciona
+cuando el error es \textbf{de un solo lado}: cuando una de las dos
+respuestas, si sale, es segura. Si una corrida falla con probabilidad
+a lo más $1/2$ y las corridas son independientes, las $k$ fallan a la
+vez con probabilidad a lo más $(1/2)^{k}$. Con $k = 20$ eso ya es menos
+de una en un millón. Los dos primeros ejemplos que siguen funcionan
+exactamente así.
+
+% =====================================================================
+
+\subsection*{Un Monte Carlo: un número mayor que la mediana}
+
+\textbf{El problema.} Se tiene un arreglo $A$ de $n$ números
+distintos, con $n$ par, y se quiere \emph{cualquier} número que sea
+mayor que la mediana. Aquí la mediana es el $n/2$-ésimo menor, así que
+exactamente la mitad de los elementos, $n/2$, son mayores que ella.
+
+Un algoritmo determinista tiene que mirar al menos $n/2 + 1$
+elementos: si mira $n/2$ o menos, en el peor caso le tocaron justo los
+de la mitad de abajo y no tiene forma de saberlo. Así que cualquier
+método determinista cuesta $\Omg{n}$. El aleatorio cuesta $\Ord{k}$,
+con $k$ una constante que uno escoge, sin importar qué tan grande
+sea el arreglo.
+
+\begin{algorithm}[H]
+\caption{\textsc{MC-Mayor-Mediana}$(A, k)$}
+\label{alg:mc-mediana}
+\begin{algorithmic}[1]
+\Function{MC-Mayor-Mediana}{$A, k$}
+  \State $x \gets -\infty$
+  \For{$t \gets 1$ \Hasta $k$}
+    \State $y \gets A[j]$, con $j$ al azar, uniforme en
+           $\set{1, \dots, n}$
+    \If{$y > x$}
+      \State $x \gets y$ \Comment{se queda con el mayor visto}
+    \EndIf
+  \EndFor
+  \State \Return $x$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Por qué funciona.} El máximo de las muestras es mayor que la
+mediana si y solo si \emph{al menos una} muestra lo es. Cada muestra
+cae en la mitad de abajo con probabilidad $(n/2)/n = 1/2$, y las
+muestras son independientes, así que
+\[
+  \Pr[\text{fallar}] = \Pr[\text{las } k \text{ muestras quedan abajo}]
+                     = \left(\frac{1}{2}\right)^{k} ,
+  \qquad
+  \Pr[\text{acertar}] = 1 - \frac{1}{2^{k}} .
+\]
+Con $k = \log_2 n$ muestras, la probabilidad de acertar es
+$1 - 1/2^{\log_2 n} = 1 - 1/n$: alta probabilidad con $c = 1$, en
+tiempo $\Ord{\log n}$.
+
+\begin{ejemplo}[El arreglo del ejercicio 10]
+  $A = [8, 3, 1, 7, 0, 10, 2, 5]$, con $n = 8$.
+
+  \paso{Paso 1: la mediana.} Ordenado queda
+  $0, 1, 2, 3 \mid 5, 7, 8, 10$. La mediana es el cuarto menor, el
+  $3$, y los que sirven como respuesta son $5$, $7$, $8$ y $10$:
+  cuatro de ocho, la mitad.
+
+  \paso{Paso 2: cuántas muestras.} $k = \log_2 8 = 3$, así que acierta
+  con probabilidad $1 - 1/8 = 7/8$.
+
+  \paso{Paso 3: dos corridas.} En una corrida salen, en ese orden, el
+  $3$, el $1$ y el $7$. El mayor de los tres es $7 > 3$: acertó. En
+  otra salen el $0$, el $2$ y el $3$. El mayor es $3$, que es la
+  mediana misma y no es mayor que ella: falló. Para fallar, las tres
+  muestras tuvieron que caer en $\set{0, 1, 2, 3}$, y eso pasa con
+  probabilidad $(4/8)^3 = 1/8$.
+
+  \paso{Paso 4: cómo baja el error con $k$.}
+  \begin{center}
+  \begin{tabular}{crr}
+    \toprule
+    $k$ & $\Pr[\text{fallar}] = 2^{-k}$ & \textbf{una vez en} \\
+    \midrule
+    $1$  & $0.5$                & $2$ \\
+    $3$  & $0.125$              & $8$ \\
+    $10$ & $\approx 0.001$      & $1\,024$ \\
+    $20$ & $\approx 10^{-6}$    & $1\,048\,576$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Con veinte muestras falla una vez en un millón, y eso vale igual
+  para un arreglo de ocho elementos que para uno de mil millones.
+\end{ejemplo}
+
+El tiempo está fijo, $k$ muestras, y lo que queda al azar es si la
+respuesta sirve. Eso lo hace Monte Carlo. El algoritmo podría revisar
+su respuesta contando cuántos elementos son menores que $x$, pero eso
+ya cuesta $\Tht{n}$ y se pierde la gracia.
+
+% =====================================================================
+
+\subsection*{Un Las Vegas: el elemento repetido}
+
+\textbf{El problema.} Un arreglo $A$ de $n$ elementos, con $n$ par,
+tiene un valor $x$ repetido $n/2 + 1$ veces, y los otros $n/2 - 1$
+elementos son distintos entre sí y distintos de $x$. Se quiere
+encontrar $x$.
+
+Como solo $x$ se repite, dos posiciones distintas con el mismo valor
+tienen que tener a $x$. El algoritmo sortea parejas de posiciones
+hasta encontrar una así.
+
+\begin{algorithm}[H]
+\caption{\textsc{LV-Repetido}$(A)$}
+\label{alg:lv-repetido}
+\begin{algorithmic}[1]
+\Function{LV-Repetido}{$A$}
+  \Loop
+    \State $i \gets$ al azar en $\set{1, \dots, n}$; \
+           $j \gets$ al azar en $\set{1, \dots, n}$
+    \If{$i \ne j$ \textbf{y} $A[i] = A[j]$}
+      \State \Return $A[i]$
+    \EndIf
+  \EndLoop
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+La condición $i \ne j$ es indispensable: sin ella, sortear dos veces
+la misma posición daría $A[i] = A[i]$ y el algoritmo devolvería
+cualquier cosa.
+
+\textbf{Por qué siempre acierta.} Solo devuelve un valor cuando lo
+encontró en dos posiciones distintas, y el único valor que aparece en
+dos posiciones es $x$. Si contesta, contesta bien.
+
+\textbf{Cuánto tarda.} En una ronda tiene éxito si $i$ cae en una de
+las $n/2 + 1$ copias de $x$ y $j$ cae en una de las \emph{otras}
+$n/2$:
+\[
+  q = \frac{n/2 + 1}{n} \cdot \frac{n/2}{n}
+    > \frac{n/2}{n} \cdot \frac{n/2}{n} = \frac{1}{4} .
+\]
+Cada ronda es un volado cargado que sale bien con probabilidad $q$,
+así que el número de rondas hasta el primer éxito es una variable
+geométrica, con esperanza
+\[
+  E[\text{rondas}] = \frac{1}{q} < 4 .
+\]
+En promedio termina en menos de cuatro rondas, y eso no depende de $n$:
+es tiempo esperado constante. Para dar una cota con alta
+probabilidad, la probabilidad de no haber terminado después de $k$
+rondas es a lo más $(3/4)^{k}$; igualándola a $1/n^{c}$,
+\[
+  \left(\frac{3}{4}\right)^{k} = \frac{1}{n^{c}}
+  \quad\Longrightarrow\quad
+  k = c \log_{4/3} n ,
+\]
+así que en $\Ord{\log n}$ rondas termina con probabilidad
+$1 - 1/n^{c}$.
+
+\begin{ejemplo}[Ocho elementos]
+  $A = [4, 9, 4, 4, 1, 4, 6, 4]$, con posiciones de $1$ a $8$. El $4$
+  aparece $5 = n/2 + 1$ veces, y $9$, $1$ y $6$ una vez cada uno.
+
+  \paso{Paso 1: probabilidad por ronda.}
+  $q = \frac{5}{8} \cdot \frac{4}{8} = \frac{20}{64} = 0.3125$, que en
+  efecto es mayor que $1/4$.
+
+  \paso{Paso 2: rondas esperadas.} $1/q = 1/0.3125 = 3.2$.
+
+  \paso{Paso 3: una corrida.}
+  \begin{center}
+  \begin{tabular}{ccccl}
+    \toprule
+    \textbf{Ronda} & $i$ & $j$ & $A[i], A[j]$ & \textbf{Qué pasa} \\
+    \midrule
+    $1$ & $2$ & $5$ & $9, 1$ & valores distintos, sigue \\
+    $2$ & $3$ & $3$ & $4, 4$ & misma posición, no cuenta \\
+    $3$ & $4$ & $7$ & $4, 6$ & valores distintos, sigue \\
+    $4$ & $6$ & $1$ & $4, 4$ & $i \ne j$ y valores iguales: devuelve $4$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  La ronda 2 es la razón de pedir $i \ne j$: los dos valores son $4$,
+  pero solo porque es la misma casilla.
+
+  \paso{Paso 4: probabilidad de tardar mucho.} No haber terminado en
+  $10$ rondas tiene probabilidad $(1 - 0.3125)^{10} = 0.6875^{10}
+  \approx 0.024$. La cota del libro, $(3/4)^{10} \approx 0.056$, es más
+  pesimista porque usa $q > 1/4$ en lugar del valor exacto.
+
+  \paso{Paso 5: la versión con alta probabilidad.} Con $c = 4$:
+  $k = 4 \log_{4/3} 8 = 4 \cdot \frac{\ln 8}{\ln (4/3)}
+  = 4 \cdot \frac{2.079}{0.2877} \approx 28.9$, o sea $29$ rondas.
+  Con $29$ rondas termina con probabilidad al menos
+  $1 - 1/8^{4} = 1 - 1/4096$.
+\end{ejemplo}
+
+\begin{idea}
+  En el Monte Carlo la probabilidad es sobre la \textbf{respuesta} y
+  el tiempo está fijo: $k$ muestras, y a veces el número no sirve. En
+  el Las Vegas la probabilidad es sobre el \textbf{tiempo} y la
+  respuesta siempre es correcta: a veces tarda más rondas, pero lo que
+  devuelve es $x$. Es la frase que pide el ejercicio 2, con un ejemplo
+  de cada lado.
+\end{idea}
+
+% =====================================================================
+
+\subsection*{Otro Monte Carlo: ¿un polinomio es cero?}
+
+Este es el primer ejemplo del libro. Se tiene un polinomio
+$f(x_1, \dots, x_n)$ escrito de cualquier forma, por ejemplo como
+productos de sumas, y se quiere saber si es idénticamente cero, es
+decir, si al desarrollarlo se cancela todo. Desarrollarlo puede ser
+carísimo: un producto de $n$ factores de la forma $(x_i + y_i)$ tiene
+$2^{n}$ términos.
+
+La alternativa es evaluarlo en un punto al azar. Si sale distinto de
+cero, el polinomio \emph{seguro} no es cero. Si sale cero, o el
+polinomio es cero, o se tuvo mala suerte y se cayó justo en una raíz.
+Se repite unas cuantas veces, y si siempre sale cero se concluye que
+es cero. El error es de un solo lado: el ``no es cero'' siempre es
+cierto.
+
+\begin{ejemplo}[Dos polinomios en dos variables]
+  \[
+    f(x, y) = (x + y)^2 - x^2 - 2xy - y^2 , \qquad
+    g(x, y) = (x + y)^2 - x^2 - y^2 .
+  \]
+
+  \paso{Paso 1: evaluar en $(3, 5)$.}
+  $(3 + 5)^2 = 64$, así que
+  \begin{align*}
+    f(3, 5) &= 64 - 9 - 30 - 25 = 0 , \\
+    g(3, 5) &= 64 - 9 - 25 = 30 .
+  \end{align*}
+  $g(3, 5) \ne 0$, así que $g$ seguro no es el polinomio cero. Con $f$
+  todavía no se sabe nada.
+
+  \paso{Paso 2: otra vez $f$, en $(2, 7)$.}
+  $f(2, 7) = 81 - 4 - 28 - 49 = 0$. Dos ceros seguidos: es razonable
+  sospechar que $f \equiv 0$, y en efecto lo es, porque
+  $(x + y)^2 = x^2 + 2xy + y^2$.
+
+  \paso{Paso 3: por qué un cero solo no prueba nada.} $g = 2xy$ vale
+  cero en todo el eje: $g(0, 7) = 0$. Si el primer punto sorteado
+  hubiera sido $(0, 7)$, $g$ habría pasado por cero sin serlo. Por eso
+  se repite.
+\end{ejemplo}
+
+¿Qué tan seguido engaña? Esto ya no viene en el libro, pero es el
+resultado que lo justifica, el lema de Schwartz y Zippel: si $p$ no es
+el polinomio cero, tiene grado total $d$, y cada variable se sortea
+uniforme en un conjunto finito $S$, entonces
+\[
+  \Pr[\,p(r) = 0\,] \le \frac{d}{\abs{S}} .
+\]
+Con $g$, que tiene grado $2$, y $S = \set{0, 1, \dots, 9}$, la cota es
+$2/10$. El valor real es $\Pr[x = 0 \text{ o } y = 0] = 1 - 0.9^2 =
+0.19$, justo debajo. Con $\abs{S} = 10^{6}$ la cota baja a
+$2 \times 10^{-6}$ por intento, y con $t$ intentos independientes a
+$(2 \times 10^{-6})^{t}$.
+
+% =====================================================================
+
+\subsection*{Revolver la entrada antes de ordenar}
+
+Para quick sort el libro menciona dos formas de quitarle el peor caso
+fijo. Una es la de clase, sortear el pivote. La otra es
+\textbf{revolver el arreglo al azar} antes de empezar y luego correr
+el quick sort de siempre, con el último como pivote. El análisis de
+caso promedio de quick sort supone que todas las permutaciones de la
+entrada son igual de probables; revolviendo, esa suposición se vuelve
+cierta por construcción, venga el arreglo como venga. El libro deja
+como ejercicio hacerlo en $\Tht{n}$. La respuesta clásica es el
+algoritmo de Fisher y Yates.
+
+\begin{algorithm}[H]
+\caption{\textsc{Revolver}$(A)$, Fisher y Yates}
+\label{alg:fisher-yates}
+\begin{algorithmic}[1]
+\Procedure{Revolver}{$A$}
+  \For{$i \gets n$ \Hasta $2$, de bajada}
+    \State $j \gets$ entero al azar, uniforme en $\set{1, \dots, i}$
+    \State \Intercambiar $A[i] \leftrightarrow A[j]$
+  \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+En cada vuelta se escoge, entre los que todavía no tienen lugar, quién
+se queda en la posición $i$, y ya no se toca.
+
+\begin{ejemplo}[Revolver $\lbrack 1, 2, 3, 4, 5 \rbrack$]
+  Supóngase que los sorteos dan $j = 2, 4, 1, 1$.
+  \begin{center}
+  \begin{tabular}{cccl}
+    \toprule
+    $i$ & \textbf{rango del sorteo} & $j$ & \textbf{arreglo después} \\
+    \midrule
+    $5$ & $\set{1, \dots, 5}$ & $2$
+      & $[1, \mathbf{5}, 3, 4, \mathbf{2}]$ \quad el $2$ queda al final \\
+    $4$ & $\set{1, \dots, 4}$ & $4$
+      & $[1, 5, 3, \mathbf{4}, 2]$ \quad el $4$ se queda donde estaba \\
+    $3$ & $\set{1, 2, 3}$ & $1$
+      & $[\mathbf{3}, 5, \mathbf{1}, 4, 2]$ \\
+    $2$ & $\set{1, 2}$ & $1$
+      & $[\mathbf{5}, \mathbf{3}, 1, 4, 2]$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Resultado: $[5, 3, 1, 4, 2]$, con $n - 1 = 4$ sorteos e
+  intercambios: $\Tht{n}$.
+\end{ejemplo}
+
+\textbf{Por qué sale cada permutación con la misma probabilidad.} El
+primer sorteo tiene $n$ resultados posibles, el segundo $n - 1$, y así
+hasta el último, que tiene $2$. En total hay
+$n \cdot (n - 1) \cdots 2 = n!$ sucesiones de sorteos, todas igual de
+probables. Cada sucesión da una permutación distinta, porque el primer
+sorteo decide quién queda en la posición $n$, el segundo quién queda en
+la $n - 1$, etcétera. Como hay $n!$ permutaciones y $n!$ sucesiones,
+a cada permutación le toca exactamente una, con probabilidad $1/n!$.
+
+\begin{ojo}
+  La versión que parece igual y no lo es: para cada $i$, intercambiar
+  $A[i]$ con una posición al azar de \emph{todo} el arreglo,
+  $\set{1, \dots, n}$. Eso da $n^{n}$ sucesiones de sorteos repartidas
+  entre $n!$ permutaciones, y $n^{n}$ no es múltiplo de $n!$ cuando
+  $n \ge 3$. Con $n = 3$ son $27$ sucesiones para $6$ permutaciones, y
+  $27/6$ no es entero, así que algunas permutaciones salen más seguido
+  que otras. Es un error que se ha encontrado en programas reales.
+\end{ojo}
+
+% =====================================================================
+
+\subsection*{Selección aleatoria: quickselect}
+
+\textbf{El problema.} Encontrar el $k$-ésimo menor de $n$ elementos.
+Con $k = 1$ es el mínimo, con $k = n$ el máximo y con $k = n/2$ la
+mediana. Ordenando cuesta $\Tht{n \log n}$, pero ordenar hace de más:
+acomoda a todos cuando solo se pregunta por uno. Existe un algoritmo
+determinista lineal, el de la mediana de medianas (en el libro,
+capítulo 5), pero su constante es tan grande que en la práctica casi
+no se usa.
+
+\textbf{La idea.} Es quick sort con una sola llamada recursiva.
+Después de partir alrededor de un pivote se sabe cuántos quedaron de
+cada lado, y con eso se sabe de qué lado está el $k$-ésimo. El otro
+lado se tira.
+
+\begin{algorithm}[H]
+\caption{\textsc{Quickselect}$(A, k)$}
+\label{alg:quickselect}
+\begin{algorithmic}[1]
+\Function{Quickselect}{$A, k$}
+  \State $x \gets$ un elemento de $A$ escogido al azar
+  \State $A_1 \gets \set{a \in A : a < x}$, \quad
+         $A_2 \gets \set{a \in A : a = x}$, \quad
+         $A_3 \gets \set{a \in A : a > x}$
+  \If{$\abs{A_1} \ge k$}
+    \State \Return \textsc{Quickselect}$(A_1, k)$
+      \Comment{está entre los menores}
+  \ElsIf{$\abs{A_1} + \abs{A_2} \ge k$}
+    \State \Return $x$ \Comment{es el pivote}
+  \Else
+    \State \Return \textsc{Quickselect}$(A_3,\ k - \abs{A_1} - \abs{A_2})$
+  \EndIf
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+El grupo $A_2$ de los iguales al pivote es para que funcione con
+valores repetidos. Al irse a la derecha hay que restarle a $k$ los que
+se quedaron atrás: si se busca el quinto menor y a la izquierda
+quedaron dos más el pivote, en $A_3$ se busca el segundo.
+
+\begin{ejemplo}[El tercer menor de $\lbrack 8, 3, 1, 7, 0, 10, 2, 5 \rbrack$]
+  Se busca $k = 3$. Supóngase que los pivotes sorteados salen $7$,
+  $1$, $5$ y $2$.
+  \begin{center}
+  \small
+  \begin{tabular}{clcclll}
+    \toprule
+    & $A$ & $k$ & $x$ & $A_1$ & $A_2$ & $A_3$ \\
+    \midrule
+    $1$ & $[8, 3, 1, 7, 0, 10, 2, 5]$ & $3$ & $7$
+      & $[3, 1, 0, 2, 5]$ & $[7]$ & $[8, 10]$ \\
+    $2$ & $[3, 1, 0, 2, 5]$ & $3$ & $1$
+      & $[0]$ & $[1]$ & $[3, 2, 5]$ \\
+    $3$ & $[3, 2, 5]$ & $1$ & $5$
+      & $[3, 2]$ & $[5]$ & $[\ ]$ \\
+    $4$ & $[3, 2]$ & $1$ & $2$
+      & $[\ ]$ & $[2]$ & $[3]$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+
+  \paso{Llamada 1.} $\abs{A_1} = 5 \ge 3$: el tercer menor está entre
+  los menores que $7$. Se tiran el $7$, el $8$ y el $10$, y se sigue
+  con $A_1$ y el mismo $k = 3$.
+
+  \paso{Llamada 2.} $\abs{A_1} = 1 < 3$ y $\abs{A_1} + \abs{A_2} = 2 <
+  3$: no es el $0$ ni el $1$, está a la derecha. Como atrás quedaron
+  dos, en $[3, 2, 5]$ se busca el $3 - 2 = 1$, el primero.
+
+  \paso{Llamada 3.} $\abs{A_1} = 2 \ge 1$: el menor de $[3, 2, 5]$
+  está entre los menores que $5$. Se sigue con $[3, 2]$ y $k = 1$.
+
+  \paso{Llamada 4.} $\abs{A_1} = 0 < 1$ y $\abs{A_1} + \abs{A_2} = 1
+  \ge 1$: es el pivote. Devuelve $2$.
+
+  \paso{Comprobación.} Ordenado queda $0, 1, 2, 3, 5, 7, 8, 10$, y el
+  tercero es $2$. Las particiones revisaron $8$, $5$, $3$ y $2$
+  elementos: el tamaño fue bajando, y nunca se ordenó nada completo.
+\end{ejemplo}
+
+\subsubsection*{Por qué es lineal en promedio}
+
+El libro prueba por inducción que hace menos de $4n$ comparaciones
+esperadas. Aquí va un argumento más corto que da $8n$, que para
+entender por qué es lineal es lo mismo.
+
+Llámese \textbf{bueno} a un pivote que cae en la mitad central del
+arreglo, entre el cuarto y los tres cuartos del orden. Hay $n/2$
+pivotes buenos de $n$, así que cada sorteo es bueno con probabilidad
+$1/2$. Con un pivote bueno, el lado al que se baja tiene a lo más
+$3n/4$ elementos, porque al menos un cuarto queda del otro lado.
+
+Divídase la ejecución en fases: la fase $j$ dura mientras el tamaño
+del arreglo está entre $(3/4)^{j+1} n$ y $(3/4)^{j} n$. Cada partición
+de la fase $j$ cuesta a lo más $(3/4)^{j} n$ comparaciones. Y la fase
+termina, a más tardar, con el primer pivote bueno, que en promedio
+llega al segundo sorteo, porque es un volado. Entonces
+\[
+  E[\text{comparaciones}] \le \sum_{j \ge 0} 2 \left(\frac{3}{4}\right)^{j} n
+  = 2n \cdot \frac{1}{1 - 3/4} = 8n .
+\]
+Es la misma serie geométrica por la que un árbol de recursión cuyos
+niveles cuestan cada vez una fracción fija menos cuesta del orden de
+su raíz.
+
+El peor caso sigue siendo $\Tht{n^2}$, si cada pivote sorteado es el
+mínimo o el máximo, igual que en quick sort. Y nunca se equivoca: es
+Las Vegas. Sirve como el segundo ejemplo de Las Vegas para el
+ejercicio 2, junto a quick sort.
+
+% =====================================================================
+
+\subsection*{Pelotas en cajas}
+
+Se lanzan $m$ pelotas en $n$ cajas, cada pelota en una caja al azar,
+uniforme e independiente de las demás. Parece un juego, pero es el
+modelo de muchas cosas del curso: llaves que caen en las casillas de
+una tabla hash, extracciones del bootstrap que caen en filas, muestras
+con reemplazo en general. Las preguntas típicas son cuántas pelotas le
+tocan a cada caja, cuántas cajas se quedan vacías, cuándo caen dos en
+la misma caja y cuántas hacen falta para llenar todas.
+
+Se usan dos aproximaciones con $e$:
+\[
+  \left(1 + \frac{x}{n}\right)^{n} \approx e^{x}
+  \qquad\text{y}\qquad
+  1 - x \le e^{-x} .
+\]
+La primera es el límite que define a $e^{x}$; con $x = -1$ da
+$(1 - 1/n)^{n} \approx e^{-1}$. La segunda dice que la recta
+$1 - x$ queda siempre debajo de la curva $e^{-x}$, de la que es la
+tangente en $x = 0$.
+
+\subsubsection*{Cuántas pelotas le tocan a cada caja}
+
+Para la caja $i$, cada pelota cae ahí con probabilidad $1/n$. El
+número de pelotas en la caja es una binomial con $m$ ensayos y
+probabilidad $1/n$, así que en promedio le tocan
+\[
+  E[\text{pelotas en la caja } i] = \frac{m}{n} .
+\]
+Con $m = n$, una por caja en promedio. Eso no quiere decir que cada
+caja tenga una: unas tienen dos o tres y otras ninguna, que es lo
+siguiente.
+
+\subsubsection*{Cuántas cajas quedan vacías}
+
+Una pelota no cae en la caja $i$ con probabilidad $1 - 1/n$. Para que
+la caja quede vacía tienen que fallarla las $m$:
+\[
+  \Pr[\text{caja } i \text{ vacía}] = \left(1 - \frac{1}{n}\right)^{m}
+  = \left[\left(1 - \frac{1}{n}\right)^{n}\right]^{m/n}
+  \approx e^{-m/n} .
+\]
+Sea $Y_i = 1$ si la caja $i$ queda vacía y $0$ si no. El número de
+cajas vacías es $Y = Y_1 + \dots + Y_n$, y por linealidad de la
+esperanza, el mismo truco de la prueba de quick sort,
+\[
+  E[Y] = \sum_{i=1}^{n} \Pr[\text{caja } i \text{ vacía}]
+       \approx n\, e^{-m/n} .
+\]
+Con $m = n$ quedan vacías, en promedio, $n/e \approx 0.368\, n$ cajas.
+
+\begin{ejemplo}[El bootstrap: ejercicio 7]
+  Para entrenar cada árbol se sacan $n$ filas de $n$, con reemplazo.
+  Las extracciones son las pelotas, las filas son las cajas, y una
+  fila que nunca sale es una caja vacía.
+
+  \paso{Inciso a).} Cada extracción es una de $n$ filas, y son $n$
+  extracciones: hay $n^{n}$ sucesiones posibles, todas igual de
+  probables. Las que nunca sacan una fila dada escogen en cada
+  extracción entre las otras $n - 1$, así que son $(n - 1)^{n}$:
+  \[
+    \Pr[\text{la fila no sale}] = \frac{(n - 1)^{n}}{n^{n}}
+      = \left(1 - \frac{1}{n}\right)^{n} .
+  \]
+  Con $n = 6$: $(5/6)^{6} \approx 0.335$.
+
+  \paso{Inciso b).} Cuando $n \to \infty$ la base tiende a $1$ y el
+  exponente a infinito, y $1^{\infty}$ es una indeterminación: no se
+  puede tomar el límite de la base por separado. Se le pone nombre al
+  límite y se saca logaritmo, que convierte la potencia en producto:
+  \begin{align*}
+    L &= \LM \left(1 - \frac{1}{n}\right)^{n} \\
+    \ln L &= \LM n \ln\left(1 - \frac{1}{n}\right)
+      \razon{$\ln a^{n} = n \ln a$} \\
+          &= \LM \frac{\ln(1 - 1/n)}{1/n}
+      \razon{forma $0/0$} \\
+          &= \lim_{t \to 0} \frac{\ln(1 - t)}{t}
+      \razon{$t = 1/n$} \\
+          &= \lim_{t \to 0} \frac{-1/(1 - t)}{1} = -1
+      \razon{L'Hôpital}
+  \end{align*}
+  Entonces $L = e^{-1} \approx 0.368$.
+
+  \paso{Inciso c).} Por linealidad, cada árbol deja fuera en promedio
+  $n/e$ filas, alrededor del $36.8\%$, y entrena con el $63.2\%$
+  restante, algunas repetidas.
+
+  \paso{Comprobación con $n = 6$.} Se esperan $6 \cdot 0.335 \approx 2$
+  filas fuera por árbol. En la tabla de la sección
+  \ref{sec:aleatorios}, los tres árboles dejaron fuera $2$, $1$ y $2$.
+\end{ejemplo}
+
+\begin{ojo}
+  El error típico en el inciso b) es contestar $1$, porque
+  $1 - 1/n \to 1$. La base y el exponente se mueven al mismo tiempo, y
+  el exponente gana lo suficiente para que el resultado no sea $1$.
+  Para comprobarlo con números: $(0.99)^{100} \approx 0.366$, muy lejos
+  de $1$.
+\end{ojo}
+
+\subsubsection*{Dos pelotas en la misma caja: la paradoja del cumpleaños}
+
+Ahora con $m \le n$, ¿qué tan probable es que todas caigan en cajas
+distintas? La primera cae en una vacía con seguridad. La segunda
+tiene que evitar una caja ocupada, probabilidad $(n - 1)/n$; la
+tercera, dos, probabilidad $(n - 2)/n$; y así:
+\begin{align*}
+  \Pr[\text{todas en cajas distintas}]
+    &= 1 \cdot \frac{n - 1}{n} \cdot \frac{n - 2}{n} \cdots
+       \frac{n - m + 1}{n} \\
+    &= \left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right) \cdots
+       \left(1 - \frac{m - 1}{n}\right) \\
+    &\le e^{-1/n} \, e^{-2/n} \cdots e^{-(m-1)/n}
+      \razon{$1 - x \le e^{-x}$ en cada factor} \\
+    &= e^{-(1 + 2 + \dots + (m - 1))/n} = e^{-m(m-1)/(2n)} .
+\end{align*}
+Por lo tanto
+\[
+  \Pr[\text{al menos dos en la misma caja}] \ge 1 - e^{-m(m-1)/(2n)} .
+\]
+
+\begin{ejemplo}[Veintitrés personas]
+  Las cajas son los $n = 365$ días del año y las pelotas, $m$
+  personas.
+
+  \paso{Paso 1: el exponente.} $\dfrac{m(m - 1)}{2n} =
+  \dfrac{23 \cdot 22}{730} = \dfrac{506}{730} \approx 0.693$.
+
+  \paso{Paso 2: la probabilidad.} $1 - e^{-0.693} \approx 1 - 0.5 =
+  0.5$. Con $23$ personas ya es tan probable como no que dos cumplan
+  el mismo día. El valor exacto, multiplicando los $22$ factores, es
+  $0.507$.
+
+  \paso{Paso 3: cincuenta personas.} $\dfrac{50 \cdot 49}{730} \approx
+  3.36$ y $1 - e^{-3.36} \approx 0.965$; el exacto es $0.970$. Con
+  cincuenta, casi seguro hay una coincidencia.
+\end{ejemplo}
+
+Se llama paradoja porque la intuición dice que harían falta del orden
+de $365$ personas, y bastan $23$. La razón es que lo que importa son
+los \emph{pares}: con $m$ personas hay $m(m - 1)/2$ parejas, y con
+$23$ ya son $253$. Las colisiones empiezan cuando $m^2$ es comparable
+con $n$, o sea con $m$ del orden de $\sqrt{n}$, no de $n$.
+
+\begin{observacion}
+  Esto es lo que pasa en una tabla hash. Con un millón de casillas,
+  despejando $1 - e^{-m^2/(2n)} = 1/2$ sale
+  $m = \sqrt{2n \ln 2} \approx 1\,177$: con poco más de mil llaves ya
+  es probable la primera colisión, aunque la tabla esté vacía en un
+  $99.9\%$. Por eso toda tabla hash necesita una forma de manejar
+  colisiones, por grande que sea.
+\end{observacion}
+
+\subsubsection*{Llenar todas las cajas: el coleccionista de cupones}
+
+¿Cuántas pelotas hay que lanzar, en promedio, para que ninguna caja
+quede vacía? Es el problema de juntar todas las estampas de un álbum
+comprando sobres al azar.
+
+El truco es partir el proceso en etapas. La etapa $i$ empieza cuando
+ya hay $i - 1$ cajas ocupadas y termina cuando una pelota cae en una
+caja vacía. En esa etapa quedan $n - i + 1$ cajas vacías, así que cada
+lanzamiento acierta con probabilidad
+\[
+  p_i = \frac{n - i + 1}{n} ,
+\]
+y el número de lanzamientos de la etapa es geométrico, con esperanza
+$1/p_i = n/(n - i + 1)$. Sumando las $n$ etapas por linealidad:
+\[
+  E[\text{lanzamientos}] = \sum_{i=1}^{n} \frac{n}{n - i + 1}
+  = n \left(\frac{1}{n} + \frac{1}{n-1} + \dots + 1\right)
+  = n H_n \approx n \ln n ,
+\]
+con $H_n$ la suma armónica que ya salió en la prueba de quick sort.
+
+\begin{ejemplo}[Ver las seis caras de un dado]
+  ¿Cuántas tiradas hacen falta, en promedio, para ver todas las caras?
+  Aquí $n = 6$.
+  \begin{center}
+  \begin{tabular}{ccccc}
+    \toprule
+    \textbf{Etapa} & \textbf{caras ya vistas} & \textbf{caras nuevas}
+      & $p_i$ & \textbf{tiradas esperadas} \\
+    \midrule
+    $1$ & $0$ & $6$ & $6/6$ & $1$ \\
+    $2$ & $1$ & $5$ & $5/6$ & $1.2$ \\
+    $3$ & $2$ & $4$ & $4/6$ & $1.5$ \\
+    $4$ & $3$ & $3$ & $3/6$ & $2$ \\
+    $5$ & $4$ & $2$ & $2/6$ & $3$ \\
+    $6$ & $5$ & $1$ & $1/6$ & $6$ \\
+    \midrule
+    & & & \textbf{total} & $14.7$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Comprobación con la fórmula: $6 H_6 = 6 \left(1 + \tfrac{1}{2} +
+  \tfrac{1}{3} + \tfrac{1}{4} + \tfrac{1}{5} + \tfrac{1}{6}\right) =
+  6 \cdot 2.45 = 14.7$. Más de la mitad de las tiradas, $9$ de $14.7$,
+  se van en las dos últimas caras; la última sola cuesta $6$ en
+  promedio.
+\end{ejemplo}
+
+Con $n = 100$ son $100\, H_{100} \approx 519$ lanzamientos, más de cinco
+veces $n$. Cubrir \emph{todo} al azar cuesta un factor $\ln n$ más que
+cubrir casi todo. Es otra cara del bootstrap: con $n$ extracciones
+queda fuera el $37\%$; para que no quede fuera nadie harían falta del
+orden de $n \ln n$.
+
+% =====================================================================
+
+\subsection*{Cotas de cola: qué tan lejos del promedio}
+
+Saber que quick sort aleatorio hace $\Ord{n \log n}$ comparaciones en
+promedio no dice qué tan seguido hace muchas más. Un promedio puede
+salir bien aunque de vez en cuando haya corridas desastrosas. Las
+\textbf{cotas de cola} acotan la probabilidad de alejarse del
+promedio, y entre más se sabe de la variable, mejor es la cota.
+
+\subsubsection*{Markov: solo con el promedio}
+
+\begin{teorema}[Desigualdad de Markov]
+  Si $X \ge 0$ y $t > 0$, entonces
+  \[
+    \Pr[X \ge t] \le \frac{E[X]}{t} .
+  \]
+\end{teorema}
+
+\begin{proof}
+  Se parte la esperanza en los valores menores que $t$ y los demás:
+  \begin{align*}
+    E[X] &= \sum_{x < t} x \Pr[X = x] + \sum_{x \ge t} x \Pr[X = x] \\
+         &\ge \sum_{x \ge t} x \Pr[X = x]
+      \razon{la primera suma no es negativa, porque $x \ge 0$} \\
+         &\ge \sum_{x \ge t} t \Pr[X = x]
+      \razon{en la segunda suma, $x \ge t$} \\
+         &= t \Pr[X \ge t] .
+  \end{align*}
+  Dividiendo entre $t$ sale la desigualdad.
+\end{proof}
+
+La idea es que si una variable que no puede ser negativa promedia
+$10$, no puede valer $1\,000$ más del $1\%$ de las veces: con eso solo
+el promedio ya pasaría de $10$.
+
+\begin{ejemplo}[Quick sort aleatorio]
+  Sea $X$ el número de comparaciones, con $E[X] \approx 2n \ln n$.
+  ¿Qué tan probable es hacer diez veces más que el promedio?
+  \[
+    \Pr[X \ge 10\, E[X]] \le \frac{E[X]}{10\, E[X]} = \frac{1}{10} .
+  \]
+  A lo más una de cada diez corridas, sin saber nada más de la
+  distribución. Es la misma cuenta que convierte un Las Vegas en Monte
+  Carlo cortándolo al doble de su tiempo esperado (sección
+  \ref{sec:aleatorios}).
+\end{ejemplo}
+
+\subsubsection*{Chebyshev: con el promedio y la varianza}
+
+\begin{teorema}[Desigualdad de Chebyshev]
+  Para cualquier $t > 0$,
+  \[
+    \Pr\bigl[\abs{X - E[X]} \ge t\bigr] \le \frac{\mathrm{var}[X]}{t^2} ,
+    \qquad \text{con } \mathrm{var}[X] = E\bigl[(X - E[X])^2\bigr] .
+  \]
+\end{teorema}
+
+\begin{proof}
+  Sea $Y = (X - E[X])^2$, que no es negativa y tiene $E[Y] =
+  \mathrm{var}[X]$. Alejarse $t$ o más del promedio es lo mismo que
+  $Y \ge t^2$, así que, aplicando Markov a $Y$,
+  \[
+    \Pr\bigl[\abs{X - E[X]} \ge t\bigr] = \Pr[Y \ge t^2]
+    \le \frac{E[Y]}{t^2} = \frac{\mathrm{var}[X]}{t^2} . \qedhere
+  \]
+\end{proof}
+
+Escrita con la desviación estándar $\sigma = \sqrt{\mathrm{var}[X]}$
+queda $\Pr[\abs{X - E[X]} \ge t\sigma] \le 1/t^2$: alejarse más de
+$3\sigma$ pasa a lo más una vez de cada nueve, para \emph{cualquier}
+distribución.
+
+\begin{ejemplo}[Cuántos dardos para tener $\pi$ con dos decimales]
+  En el método de Monte Carlo de la sección \ref{sec:aleatorios} se
+  estima $\pi$ con $\hat\pi = 4a/m$. Esa estimación tiene esperanza
+  $\pi$ y varianza
+  \[
+    \mathrm{var}[\hat\pi] = 16 \cdot \frac{p(1 - p)}{m}
+    \approx \frac{2.70}{m} , \qquad p = \pi/4 .
+  \]
+  Se quiere que $\hat\pi$ quede a menos de $0.01$ de $\pi$ con
+  probabilidad al menos $95\%$, o sea, fallar a lo más el $5\%$ de las
+  veces:
+  \[
+    \Pr\bigl[\abs{\hat\pi - \pi} \ge 0.01\bigr]
+    \le \frac{2.70/m}{0.01^2} \le 0.05
+    \quad\Longrightarrow\quad
+    m \ge \frac{2.70}{0.0001 \cdot 0.05} \approx 540\,000 .
+  \]
+  Con medio millón de dardos queda garantizado, con cualquier
+  distribución de errores. La cota es pesimista: con ese $m$ el error
+  típico es $0.0022$, y $0.01$ son más de cuatro errores típicos, que
+  en la práctica casi nunca pasa.
+\end{ejemplo}
+
+\subsubsection*{Chernoff: sumas de muchos volados}
+
+Cuando $X$ es una suma de indicadoras \emph{independientes}, como el
+número de águilas en $n$ volados o el número de sorteos que fallan,
+se puede decir mucho más. Sea $X = X_1 + \dots + X_n$, con cada $X_i$
+igual a $1$ con probabilidad $p_i$, y $\mu = E[X]$.
+
+\begin{teorema}[Cotas de Chernoff]
+  Para $0 < \delta < 1$,
+  \[
+    \Pr[X < (1 - \delta)\mu] < e^{-\mu\delta^2/2} ,
+  \]
+  y para $0 < \delta < 2e - 1$,
+  \[
+    \Pr[X > (1 + \delta)\mu] < e^{-\mu\delta^2/4} .
+  \]
+\end{teorema}
+
+La prueba aplica Markov, pero no a $X$ sino a $e^{tX}$, y escoge el
+mejor $t$; la independencia es lo que permite partir la esperanza de
+$e^{tX}$ en un producto. El libro la hace completa para la cola de
+abajo. Lo que hay que quedarse es la forma: la probabilidad de
+alejarse una fracción fija del promedio baja \emph{exponencialmente}
+con $\mu$, no como $1/n$.
+
+\begin{ejemplo}[Dos tercios de águilas, con las tres cotas]
+  Se tiran $n$ volados justos. Sea $X$ el número de águilas. ¿Qué tan
+  probable es sacar al menos $2n/3$?
+
+  \paso{Los datos.} $X$ es binomial con $n$ ensayos y $p = 1/2$:
+  $E[X] = n/2$ y $\mathrm{var}[X] = np(1 - p) = n/4$.
+
+  \paso{Markov.}
+  \[
+    \Pr\!\left[X \ge \frac{2n}{3}\right] \le \frac{n/2}{2n/3} =
+    \frac{3}{4} .
+  \]
+
+  \paso{Chebyshev.} Llegar a $2n/3$ es alejarse $2n/3 - n/2 = n/6$
+  del promedio:
+  \[
+    \Pr\!\left[X \ge \frac{2n}{3}\right]
+    \le \Pr\!\left[\abs{X - \frac{n}{2}} \ge \frac{n}{6}\right]
+    \le \frac{n/4}{(n/6)^2} = \frac{9}{n} .
+  \]
+
+  \paso{Chernoff.} Hay que escribir $2n/3$ como $(1 + \delta)\mu$:
+  $(1 + \delta) \frac{n}{2} = \frac{2n}{3}$ da $\delta = 1/3$, que es
+  menor que $2e - 1$. Entonces
+  \[
+    \Pr\!\left[X \ge \frac{2n}{3}\right]
+    < e^{-\mu\delta^2/4} = e^{-(n/2)(1/9)/4} = e^{-n/72} .
+  \]
+
+  \paso{Con números.}
+  \begin{center}
+  \begin{tabular}{rcccc}
+    \toprule
+    $n$ & \textbf{Markov} & \textbf{Chebyshev} & \textbf{Chernoff}
+      & \textbf{valor real} \\
+    \midrule
+    $30$    & $0.75$ & $0.3$   & $0.66$              & $0.049$ \\
+    $300$   & $0.75$ & $0.03$  & $0.016$             & $4 \times 10^{-9}$ \\
+    $3\,000$ & $0.75$ & $0.003$ & $8 \times 10^{-19}$ & $5 \times 10^{-76}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{ejemplo}
+
+Tres cosas salen de la tabla. Markov nunca mejora con $n$, porque solo
+sabe el promedio. Chebyshev baja como $1/n$. Chernoff baja
+exponencialmente, pero con $n$ chico puede quedar peor que Chebyshev:
+con $30$ volados da $0.66$ contra $0.3$. Y las tres quedan muy por
+encima del valor real: son garantías, no estimaciones. Su papel en el
+análisis de algoritmos aleatorios es probar que algo pasa ``con alta
+probabilidad''; el libro usa Chernoff para mostrar que una variante de
+quick sort que solo baja por los lados que interesan, la multiselección
+de la sección 13.8, termina en $\Ord{\log n}$ niveles con probabilidad
+$1 - \Ord{1/n}$.
+
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.2cm}%
+                 >{\raggedright\arraybackslash}p{3.6cm}%
+                 >{\raggedright\arraybackslash}p{3.4cm}}
+  \toprule
+  \textbf{Cota} & \textbf{Qué necesita saber} & \textbf{Cómo baja}
+    & \textbf{Para qué se usó aquí} \\
+  \midrule
+  Markov & solo $E[X]$, con $X \ge 0$ & no baja con $n$
+    & cortar un Las Vegas; quick sort \\
+  \addlinespace
+  Chebyshev & $E[X]$ y $\mathrm{var}[X]$ & como $1/t^2$
+    & dardos para $\pi$ \\
+  \addlinespace
+  Chernoff & suma de indicadoras independientes
+    & exponencial en $\mu$
+    & alta probabilidad \\
+  \bottomrule
+\end{tabular}
+\end{center}
 
 \newpage
 
