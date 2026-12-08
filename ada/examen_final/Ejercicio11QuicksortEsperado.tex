@@ -1,0 +1,293 @@
+% =====================================================================
+%  Ejercicio11QuicksortEsperado.tex
+%  ========================
+%
+%
+%  Descripción:
+%  ------------
+%  Ejercicio 11 de la hoja del final: tiempo esperado de quicksort
+%  aleatorizado y por qué su peor caso sigue siendo cuadrático. Va
+%  explicado paso a paso, con un ejemplo en cada parte, para leerse
+%  de corrido y no solo como respuesta de examen.
+%
+%
+%  Considerations:
+%  ------------
+%  - Compila con pdflatex sin shell-escape. Dos pasadas, o latexmk
+%  - Los números del ejemplo de n = 8 cuadran con el artifact
+%    "Quicksort paso a paso": 13 y 28 comparaciones, promedio 16.9
+%
+%
+%  Metadata:
+%  ----------
+%   * Author : zxxz6 (Bryan Violante Arriaga)
+%   * Version: 1.0.0
+%
+%
+%  History:
+%  ------------
+%  Author      Date            Description
+%  zxxz6       03/12/2026      Creation
+%
+%
+% =====================================================================
+\documentclass[11pt,letterpaper]{article}
+
+\newcommand{\materia}{Hoja de ejercicios del final}
+\newcommand{\profesor}{Dr. José Martínez Carranza}
+\newcommand{\periodo}{Otoño 2026}
+\newcommand{\alumno}{Bryan Ezequiel Violante Arriaga}
+
+\input{../../templates/Preambulo.tex}
+
+\begin{document}
+
+\encabezadoEjercicio{Tiempo esperado de quicksort aleatorizado}{11}{40}
+
+\noindent Demuestre que el tiempo esperado de ejecución de Randomized
+Quicksort es $\Ord{n \log n}$, suponiendo elementos distintos y
+selección uniforme del pivote. Explique por qué su complejidad
+temporal en el peor caso sigue siendo $\Tht{n^2}$.
+
+\noindent\textbf{Convenciones.}
+Los $n$ elementos son distintos. En cada llamada el pivote se sortea
+de manera uniforme entre los elementos del subarreglo, independiente
+de los sorteos anteriores. ``Esperado'' quiere decir promedio sobre
+los sorteos, para una entrada fija cualquiera. $\ln$ es logaritmo
+natural; como $\ln n$ y $\log_2 n$ difieren por una constante, da
+igual cuál se use dentro de $\Ord{\cdot}$.
+
+% =====================================================================
+
+\subsection*{Parte 1: el tiempo esperado es $\Ord{n \log n}$}
+
+La estrategia tiene cuatro movimientos: cambiar ``tiempo'' por
+``comparaciones'', partir las comparaciones en pares de elementos,
+calcular la probabilidad de que un par se compare, y sumar.
+
+\paso{Paso 1. El tiempo se reduce a contar comparaciones.}
+Casi todo el trabajo de quicksort está en el ciclo de la partición,
+que compara cada elemento del subarreglo contra el pivote. Lo demás,
+fuera de ese ciclo, cuesta tiempo constante por llamada. Cada llamada
+a la partición deja un pivote fijo para siempre, así que hay a lo más
+$n$ de ellas, y las llamadas a quicksort son a lo más $2n + 1$. Si $X$
+es el número total de comparaciones de una corrida,
+\[
+  T(n) = \Ord{n + X} ,
+\]
+y basta probar que $E[X] = \Ord{n \log n}$.
+
+\paso{Paso 2. Nombrar a los elementos por su orden.}
+Las posiciones cambian a cada rato, porque los elementos se
+intercambian. Lo que no cambia es quién es menor que quién. Por eso se
+nombran según el orden final:
+\[
+  z_1 < z_2 < \dots < z_n ,
+\]
+con $z_1$ el más chico y $z_n$ el más grande. Con el arreglo
+$[8, 3, 1, 7, 0, 10, 2, 5]$ del ejercicio 10:
+\begin{center}
+\begin{tabular}{cccccccc}
+  \toprule
+  $z_1$ & $z_2$ & $z_3$ & $z_4$ & $z_5$ & $z_6$ & $z_7$ & $z_8$ \\
+  \midrule
+  $0$ & $1$ & $2$ & $3$ & $5$ & $7$ & $8$ & $10$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\paso{Paso 3. Cada par se compara a lo más una vez.}
+Una comparación siempre es ``un elemento contra el pivote''. Cuando
+termina la partición, el pivote queda en su lugar definitivo y ya no
+entra a ninguna llamada recursiva. Así que dos elementos solo pueden
+compararse en el momento en que uno de los dos es el pivote, y eso
+pasa una sola vez.
+
+Entonces el total de comparaciones es exactamente cuántos pares se
+compararon. Para contarlos se pone una variable indicadora por par:
+\[
+  X_{ij} =
+  \begin{cases}
+    1 & \text{si } z_i \text{ y } z_j \text{ se comparan alguna vez} \\
+    0 & \text{si no}
+  \end{cases}
+  \qquad\qquad
+  X = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} X_{ij} .
+\]
+Es como pasar lista: por cada pareja se anota un $1$ si se
+compararon, y al final se suman los unos.
+
+\paso{Paso 4. Linealidad de la esperanza.}
+La esperanza de una suma es la suma de las esperanzas, aunque las
+variables dependan unas de otras; aquí sí dependen, y no importa. La
+esperanza de una indicadora es la probabilidad de que valga $1$:
+\[
+  E[X_{ij}] = 1 \cdot \Pr[X_{ij} = 1] + 0 \cdot \Pr[X_{ij} = 0]
+            = \Pr[z_i \text{ y } z_j \text{ se comparan}] .
+\]
+Por lo tanto
+\[
+  E[X] = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n}
+         \Pr[z_i \text{ y } z_j \text{ se comparan}] .
+\]
+Todo el problema se reduce a una pregunta: ¿con qué probabilidad se
+comparan dos elementos dados?
+
+\paso{Paso 5. La probabilidad de que $z_i$ y $z_j$ se comparen.}
+Este es el corazón de la prueba. Para fijar ideas, tómense los
+valores $1, 2, \dots, 8$ y el par $3$ y $6$. Lo que importa es el
+\textbf{bloque} de valores entre ellos, extremos incluidos:
+\[
+  Z = \set{3, 4, 5, 6} .
+\]
+Al principio los ocho están en el mismo subarreglo, y se van
+sorteando pivotes. Cada pivote cae en uno de tres casos:
+
+\begin{itemize}[itemsep=0.4em]
+  \item \textbf{Fuera del bloque} ($1$, $2$, $7$ u $8$). Si sale el
+        $7$, todo el bloque es menor que $7$ y se va junto a la
+        izquierda; si sale el $2$, todo es mayor y se va junto a la
+        derecha. El bloque no se separa y no pasa nada decisivo.
+  \item \textbf{Dentro del bloque, en un extremo} ($3$ o $6$). Si
+        sale el $3$, el bloque sigue completo en ese subarreglo, así
+        que el $6$ está ahí, y en la partición el $3$ se compara
+        contra todos, incluido el $6$. \textbf{Se comparan.}
+  \item \textbf{Dentro del bloque, en medio} ($4$ o $5$). Si sale el
+        $4$, el $3$ se va a la izquierda y el $6$ a la derecha.
+        Quedan en llamadas distintas y nunca vuelven a coincidir; y
+        en esa partición los dos se compararon contra el $4$, no
+        entre sí. \textbf{No se comparan.}
+\end{itemize}
+
+Así que todo lo decide \textbf{el primer elemento del bloque que sale
+como pivote}. Mientras no ha salido ninguno, el bloque está completo
+dentro de un solo subarreglo, y en ese subarreglo el sorteo es
+uniforme. Si el pivote cae en el bloque, entonces es cualquiera de
+sus $4$ elementos con la misma probabilidad:
+\[
+  \Pr[3 \text{ y } 6 \text{ se comparan}]
+  = \Pr[\text{el primero del bloque es } 3 \text{ o } 6]
+  = \frac{2}{4} .
+\]
+
+En general, el bloque $\set{z_i, z_{i+1}, \dots, z_j}$ tiene
+$j - i + 1$ elementos, y solo los dos extremos llevan a una
+comparación:
+\[
+  \boxed{\;\Pr[z_i \text{ y } z_j \text{ se comparan}]
+  = \frac{2}{j - i + 1}\;}
+\]
+
+Dos casos para la intuición:
+\begin{itemize}[itemsep=0.2em]
+  \item \textbf{Vecinos}, como $3$ y $4$: el bloque es $\set{3, 4}$ y
+        la probabilidad es $2/2 = 1$. Siempre se comparan, porque no
+        hay nadie entre ellos que los separe.
+  \item \textbf{Lejanos}, como $1$ y $8$: el bloque son los ocho y la
+        probabilidad es $2/8$. Casi siempre un pivote de en medio los
+        separa antes de que se vean.
+\end{itemize}
+Los pares cercanos casi siempre se comparan y los lejanos casi nunca.
+Eso es lo que mantiene bajo el total.
+
+\paso{Paso 6. Sumar.}
+Conviene agrupar los pares por su \textbf{distancia} $k = j - i$. Hay
+$n - 1$ pares a distancia $1$, $n - 2$ a distancia $2$, y en general
+$n - k$ pares a distancia $k$, cada uno con probabilidad $2/(k + 1)$:
+\[
+  E[X] = \sum_{k=1}^{n-1} (n - k) \cdot \frac{2}{k + 1} .
+\]
+
+\textit{Comprobación con $n = 8$:}
+\begin{center}
+\begin{tabular}{cccc}
+  \toprule
+  $k$ & \textbf{pares a distancia $k$} & \textbf{probabilidad}
+    & \textbf{aporte} \\
+  \midrule
+  $1$ & $7$ & $2/2$ & $7$ \\
+  $2$ & $6$ & $2/3$ & $4$ \\
+  $3$ & $5$ & $2/4$ & $2.5$ \\
+  $4$ & $4$ & $2/5$ & $1.6$ \\
+  $5$ & $3$ & $2/6$ & $1$ \\
+  $6$ & $2$ & $2/7$ & $0.57$ \\
+  $7$ & $1$ & $2/8$ & $0.25$ \\
+  \midrule
+  & & $E[X]$ & $\approx 16.9$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+En promedio, el arreglo del ejercicio 10 se ordena con unas $16.9$
+comparaciones; el peor caso serían $28$.
+
+\textit{La cota general.} Como $n - k \le n$,
+\begin{align*}
+  E[X] &\le \sum_{k=1}^{n-1} n \cdot \frac{2}{k + 1}
+        = 2n \left( \frac{1}{2} + \frac{1}{3} + \dots
+          + \frac{1}{n} \right)
+        \razon{$m = k + 1$ va de $2$ a $n$} \\
+       &= 2n \sum_{m=2}^{n} \frac{1}{m} .
+\end{align*}
+Lo que queda es la suma armónica sin su primer término, y se acota
+con un área. Cada $1/m$ es menor que el área bajo la curva $1/x$
+entre $m - 1$ y $m$, porque en ese tramo la curva va por encima de
+$1/m$:
+\[
+  \frac{1}{m} \le \int_{m-1}^{m} \frac{dx}{x}
+  \qquad\Longrightarrow\qquad
+  \sum_{m=2}^{n} \frac{1}{m} \le \int_{1}^{n} \frac{dx}{x} = \ln n .
+\]
+Juntando:
+\[
+  E[X] \le 2n \ln n = \Ord{n \log n} ,
+\]
+y por el paso 1, $E[T(n)] = \Ord{n + 2n \ln n} = \Ord{n \log n}$.
+
+\paso{Por qué vale para cualquier entrada.}
+En ningún paso se usó cómo venían acomodados los datos. Lo único que
+se usó es que el pivote se sortea de manera uniforme en cada llamada.
+La probabilidad $2/(j - i + 1)$ es la misma para un arreglo ordenado,
+uno al revés o uno revuelto; por eso la cota es para \emph{toda}
+entrada y no un promedio sobre entradas.
+
+% =====================================================================
+
+\subsection*{Parte 2: el peor caso sigue siendo $\Tht{n^2}$}
+
+El sorteo puede salir mal. Nada impide que en cada llamada el pivote
+sorteado sea el mínimo o el máximo de su subarreglo. Si pasa eso, cada
+partición deja un lado vacío y el otro con todos menos el pivote:
+
+\begin{itemize}[itemsep=0.2em]
+  \item la primera partición compara $n - 1$ elementos y deja $n - 1$;
+  \item la segunda compara $n - 2$ y deja $n - 2$;
+  \item y así hasta que queda uno.
+\end{itemize}
+\[
+  (n - 1) + (n - 2) + \dots + 1 = \frac{n(n - 1)}{2} = \Tht{n^2} .
+\]
+En forma de recurrencia, $T(n) = T(n - 1) + \Tht{n}$, que da
+$\Tht{n^2}$. Con el arreglo del ejercicio 10, si los pivotes salen
+$0, 1, 2, 3, 5, 7, 8$ en ese orden, se hacen
+$7 + 6 + 5 + 4 + 3 + 2 + 1 = 28$ comparaciones.
+
+¿Con qué probabilidad ocurre? En una llamada con $m$ elementos, sacar
+un extremo tiene probabilidad $2/m$, y los sorteos son independientes:
+\[
+  \Pr[\text{peor caso}] = \frac{2}{n} \cdot \frac{2}{n - 1} \cdots
+    \frac{2}{2} = \frac{2^{\,n-1}}{n!} .
+\]
+Con $n = 8$ vale $128/40\,320 \approx 0.003$; con $n = 20$ anda por
+$10^{-13}$. Es ínfima, pero \textbf{no es cero}: existe una secuencia
+de sorteos que lleva a $\Tht{n^2}$, así que el peor caso no
+desaparece. El azar no cambia el peor caso; cambia qué tan seguido se
+llega a él, y con eso baja el promedio.
+
+\respuesta{E[X] \le 2n \ln n \;\Rightarrow\;
+  E[T(n)] = \Ord{n \log n} , \qquad
+  T_{\text{peor}}(n) = \Tht{n^2}}
+
+\end{document}
+
+%################### END OF EJERCICIO11QUICKSORTESPERADO.TEX ###################
+%###############################################################################
