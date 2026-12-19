@@ -105,4 +105,7 @@ ada/proyecto/
 # se quedan solo en local
 ada/apuntes/material_apoyo/
 
+# Lo mismo con las presentaciones de Introduccion a la Robotica
+robotica1/apuntes/material_apoyo/
+
 glove/
