@@ -1,0 +1,25 @@
+- Visual SLAM (simultaneous localization and mapping)
+
+(santo grial de la robotica - SLAM)
+
+se quiere estimar de manera simultanea la posicion del robot y el mapeo de los objetos
+
+aunq es algo que tendria mucho potencial, hay mucha gente que argumenta que es un espejismo
+no se podra hacer localizacion y mapeo simpulatneo 
+
+se crea en el 89 
+
+(gaussian splatting {explicar})
+
+-- slam probabilidtico
+{modelo probablistico del estado del sistema}
+
+{modelo bayesiano recursivo}
+
+{algoritmos de maximum-likelyhood}
+
+{slam como un sistema dinamico}
+
+-- el filtro de kalman (kf)
+
+--SLAM Monocular
