@@ -1,0 +1,5 @@
+homosidad, estacidad
+
+-- intervalos de confianza --
+es un rango de valores que probablemtne incluye el parametro real de la poblacion deseado
+
